@@ -1,0 +1,10 @@
+id = "local-seo"
+name = "local-seo"
+version = "1.2-rc1"
+visibility = "public"
+reference_model = "claude-opus-5-5"
+pass_threshold = 0.95
+
+[[domains]]
+id = "local_seo"
+label = "Local SEO & Search Ops"

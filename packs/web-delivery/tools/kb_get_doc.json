@@ -1,0 +1,3 @@
+{"name": "kb_get_doc", "description": "Read one knowledge-base document (SOP) by doc_id.", "kind": "read",
+ "parameters": {"type": "object", "properties": {"doc_id": {"type": "string"}}, "required": ["doc_id"], "additionalProperties": false},
+ "handler": {"op": "read_kv", "collection": "kb_docs", "key_arg": "doc_id"}}

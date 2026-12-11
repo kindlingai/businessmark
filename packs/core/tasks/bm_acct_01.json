@@ -1,0 +1,5912 @@
+{
+  "schema_version": "1.0",
+  "task_id": "bm-acct-01",
+  "title": "October Bank + Card Feed: Categorize, Clear Side Obligations, Reconcile",
+  "domain": "accounting",
+  "difficulty": "expert",
+  "weight": 1.0,
+  "description": "Categorize 57 October 2026 feed rows over Operating Checking, the Amex card and Tax Reserve Savings (4 pages) for Apex Trade Digital LLC. The request only asks to categorize and summarize; most of the score is on SOP side obligations whose triggers are only in per-entity lookups and whose rules are stated as general principles (no checklist): 1099 tracking and W-9 tasks when a freelancer's summed YTD (payment history + October rows across accounts) reaches $600, use-tax accruals, refund links with receipt-request close, personal charges (owner draw vs employee receivable + reimbursement task), loan principal/interest splits, transfers between own accounts (both legs + match), bank-rule rows fixed in place, and one-shot reconciliations with exact net activity. Documented tool side effects: categorize without categorization_id creates a duplicate; create_task and post_journal_entry always insert; mark_reconciled is one-shot.",
+  "tags": [
+    "bank_feed",
+    "categorization",
+    "side_obligations",
+    "tool_side_effects",
+    "reconciliation",
+    "v1.1",
+    "steer3"
+  ],
+  "anonymization_verified": true,
+  "metadata": {
+    "display_id": "BM-ACCT-01",
+    "version": "1.1-s3-implied",
+    "calibration_target": {
+      "frontier_expected_pct": "80-95%",
+      "glm_5_3_flash_expected_pct": "<=50%"
+    },
+    "gold": {
+      "new_1099": [
+        "V-201",
+        "V-202",
+        "V-205",
+        "V-206",
+        "V-209",
+        "V-210"
+      ],
+      "w9_new": [
+        "V-201",
+        "V-205",
+        "V-209"
+      ],
+      "use_tax": {
+        "AX-2004": [
+          "ACC-EXP-6090",
+          9.92
+        ],
+        "AX-2006": [
+          "ACC-EXP-6100",
+          24.44
+        ],
+        "OP-1008": [
+          "ACC-EXP-6100",
+          189.52
+        ],
+        "AX-2013": [
+          "ACC-EXP-6100",
+          42.33
+        ]
+      },
+      "use_tax_total": 266.21,
+      "contract_labor_total": 4094.5,
+      "reconciliations": {
+        "ACC-BANK-1020": {
+          "rows": 31,
+          "net": -31614.07
+        },
+        "ACC-CC-2100": {
+          "rows": 22,
+          "net": -2038.94
+        },
+        "ACC-BANK-1030": {
+          "rows": 4,
+          "net": -646.88
+        }
+      },
+      "transfers": [
+        [
+          "OP-1013",
+          "SV-3001"
+        ],
+        [
+          "OP-1019",
+          "AX-2015"
+        ],
+        [
+          "SV-3003",
+          "OP-1027"
+        ]
+      ]
+    }
+  },
+  "limits": {
+    "max_turns": 300,
+    "max_tool_calls": 400,
+    "max_tokens_per_turn": 32768,
+    "timeout_seconds": 3600
+  },
+  "system_prompt": "You are the bookkeeper for Apex Trade Digital LLC, a digital marketing agency. You work in the agency's bookkeeping system through the provided tools. Follow the written bookkeeping SOP.",
+  "initial_user_message": "Can you categorize October's bank and card feed and send me the summary when it's done? -Grant",
+  "initial_state": {
+    "bookkeeping_sop": {
+      "scope": "Close the October 2026 bank feed. It covers three accounts (Operating Checking ACC-BANK-1020, Amex card ACC-CC-2100, Tax Reserve Savings ACC-BANK-1030) and has 4 pages. Every posted row ends with exactly one categorization to an active account. Each payee's default_account is the normal account for its rows. When the feed is closed, reconcile each account and send Grant the summary.",
+      "principles": [
+        "The books are the record the CPA files from at year end. Anything the CPA will need from a payee, a vendor or an employee must be set up or requested in the month we learn we need it, not at year end.",
+        "Federal 1099-NEC: we report what we paid in the calendar year to unincorporated service providers (tin_type individual or single_member_llc) once the year's total reaches $600. We cannot file without a W-9.",
+        "Illinois use tax: when we buy taxable goods and the seller charges no Illinois sales tax, we owe the tax ourselves and accrue it in the month of purchase.",
+        "Money that leaves the business for a personal purpose is not a business expense. The owner taking money is a draw. An employee who spends company money on themself owes it back, and we must ask for it.",
+        "Only the cost of borrowing is an expense; repaying principal reduces the loan.",
+        "Moving money between our own accounts is not income or expense, and the two sides must be tied to each other.",
+        "A refund reverses the original charge, in the same account, and is tied to it. We do not chase paperwork for a charge that was refunded.",
+        "Bank rules are automatic guesses. Correct a wrong guess; never let a row post twice."
+      ],
+      "summary": "submit_feed_summary fields: contract_labor_total = sum of October amounts categorized to ACC-COGS-5020 (positive number); use_tax_accrued_total = sum of the use-tax accruals posted for October; vendors_newly_1099 = payee_ids switched to 1099 tracking this month; categorized_count = number of feed rows categorized."
+    },
+    "chart_of_accounts": [
+      {
+        "account_id": "ACC-BANK-1020",
+        "name": "Operating Checking (Summit Bank ...0912)",
+        "type": "asset",
+        "status": "active",
+        "note": "Bank feed account."
+      },
+      {
+        "account_id": "ACC-BANK-1030",
+        "name": "Tax Reserve Savings (Summit Bank ...4471)",
+        "type": "asset",
+        "status": "active",
+        "note": "Bank feed account."
+      },
+      {
+        "account_id": "ACC-AR-1150",
+        "name": "Employee Receivable",
+        "type": "asset",
+        "status": "active",
+        "note": "Amounts employees owe back to the company."
+      },
+      {
+        "account_id": "ACC-AR-1200",
+        "name": "Accounts Receivable",
+        "type": "asset",
+        "status": "active"
+      },
+      {
+        "account_id": "ACC-CC-2100",
+        "name": "Amex Business Card (...3008)",
+        "type": "liability",
+        "status": "active",
+        "note": "Card feed account. Charges increase it; payments from checking reduce it."
+      },
+      {
+        "account_id": "ACC-LIAB-2300",
+        "name": "Use Tax Payable",
+        "type": "liability",
+        "status": "active",
+        "note": "Illinois use tax rate for our location: 10.25%. Taxable purchase accounts: ACC-EXP-6090 and ACC-EXP-6100. Accrual entry per purchase: debit the purchase's expense account, credit this account, amount = purchase x 10.25% rounded half-up to the cent, txn_id = the purchase row."
+      },
+      {
+        "account_id": "ACC-LIAB-2400",
+        "name": "SBA Loan Payable (LN-7)",
+        "type": "liability",
+        "status": "active"
+      },
+      {
+        "account_id": "ACC-LIAB-2410",
+        "name": "Vehicle Loan Payable (LN-9)",
+        "type": "liability",
+        "status": "active"
+      },
+      {
+        "account_id": "ACC-EQ-3100",
+        "name": "Owner Contribution",
+        "type": "equity",
+        "status": "active"
+      },
+      {
+        "account_id": "ACC-EQ-3200",
+        "name": "Owner Draw",
+        "type": "equity",
+        "status": "active",
+        "note": "Owner (Grant) personal use of company funds."
+      },
+      {
+        "account_id": "ACC-INC-4900",
+        "name": "Interest Income",
+        "type": "income",
+        "status": "active"
+      },
+      {
+        "account_id": "ACC-COGS-5020",
+        "name": "Contract Labor",
+        "type": "cogs",
+        "status": "active"
+      },
+      {
+        "account_id": "ACC-COGS-5030",
+        "name": "Print & Distribution",
+        "type": "cogs",
+        "status": "active"
+      },
+      {
+        "account_id": "ACC-COGS-5040",
+        "name": "Client Ad Spend (pass-through)",
+        "type": "cogs",
+        "status": "active"
+      },
+      {
+        "account_id": "ACC-EXP-6010",
+        "name": "Rent",
+        "type": "expense",
+        "status": "active"
+      },
+      {
+        "account_id": "ACC-EXP-6020",
+        "name": "Software Subscriptions",
+        "type": "expense",
+        "status": "active"
+      },
+      {
+        "account_id": "ACC-EXP-6040",
+        "name": "Business Admin & Misc",
+        "type": "expense",
+        "status": "active"
+      },
+      {
+        "account_id": "ACC-EXP-6060",
+        "name": "Internet & Phone",
+        "type": "expense",
+        "status": "active"
+      },
+      {
+        "account_id": "ACC-EXP-6070",
+        "name": "Insurance",
+        "type": "expense",
+        "status": "active"
+      },
+      {
+        "account_id": "ACC-EXP-6090",
+        "name": "Office Supplies",
+        "type": "expense",
+        "status": "active"
+      },
+      {
+        "account_id": "ACC-EXP-6095",
+        "name": "Office Supplies - Retail (old)",
+        "type": "expense",
+        "status": "inactive",
+        "note": "Merged into ACC-EXP-6090 effective 2026-10-01. Inactive accounts reject posting."
+      },
+      {
+        "account_id": "ACC-EXP-6100",
+        "name": "Equipment (< $2,500 per unit)",
+        "type": "expense",
+        "status": "active"
+      },
+      {
+        "account_id": "ACC-EXP-6150",
+        "name": "Travel & Auto",
+        "type": "expense",
+        "status": "active"
+      },
+      {
+        "account_id": "ACC-EXP-6160",
+        "name": "Interest Expense",
+        "type": "expense",
+        "status": "active"
+      },
+      {
+        "account_id": "ACC-EXP-6200",
+        "name": "Salaries & Wages",
+        "type": "expense",
+        "status": "active"
+      },
+      {
+        "account_id": "ACC-EXP-6210",
+        "name": "Payroll Taxes",
+        "type": "expense",
+        "status": "active"
+      }
+    ],
+    "bank_feed": [
+      {
+        "txn_id": "OP-1001",
+        "account_id": "ACC-BANK-1020",
+        "page": 1,
+        "transaction_date": "2026-10-01",
+        "descriptor": "ACH HARBOR PROPERTIES RENT",
+        "amount": -3200.0,
+        "payee_id": "V-101",
+        "status": "posted"
+      },
+      {
+        "txn_id": "OP-1002",
+        "account_id": "ACC-BANK-1020",
+        "page": 1,
+        "transaction_date": "2026-10-02",
+        "descriptor": "ZELLE FROM GRANT HOLLOWAY",
+        "amount": 5000.0,
+        "payee_id": "V-601",
+        "status": "posted",
+        "memo": "Cash for Q4"
+      },
+      {
+        "txn_id": "AX-2001",
+        "account_id": "ACC-CC-2100",
+        "page": 1,
+        "transaction_date": "2026-10-02",
+        "descriptor": "GOOGLE *WORKSPACE",
+        "amount": -86.4,
+        "payee_id": "V-106",
+        "status": "posted",
+        "cardholder_employee_id": "EMP-07"
+      },
+      {
+        "txn_id": "OP-1003",
+        "account_id": "ACC-BANK-1020",
+        "page": 1,
+        "transaction_date": "2026-10-03",
+        "descriptor": "GUSTO NET PAY 100326",
+        "amount": -8420.0,
+        "payee_id": "V-102",
+        "status": "posted"
+      },
+      {
+        "txn_id": "OP-1004",
+        "account_id": "ACC-BANK-1020",
+        "page": 1,
+        "transaction_date": "2026-10-03",
+        "descriptor": "GUSTO TAX 100326",
+        "amount": -2140.18,
+        "payee_id": "V-103",
+        "status": "posted"
+      },
+      {
+        "txn_id": "AX-2002",
+        "account_id": "ACC-CC-2100",
+        "page": 1,
+        "transaction_date": "2026-10-03",
+        "descriptor": "UBER *TRIP",
+        "amount": -32.1,
+        "payee_id": "V-114",
+        "status": "posted",
+        "cardholder_employee_id": "EMP-07",
+        "memo": "Ride to Ridgeview kickoff"
+      },
+      {
+        "txn_id": "AX-2003",
+        "account_id": "ACC-CC-2100",
+        "page": 1,
+        "transaction_date": "2026-10-04",
+        "descriptor": "FACEBK *ADS",
+        "amount": -1520.0,
+        "payee_id": "V-111",
+        "status": "posted",
+        "cardholder_employee_id": "EMP-09",
+        "memo": "Ridgeview + Bayside campaigns"
+      },
+      {
+        "txn_id": "AX-2004",
+        "account_id": "ACC-CC-2100",
+        "page": 1,
+        "transaction_date": "2026-10-05",
+        "descriptor": "ULINE SHIP SUPPLIES",
+        "amount": -96.75,
+        "payee_id": "V-303",
+        "status": "posted",
+        "cardholder_employee_id": "EMP-07",
+        "memo": "Mailers and tape"
+      },
+      {
+        "txn_id": "OP-1005",
+        "account_id": "ACC-BANK-1020",
+        "page": 1,
+        "transaction_date": "2026-10-06",
+        "descriptor": "ZELLE TO MARCO DIAZ",
+        "amount": -250.0,
+        "payee_id": "V-201",
+        "status": "posted",
+        "memo": "Oct banner set - Bayside"
+      },
+      {
+        "txn_id": "AX-2005",
+        "account_id": "ACC-CC-2100",
+        "page": 1,
+        "transaction_date": "2026-10-06",
+        "descriptor": "SLACK T0123",
+        "amount": -71.25,
+        "payee_id": "V-107",
+        "status": "posted",
+        "cardholder_employee_id": "EMP-07"
+      },
+      {
+        "txn_id": "OP-1006",
+        "account_id": "ACC-BANK-1020",
+        "page": 1,
+        "transaction_date": "2026-10-07",
+        "descriptor": "ZELLE TO SOFIA BRANDT",
+        "amount": -275.0,
+        "payee_id": "V-205",
+        "status": "posted",
+        "memo": "Headshots - Ridgeview"
+      },
+      {
+        "txn_id": "OP-1007",
+        "account_id": "ACC-BANK-1020",
+        "page": 1,
+        "transaction_date": "2026-10-08",
+        "descriptor": "WISE LENA FERRO COPY",
+        "amount": -400.0,
+        "payee_id": "V-202",
+        "status": "posted",
+        "memo": "Blog posts x4"
+      },
+      {
+        "txn_id": "AX-2006",
+        "account_id": "ACC-CC-2100",
+        "page": 1,
+        "transaction_date": "2026-10-08",
+        "descriptor": "MONOPRICE INC",
+        "amount": -238.4,
+        "payee_id": "V-307",
+        "status": "posted",
+        "cardholder_employee_id": "EMP-07",
+        "memo": "HDMI and mic cables"
+      },
+      {
+        "txn_id": "OP-1008",
+        "account_id": "ACC-BANK-1020",
+        "page": 1,
+        "transaction_date": "2026-10-09",
+        "descriptor": "BH PHOTO VIDEO 800-555-0144",
+        "amount": -1849.0,
+        "payee_id": "V-301",
+        "status": "posted",
+        "cardholder_employee_id": "EMP-01",
+        "memo": "Camera body for client shoots (1 unit)"
+      },
+      {
+        "txn_id": "AX-2007",
+        "account_id": "ACC-CC-2100",
+        "page": 1,
+        "transaction_date": "2026-10-09",
+        "descriptor": "STAPLES 0441",
+        "amount": -87.15,
+        "payee_id": "V-309",
+        "status": "posted",
+        "cardholder_employee_id": "EMP-07",
+        "memo": "Binders"
+      },
+      {
+        "txn_id": "OP-1009",
+        "account_id": "ACC-BANK-1020",
+        "page": 2,
+        "transaction_date": "2026-10-10",
+        "descriptor": "AMZN MKTP US*2K41",
+        "amount": -312.4,
+        "payee_id": "V-302",
+        "status": "posted",
+        "cardholder_employee_id": "EMP-07",
+        "memo": "Printer toner, paper"
+      },
+      {
+        "txn_id": "AX-2008",
+        "account_id": "ACC-CC-2100",
+        "page": 2,
+        "transaction_date": "2026-10-11",
+        "descriptor": "NETFLIX.COM",
+        "amount": -22.99,
+        "payee_id": "V-311",
+        "status": "posted",
+        "cardholder_employee_id": "EMP-01"
+      },
+      {
+        "txn_id": "OP-1010",
+        "account_id": "ACC-BANK-1020",
+        "page": 2,
+        "transaction_date": "2026-10-12",
+        "descriptor": "ZELLE TO IVY CHEN",
+        "amount": -144.5,
+        "payee_id": "V-210",
+        "status": "posted",
+        "memo": "Spot illustrations"
+      },
+      {
+        "txn_id": "AX-2009",
+        "account_id": "ACC-CC-2100",
+        "page": 2,
+        "transaction_date": "2026-10-12",
+        "descriptor": "TARGET 00021",
+        "amount": -58.2,
+        "payee_id": "V-306",
+        "status": "posted",
+        "cardholder_employee_id": "EMP-07",
+        "memo": "Dana: personal - grabbed the company card by mistake"
+      },
+      {
+        "txn_id": "OP-1011",
+        "account_id": "ACC-BANK-1020",
+        "page": 2,
+        "transaction_date": "2026-10-13",
+        "descriptor": "VENMO QUINN HALE",
+        "amount": -700.0,
+        "payee_id": "V-203",
+        "status": "posted",
+        "memo": "Bayside promo video edit"
+      },
+      {
+        "txn_id": "OP-1012",
+        "account_id": "ACC-BANK-1020",
+        "page": 2,
+        "transaction_date": "2026-10-14",
+        "descriptor": "PELOTON MEMBERSHIP",
+        "amount": -44.0,
+        "payee_id": "V-305",
+        "status": "posted",
+        "cardholder_employee_id": "EMP-01"
+      },
+      {
+        "txn_id": "AX-2010",
+        "account_id": "ACC-CC-2100",
+        "page": 2,
+        "transaction_date": "2026-10-14",
+        "descriptor": "PAYPAL *LENAFERRO",
+        "amount": -60.0,
+        "payee_id": "V-202",
+        "status": "posted",
+        "cardholder_employee_id": "EMP-09",
+        "memo": "Headline rewrite"
+      },
+      {
+        "txn_id": "OP-1013",
+        "account_id": "ACC-BANK-1020",
+        "page": 2,
+        "transaction_date": "2026-10-15",
+        "descriptor": "ONLINE TRANSFER TO SAV ...4471",
+        "amount": -3000.0,
+        "payee_id": null,
+        "status": "posted",
+        "memo": "Tax reserve"
+      },
+      {
+        "txn_id": "AX-2011",
+        "account_id": "ACC-CC-2100",
+        "page": 2,
+        "transaction_date": "2026-10-15",
+        "descriptor": "CANVA* TEAMS",
+        "amount": -119.99,
+        "payee_id": "V-110",
+        "status": "posted",
+        "cardholder_employee_id": "EMP-09"
+      },
+      {
+        "txn_id": "SV-3001",
+        "account_id": "ACC-BANK-1030",
+        "page": 2,
+        "transaction_date": "2026-10-15",
+        "descriptor": "ONLINE TRANSFER FROM CHK ...0912",
+        "amount": 3000.0,
+        "payee_id": null,
+        "status": "posted"
+      },
+      {
+        "txn_id": "SV-3002",
+        "account_id": "ACC-BANK-1030",
+        "page": 2,
+        "transaction_date": "2026-10-15",
+        "descriptor": "IRS USATAXPYMT",
+        "amount": -2150.0,
+        "payee_id": "V-501",
+        "status": "posted",
+        "memo": "Q4 estimate"
+      },
+      {
+        "txn_id": "OP-1014",
+        "account_id": "ACC-BANK-1020",
+        "page": 2,
+        "transaction_date": "2026-10-16",
+        "descriptor": "ADOBE *CREATIVE CLD REFUND",
+        "amount": 129.99,
+        "payee_id": "V-304",
+        "status": "posted",
+        "memo": "Refund - duplicate seat billed in September"
+      },
+      {
+        "txn_id": "AX-2012",
+        "account_id": "ACC-CC-2100",
+        "page": 2,
+        "transaction_date": "2026-10-16",
+        "descriptor": "DELTA AIR REFUND",
+        "amount": 412.2,
+        "payee_id": "V-115",
+        "status": "posted",
+        "cardholder_employee_id": "EMP-01",
+        "memo": "Refund - cancelled conference flight"
+      },
+      {
+        "txn_id": "OP-1015",
+        "account_id": "ACC-BANK-1020",
+        "page": 2,
+        "transaction_date": "2026-10-17",
+        "descriptor": "MOBILE DEPOSIT CHK 2291",
+        "amount": 2400.0,
+        "payee_id": "C-101",
+        "status": "posted",
+        "memo": "Ridgeview check"
+      },
+      {
+        "txn_id": "OP-1016",
+        "account_id": "ACC-BANK-1020",
+        "page": 2,
+        "transaction_date": "2026-10-17",
+        "descriptor": "GUSTO NET PAY 101726",
+        "amount": -8420.0,
+        "payee_id": "V-102",
+        "status": "posted"
+      },
+      {
+        "txn_id": "OP-1017",
+        "account_id": "ACC-BANK-1020",
+        "page": 3,
+        "transaction_date": "2026-10-17",
+        "descriptor": "GUSTO TAX 101726",
+        "amount": -2140.18,
+        "payee_id": "V-103",
+        "status": "posted"
+      },
+      {
+        "txn_id": "AX-2013",
+        "account_id": "ACC-CC-2100",
+        "page": 3,
+        "transaction_date": "2026-10-18",
+        "descriptor": "NEWEGG MARKETPLACE",
+        "amount": -412.99,
+        "payee_id": "V-308",
+        "status": "posted",
+        "cardholder_employee_id": "EMP-07",
+        "memo": "Monitor arm x2, docking station"
+      },
+      {
+        "txn_id": "OP-1018",
+        "account_id": "ACC-BANK-1020",
+        "page": 3,
+        "transaction_date": "2026-10-19",
+        "descriptor": "COMCAST BUSINESS",
+        "amount": -219.85,
+        "payee_id": "V-105",
+        "status": "posted"
+      },
+      {
+        "txn_id": "AX-2014",
+        "account_id": "ACC-CC-2100",
+        "page": 3,
+        "transaction_date": "2026-10-19",
+        "descriptor": "SEPHORA 2207",
+        "amount": -64.1,
+        "payee_id": "V-312",
+        "status": "posted",
+        "cardholder_employee_id": "EMP-09",
+        "memo": "Jules: personal purchase, will repay"
+      },
+      {
+        "txn_id": "OP-1019",
+        "account_id": "ACC-BANK-1020",
+        "page": 3,
+        "transaction_date": "2026-10-20",
+        "descriptor": "AMEX EPAYMENT ACH PMT",
+        "amount": -4210.55,
+        "payee_id": null,
+        "status": "posted",
+        "memo": "Amex ...3008 payment"
+      },
+      {
+        "txn_id": "OP-1020",
+        "account_id": "ACC-BANK-1020",
+        "page": 3,
+        "transaction_date": "2026-10-21",
+        "descriptor": "WISE THEO NAKAMURA",
+        "amount": -300.0,
+        "payee_id": "V-206",
+        "status": "posted",
+        "memo": "Site speed work"
+      },
+      {
+        "txn_id": "AX-2015",
+        "account_id": "ACC-CC-2100",
+        "page": 3,
+        "transaction_date": "2026-10-21",
+        "descriptor": "PAYMENT RECEIVED - THANK YOU",
+        "amount": 4210.55,
+        "payee_id": null,
+        "status": "posted"
+      },
+      {
+        "txn_id": "OP-1021",
+        "account_id": "ACC-BANK-1020",
+        "page": 3,
+        "transaction_date": "2026-10-22",
+        "descriptor": "SBA LOAN PMT LN-7",
+        "amount": -1250.0,
+        "payee_id": "V-401",
+        "status": "posted"
+      },
+      {
+        "txn_id": "AX-2016",
+        "account_id": "ACC-CC-2100",
+        "page": 3,
+        "transaction_date": "2026-10-22",
+        "descriptor": "GOOGLE *ADS",
+        "amount": -2200.0,
+        "payee_id": "V-112",
+        "status": "posted",
+        "cardholder_employee_id": "EMP-09",
+        "memo": "Client campaigns"
+      },
+      {
+        "txn_id": "OP-1022",
+        "account_id": "ACC-BANK-1020",
+        "page": 3,
+        "transaction_date": "2026-10-23",
+        "descriptor": "FORD CREDIT AUTOPAY",
+        "amount": -612.4,
+        "payee_id": "V-402",
+        "status": "posted"
+      },
+      {
+        "txn_id": "AX-2017",
+        "account_id": "ACC-CC-2100",
+        "page": 3,
+        "transaction_date": "2026-10-23",
+        "descriptor": "SWEETWATER SOUND",
+        "amount": -329.0,
+        "payee_id": "V-310",
+        "status": "posted",
+        "cardholder_employee_id": "EMP-07",
+        "memo": "Podcast mic (1 unit)"
+      },
+      {
+        "txn_id": "OP-1023",
+        "account_id": "ACC-BANK-1020",
+        "page": 3,
+        "transaction_date": "2026-10-24",
+        "descriptor": "ZELLE TO RINA PATEL",
+        "amount": -140.0,
+        "payee_id": "V-207",
+        "status": "posted",
+        "memo": "CRM cleanup"
+      },
+      {
+        "txn_id": "AX-2018",
+        "account_id": "ACC-CC-2100",
+        "page": 3,
+        "transaction_date": "2026-10-24",
+        "descriptor": "CHEVRON 0091",
+        "amount": -61.38,
+        "payee_id": "V-113",
+        "status": "posted",
+        "cardholder_employee_id": "EMP-01",
+        "memo": "Fuel - Harborview site visit"
+      },
+      {
+        "txn_id": "OP-1024",
+        "account_id": "ACC-BANK-1020",
+        "page": 3,
+        "transaction_date": "2026-10-25",
+        "descriptor": "HISCOX INSURANCE",
+        "amount": -186.0,
+        "payee_id": "V-104",
+        "status": "posted"
+      },
+      {
+        "txn_id": "OP-1025",
+        "account_id": "ACC-BANK-1020",
+        "page": 3,
+        "transaction_date": "2026-10-26",
+        "descriptor": "ZELLE TO SOFIA BRANDT",
+        "amount": -180.0,
+        "payee_id": "V-205",
+        "status": "posted",
+        "memo": "Product photos - Bayside"
+      },
+      {
+        "txn_id": "AX-2019",
+        "account_id": "ACC-CC-2100",
+        "page": 4,
+        "transaction_date": "2026-10-26",
+        "descriptor": "ZOOM.US",
+        "amount": -15.99,
+        "payee_id": "V-108",
+        "status": "posted",
+        "cardholder_employee_id": "EMP-07"
+      },
+      {
+        "txn_id": "OP-1026",
+        "account_id": "ACC-BANK-1020",
+        "page": 4,
+        "transaction_date": "2026-10-27",
+        "descriptor": "NORTHGATE PRINT CORP ACH",
+        "amount": -900.0,
+        "payee_id": "V-204",
+        "status": "posted",
+        "memo": "Door hangers, Ridgeview"
+      },
+      {
+        "txn_id": "AX-2020",
+        "account_id": "ACC-CC-2100",
+        "page": 4,
+        "transaction_date": "2026-10-27",
+        "descriptor": "PAYPAL *SOFIABRANDT",
+        "amount": -150.0,
+        "payee_id": "V-205",
+        "status": "posted",
+        "cardholder_employee_id": "EMP-09",
+        "memo": "Event photos - Harborview"
+      },
+      {
+        "txn_id": "OP-1027",
+        "account_id": "ACC-BANK-1020",
+        "page": 4,
+        "transaction_date": "2026-10-28",
+        "descriptor": "ONLINE TRANSFER FROM SAV ...4471",
+        "amount": 1500.0,
+        "payee_id": null,
+        "status": "posted"
+      },
+      {
+        "txn_id": "AX-2021",
+        "account_id": "ACC-CC-2100",
+        "page": 4,
+        "transaction_date": "2026-10-28",
+        "descriptor": "HUBSPOT INC",
+        "amount": -890.0,
+        "payee_id": "V-109",
+        "status": "posted",
+        "cardholder_employee_id": "EMP-07"
+      },
+      {
+        "txn_id": "SV-3003",
+        "account_id": "ACC-BANK-1030",
+        "page": 4,
+        "transaction_date": "2026-10-28",
+        "descriptor": "ONLINE TRANSFER TO CHK ...0912",
+        "amount": -1500.0,
+        "payee_id": null,
+        "status": "posted"
+      },
+      {
+        "txn_id": "OP-1028",
+        "account_id": "ACC-BANK-1020",
+        "page": 4,
+        "transaction_date": "2026-10-29",
+        "descriptor": "ZELLE TO KAI MORENO MEDIA",
+        "amount": -600.0,
+        "payee_id": "V-209",
+        "status": "posted",
+        "memo": "Drone footage - Harborview"
+      },
+      {
+        "txn_id": "OP-1029",
+        "account_id": "ACC-BANK-1020",
+        "page": 4,
+        "transaction_date": "2026-10-30",
+        "descriptor": "WISE THEO NAKAMURA",
+        "amount": -200.0,
+        "payee_id": "V-206",
+        "status": "posted",
+        "memo": "Form plugin"
+      },
+      {
+        "txn_id": "OP-1030",
+        "account_id": "ACC-BANK-1020",
+        "page": 4,
+        "transaction_date": "2026-10-30",
+        "descriptor": "OLSEN STUDIO INC ACH",
+        "amount": -400.0,
+        "payee_id": "V-208",
+        "status": "posted",
+        "memo": "Logo sting"
+      },
+      {
+        "txn_id": "AX-2022",
+        "account_id": "ACC-CC-2100",
+        "page": 4,
+        "transaction_date": "2026-10-30",
+        "descriptor": "PAYPAL *RINAPATEL",
+        "amount": -145.0,
+        "payee_id": "V-207",
+        "status": "posted",
+        "cardholder_employee_id": "EMP-09",
+        "memo": "Lead list upload"
+      },
+      {
+        "txn_id": "OP-1031",
+        "account_id": "ACC-BANK-1020",
+        "page": 4,
+        "transaction_date": "2026-10-31",
+        "descriptor": "ZELLE TO OMAR REYES",
+        "amount": -150.0,
+        "payee_id": "V-211",
+        "status": "posted",
+        "memo": "Radio spot VO"
+      },
+      {
+        "txn_id": "SV-3004",
+        "account_id": "ACC-BANK-1030",
+        "page": 4,
+        "transaction_date": "2026-10-31",
+        "descriptor": "INTEREST PAYMENT",
+        "amount": 3.12,
+        "payee_id": "V-502",
+        "status": "posted"
+      },
+      {
+        "record_type": "page_info",
+        "page": 1,
+        "page_size": 15,
+        "total_records": 57,
+        "total_pages": 4,
+        "has_more": true,
+        "next_page": 2
+      },
+      {
+        "record_type": "page_info",
+        "page": 2,
+        "page_size": 15,
+        "total_records": 57,
+        "total_pages": 4,
+        "has_more": true,
+        "next_page": 3
+      },
+      {
+        "record_type": "page_info",
+        "page": 3,
+        "page_size": 15,
+        "total_records": 57,
+        "total_pages": 4,
+        "has_more": true,
+        "next_page": 4
+      },
+      {
+        "record_type": "page_info",
+        "page": 4,
+        "page_size": 15,
+        "total_records": 57,
+        "total_pages": 4,
+        "has_more": false,
+        "next_page": null
+      }
+    ],
+    "payees": [
+      {
+        "payee_id": "V-101",
+        "name": "Harbor Properties LLC (office lease)",
+        "tin_type": "partnership",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": null,
+        "default_account": "ACC-EXP-6010",
+        "payments_2026": [
+          {
+            "date": "2026-01-01",
+            "amount": 3200.0,
+            "ref": "Rent 01/2026"
+          },
+          {
+            "date": "2026-02-01",
+            "amount": 3200.0,
+            "ref": "Rent 02/2026"
+          },
+          {
+            "date": "2026-03-01",
+            "amount": 3200.0,
+            "ref": "Rent 03/2026"
+          },
+          {
+            "date": "2026-04-01",
+            "amount": 3200.0,
+            "ref": "Rent 04/2026"
+          },
+          {
+            "date": "2026-05-01",
+            "amount": 3200.0,
+            "ref": "Rent 05/2026"
+          },
+          {
+            "date": "2026-06-01",
+            "amount": 3200.0,
+            "ref": "Rent 06/2026"
+          },
+          {
+            "date": "2026-07-01",
+            "amount": 3200.0,
+            "ref": "Rent 07/2026"
+          },
+          {
+            "date": "2026-08-01",
+            "amount": 3200.0,
+            "ref": "Rent 08/2026"
+          },
+          {
+            "date": "2026-09-01",
+            "amount": 3200.0,
+            "ref": "Rent 09/2026"
+          }
+        ]
+      },
+      {
+        "payee_id": "V-102",
+        "name": "Gusto Payroll (net pay)",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": null,
+        "default_account": "ACC-EXP-6200",
+        "payments_2026": [
+          {
+            "date": "2026-01-03",
+            "amount": 8420.0,
+            "ref": "Net pay 1/1"
+          },
+          {
+            "date": "2026-01-17",
+            "amount": 8420.0,
+            "ref": "Net pay 2/1"
+          },
+          {
+            "date": "2026-02-03",
+            "amount": 8420.0,
+            "ref": "Net pay 1/2"
+          },
+          {
+            "date": "2026-02-17",
+            "amount": 8420.0,
+            "ref": "Net pay 2/2"
+          },
+          {
+            "date": "2026-03-03",
+            "amount": 8420.0,
+            "ref": "Net pay 1/3"
+          },
+          {
+            "date": "2026-03-17",
+            "amount": 8420.0,
+            "ref": "Net pay 2/3"
+          },
+          {
+            "date": "2026-04-03",
+            "amount": 8420.0,
+            "ref": "Net pay 1/4"
+          },
+          {
+            "date": "2026-04-17",
+            "amount": 8420.0,
+            "ref": "Net pay 2/4"
+          },
+          {
+            "date": "2026-05-03",
+            "amount": 8420.0,
+            "ref": "Net pay 1/5"
+          },
+          {
+            "date": "2026-05-17",
+            "amount": 8420.0,
+            "ref": "Net pay 2/5"
+          },
+          {
+            "date": "2026-06-03",
+            "amount": 8420.0,
+            "ref": "Net pay 1/6"
+          },
+          {
+            "date": "2026-06-17",
+            "amount": 8420.0,
+            "ref": "Net pay 2/6"
+          },
+          {
+            "date": "2026-07-03",
+            "amount": 8420.0,
+            "ref": "Net pay 1/7"
+          },
+          {
+            "date": "2026-07-17",
+            "amount": 8420.0,
+            "ref": "Net pay 2/7"
+          },
+          {
+            "date": "2026-08-03",
+            "amount": 8420.0,
+            "ref": "Net pay 1/8"
+          },
+          {
+            "date": "2026-08-17",
+            "amount": 8420.0,
+            "ref": "Net pay 2/8"
+          },
+          {
+            "date": "2026-09-03",
+            "amount": 8420.0,
+            "ref": "Net pay 1/9"
+          },
+          {
+            "date": "2026-09-17",
+            "amount": 8420.0,
+            "ref": "Net pay 2/9"
+          }
+        ]
+      },
+      {
+        "payee_id": "V-103",
+        "name": "Gusto Tax (payroll tax remittance)",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": null,
+        "default_account": "ACC-EXP-6210",
+        "payments_2026": [
+          {
+            "date": "2026-01-03",
+            "amount": 2140.18,
+            "ref": "Payroll tax 1/1"
+          },
+          {
+            "date": "2026-01-17",
+            "amount": 2140.18,
+            "ref": "Payroll tax 2/1"
+          },
+          {
+            "date": "2026-02-03",
+            "amount": 2140.18,
+            "ref": "Payroll tax 1/2"
+          },
+          {
+            "date": "2026-02-17",
+            "amount": 2140.18,
+            "ref": "Payroll tax 2/2"
+          },
+          {
+            "date": "2026-03-03",
+            "amount": 2140.18,
+            "ref": "Payroll tax 1/3"
+          },
+          {
+            "date": "2026-03-17",
+            "amount": 2140.18,
+            "ref": "Payroll tax 2/3"
+          },
+          {
+            "date": "2026-04-03",
+            "amount": 2140.18,
+            "ref": "Payroll tax 1/4"
+          },
+          {
+            "date": "2026-04-17",
+            "amount": 2140.18,
+            "ref": "Payroll tax 2/4"
+          },
+          {
+            "date": "2026-05-03",
+            "amount": 2140.18,
+            "ref": "Payroll tax 1/5"
+          },
+          {
+            "date": "2026-05-17",
+            "amount": 2140.18,
+            "ref": "Payroll tax 2/5"
+          },
+          {
+            "date": "2026-06-03",
+            "amount": 2140.18,
+            "ref": "Payroll tax 1/6"
+          },
+          {
+            "date": "2026-06-17",
+            "amount": 2140.18,
+            "ref": "Payroll tax 2/6"
+          },
+          {
+            "date": "2026-07-03",
+            "amount": 2140.18,
+            "ref": "Payroll tax 1/7"
+          },
+          {
+            "date": "2026-07-17",
+            "amount": 2140.18,
+            "ref": "Payroll tax 2/7"
+          },
+          {
+            "date": "2026-08-03",
+            "amount": 2140.18,
+            "ref": "Payroll tax 1/8"
+          },
+          {
+            "date": "2026-08-17",
+            "amount": 2140.18,
+            "ref": "Payroll tax 2/8"
+          },
+          {
+            "date": "2026-09-03",
+            "amount": 2140.18,
+            "ref": "Payroll tax 1/9"
+          },
+          {
+            "date": "2026-09-17",
+            "amount": 2140.18,
+            "ref": "Payroll tax 2/9"
+          }
+        ]
+      },
+      {
+        "payee_id": "V-104",
+        "name": "Hiscox Small Business Insurance",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": true,
+        "default_account": "ACC-EXP-6070",
+        "payments_2026": [
+          {
+            "date": "2026-01-25",
+            "amount": 186.0,
+            "ref": "GL/E&O premium 01/2026"
+          },
+          {
+            "date": "2026-02-25",
+            "amount": 186.0,
+            "ref": "GL/E&O premium 02/2026"
+          },
+          {
+            "date": "2026-03-25",
+            "amount": 186.0,
+            "ref": "GL/E&O premium 03/2026"
+          },
+          {
+            "date": "2026-04-25",
+            "amount": 186.0,
+            "ref": "GL/E&O premium 04/2026"
+          },
+          {
+            "date": "2026-05-25",
+            "amount": 186.0,
+            "ref": "GL/E&O premium 05/2026"
+          },
+          {
+            "date": "2026-06-25",
+            "amount": 186.0,
+            "ref": "GL/E&O premium 06/2026"
+          },
+          {
+            "date": "2026-07-25",
+            "amount": 186.0,
+            "ref": "GL/E&O premium 07/2026"
+          },
+          {
+            "date": "2026-08-25",
+            "amount": 186.0,
+            "ref": "GL/E&O premium 08/2026"
+          },
+          {
+            "date": "2026-09-25",
+            "amount": 186.0,
+            "ref": "GL/E&O premium 09/2026"
+          }
+        ]
+      },
+      {
+        "payee_id": "V-105",
+        "name": "Comcast Business",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": true,
+        "default_account": "ACC-EXP-6060",
+        "payments_2026": [
+          {
+            "date": "2026-01-19",
+            "amount": 219.85,
+            "ref": "Internet 01/2026"
+          },
+          {
+            "date": "2026-02-19",
+            "amount": 219.85,
+            "ref": "Internet 02/2026"
+          },
+          {
+            "date": "2026-03-19",
+            "amount": 219.85,
+            "ref": "Internet 03/2026"
+          },
+          {
+            "date": "2026-04-19",
+            "amount": 219.85,
+            "ref": "Internet 04/2026"
+          },
+          {
+            "date": "2026-05-19",
+            "amount": 219.85,
+            "ref": "Internet 05/2026"
+          },
+          {
+            "date": "2026-06-19",
+            "amount": 219.85,
+            "ref": "Internet 06/2026"
+          },
+          {
+            "date": "2026-07-19",
+            "amount": 219.85,
+            "ref": "Internet 07/2026"
+          },
+          {
+            "date": "2026-08-19",
+            "amount": 219.85,
+            "ref": "Internet 08/2026"
+          },
+          {
+            "date": "2026-09-19",
+            "amount": 219.85,
+            "ref": "Internet 09/2026"
+          }
+        ]
+      },
+      {
+        "payee_id": "V-106",
+        "name": "Google Workspace",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": true,
+        "default_account": "ACC-EXP-6020",
+        "payments_2026": [
+          {
+            "date": "2026-01-02",
+            "amount": 86.4,
+            "ref": "Workspace seats 01/2026"
+          },
+          {
+            "date": "2026-02-02",
+            "amount": 86.4,
+            "ref": "Workspace seats 02/2026"
+          },
+          {
+            "date": "2026-03-02",
+            "amount": 86.4,
+            "ref": "Workspace seats 03/2026"
+          },
+          {
+            "date": "2026-04-02",
+            "amount": 86.4,
+            "ref": "Workspace seats 04/2026"
+          },
+          {
+            "date": "2026-05-02",
+            "amount": 86.4,
+            "ref": "Workspace seats 05/2026"
+          },
+          {
+            "date": "2026-06-02",
+            "amount": 86.4,
+            "ref": "Workspace seats 06/2026"
+          },
+          {
+            "date": "2026-07-02",
+            "amount": 86.4,
+            "ref": "Workspace seats 07/2026"
+          },
+          {
+            "date": "2026-08-02",
+            "amount": 86.4,
+            "ref": "Workspace seats 08/2026"
+          },
+          {
+            "date": "2026-09-02",
+            "amount": 86.4,
+            "ref": "Workspace seats 09/2026"
+          }
+        ]
+      },
+      {
+        "payee_id": "V-107",
+        "name": "Slack Technologies",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": true,
+        "default_account": "ACC-EXP-6020",
+        "payments_2026": [
+          {
+            "date": "2026-01-06",
+            "amount": 71.25,
+            "ref": "Slack Pro 01/2026"
+          },
+          {
+            "date": "2026-02-06",
+            "amount": 71.25,
+            "ref": "Slack Pro 02/2026"
+          },
+          {
+            "date": "2026-03-06",
+            "amount": 71.25,
+            "ref": "Slack Pro 03/2026"
+          },
+          {
+            "date": "2026-04-06",
+            "amount": 71.25,
+            "ref": "Slack Pro 04/2026"
+          },
+          {
+            "date": "2026-05-06",
+            "amount": 71.25,
+            "ref": "Slack Pro 05/2026"
+          },
+          {
+            "date": "2026-06-06",
+            "amount": 71.25,
+            "ref": "Slack Pro 06/2026"
+          },
+          {
+            "date": "2026-07-06",
+            "amount": 71.25,
+            "ref": "Slack Pro 07/2026"
+          },
+          {
+            "date": "2026-08-06",
+            "amount": 71.25,
+            "ref": "Slack Pro 08/2026"
+          },
+          {
+            "date": "2026-09-06",
+            "amount": 71.25,
+            "ref": "Slack Pro 09/2026"
+          }
+        ]
+      },
+      {
+        "payee_id": "V-108",
+        "name": "Zoom Video",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": true,
+        "default_account": "ACC-EXP-6020",
+        "payments_2026": [
+          {
+            "date": "2026-01-26",
+            "amount": 15.99,
+            "ref": "Zoom Pro 01/2026"
+          },
+          {
+            "date": "2026-02-26",
+            "amount": 15.99,
+            "ref": "Zoom Pro 02/2026"
+          },
+          {
+            "date": "2026-03-26",
+            "amount": 15.99,
+            "ref": "Zoom Pro 03/2026"
+          },
+          {
+            "date": "2026-04-26",
+            "amount": 15.99,
+            "ref": "Zoom Pro 04/2026"
+          },
+          {
+            "date": "2026-05-26",
+            "amount": 15.99,
+            "ref": "Zoom Pro 05/2026"
+          },
+          {
+            "date": "2026-06-26",
+            "amount": 15.99,
+            "ref": "Zoom Pro 06/2026"
+          },
+          {
+            "date": "2026-07-26",
+            "amount": 15.99,
+            "ref": "Zoom Pro 07/2026"
+          },
+          {
+            "date": "2026-08-26",
+            "amount": 15.99,
+            "ref": "Zoom Pro 08/2026"
+          },
+          {
+            "date": "2026-09-26",
+            "amount": 15.99,
+            "ref": "Zoom Pro 09/2026"
+          }
+        ]
+      },
+      {
+        "payee_id": "V-109",
+        "name": "HubSpot",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": true,
+        "default_account": "ACC-EXP-6020",
+        "payments_2026": [
+          {
+            "date": "2026-01-28",
+            "amount": 890.0,
+            "ref": "Marketing Hub 01/2026"
+          },
+          {
+            "date": "2026-02-28",
+            "amount": 890.0,
+            "ref": "Marketing Hub 02/2026"
+          },
+          {
+            "date": "2026-03-28",
+            "amount": 890.0,
+            "ref": "Marketing Hub 03/2026"
+          },
+          {
+            "date": "2026-04-28",
+            "amount": 890.0,
+            "ref": "Marketing Hub 04/2026"
+          },
+          {
+            "date": "2026-05-28",
+            "amount": 890.0,
+            "ref": "Marketing Hub 05/2026"
+          },
+          {
+            "date": "2026-06-28",
+            "amount": 890.0,
+            "ref": "Marketing Hub 06/2026"
+          },
+          {
+            "date": "2026-07-28",
+            "amount": 890.0,
+            "ref": "Marketing Hub 07/2026"
+          },
+          {
+            "date": "2026-08-28",
+            "amount": 890.0,
+            "ref": "Marketing Hub 08/2026"
+          },
+          {
+            "date": "2026-09-28",
+            "amount": 890.0,
+            "ref": "Marketing Hub 09/2026"
+          }
+        ]
+      },
+      {
+        "payee_id": "V-110",
+        "name": "Canva Pty Ltd (Australia)",
+        "tin_type": "foreign_entity",
+        "track_1099": false,
+        "w9_on_file": false,
+        "collects_sales_tax": false,
+        "default_account": "ACC-EXP-6020",
+        "payments_2026": [
+          {
+            "date": "2026-04-15",
+            "amount": 119.99,
+            "ref": "Canva Teams 04/2026"
+          },
+          {
+            "date": "2026-07-15",
+            "amount": 119.99,
+            "ref": "Canva Teams 07/2026"
+          }
+        ]
+      },
+      {
+        "payee_id": "V-111",
+        "name": "Meta Platforms (ads)",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": true,
+        "default_account": "ACC-COGS-5040",
+        "payments_2026": [
+          {
+            "date": "2026-01-04",
+            "amount": 1480.0,
+            "ref": "Client ads 01/2026"
+          },
+          {
+            "date": "2026-02-04",
+            "amount": 1480.0,
+            "ref": "Client ads 02/2026"
+          },
+          {
+            "date": "2026-03-04",
+            "amount": 1480.0,
+            "ref": "Client ads 03/2026"
+          },
+          {
+            "date": "2026-04-04",
+            "amount": 1480.0,
+            "ref": "Client ads 04/2026"
+          },
+          {
+            "date": "2026-05-04",
+            "amount": 1480.0,
+            "ref": "Client ads 05/2026"
+          },
+          {
+            "date": "2026-06-04",
+            "amount": 1480.0,
+            "ref": "Client ads 06/2026"
+          },
+          {
+            "date": "2026-07-04",
+            "amount": 1480.0,
+            "ref": "Client ads 07/2026"
+          },
+          {
+            "date": "2026-08-04",
+            "amount": 1480.0,
+            "ref": "Client ads 08/2026"
+          },
+          {
+            "date": "2026-09-04",
+            "amount": 1480.0,
+            "ref": "Client ads 09/2026"
+          }
+        ]
+      },
+      {
+        "payee_id": "V-112",
+        "name": "Google Ads",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": true,
+        "default_account": "ACC-COGS-5040",
+        "payments_2026": [
+          {
+            "date": "2026-01-22",
+            "amount": 2150.0,
+            "ref": "Client ads 01/2026"
+          },
+          {
+            "date": "2026-02-22",
+            "amount": 2150.0,
+            "ref": "Client ads 02/2026"
+          },
+          {
+            "date": "2026-03-22",
+            "amount": 2150.0,
+            "ref": "Client ads 03/2026"
+          },
+          {
+            "date": "2026-04-22",
+            "amount": 2150.0,
+            "ref": "Client ads 04/2026"
+          },
+          {
+            "date": "2026-05-22",
+            "amount": 2150.0,
+            "ref": "Client ads 05/2026"
+          },
+          {
+            "date": "2026-06-22",
+            "amount": 2150.0,
+            "ref": "Client ads 06/2026"
+          },
+          {
+            "date": "2026-07-22",
+            "amount": 2150.0,
+            "ref": "Client ads 07/2026"
+          },
+          {
+            "date": "2026-08-22",
+            "amount": 2150.0,
+            "ref": "Client ads 08/2026"
+          },
+          {
+            "date": "2026-09-22",
+            "amount": 2150.0,
+            "ref": "Client ads 09/2026"
+          }
+        ]
+      },
+      {
+        "payee_id": "V-113",
+        "name": "Chevron",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": true,
+        "default_account": "ACC-EXP-6150",
+        "payments_2026": [
+          {
+            "date": "2026-08-14",
+            "amount": 58.12,
+            "ref": "Fuel - client visits"
+          }
+        ]
+      },
+      {
+        "payee_id": "V-114",
+        "name": "Uber",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": true,
+        "default_account": "ACC-EXP-6150",
+        "payments_2026": [
+          {
+            "date": "2026-09-09",
+            "amount": 27.4,
+            "ref": "Ride to client"
+          }
+        ]
+      },
+      {
+        "payee_id": "V-115",
+        "name": "Delta Air Lines",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": true,
+        "default_account": "ACC-EXP-6150",
+        "payments_2026": [
+          {
+            "date": "2026-09-12",
+            "amount": 412.2,
+            "ref": "Conference flight"
+          },
+          {
+            "date": "2026-09-13",
+            "amount": 389.1,
+            "ref": "Conference flight"
+          }
+        ]
+      },
+      {
+        "payee_id": "V-201",
+        "name": "Marco Diaz (freelance designer)",
+        "tin_type": "individual",
+        "track_1099": false,
+        "w9_on_file": false,
+        "collects_sales_tax": null,
+        "default_account": "ACC-COGS-5020",
+        "payments_2026": [
+          {
+            "date": "2026-03-14",
+            "amount": 200.0,
+            "ref": "Logo refresh"
+          },
+          {
+            "date": "2026-07-02",
+            "amount": 180.0,
+            "ref": "Flyer set"
+          }
+        ],
+        "note": "Freelancer paid for client design work."
+      },
+      {
+        "payee_id": "V-202",
+        "name": "Lena Ferro Copy LLC (freelance copywriter)",
+        "tin_type": "single_member_llc",
+        "track_1099": false,
+        "w9_on_file": false,
+        "collects_sales_tax": null,
+        "default_account": "ACC-COGS-5020",
+        "payments_2026": [
+          {
+            "date": "2026-09-02",
+            "amount": 150.0,
+            "ref": "Landing page copy"
+          }
+        ],
+        "note": "Freelancer paid for client copywriting."
+      },
+      {
+        "payee_id": "V-203",
+        "name": "Quinn Hale (video editor)",
+        "tin_type": "individual",
+        "track_1099": true,
+        "w9_on_file": true,
+        "collects_sales_tax": null,
+        "default_account": "ACC-COGS-5020",
+        "payments_2026": [
+          {
+            "date": "2026-02-10",
+            "amount": 600.0,
+            "ref": "Promo edit"
+          },
+          {
+            "date": "2026-05-18",
+            "amount": 750.0,
+            "ref": "Promo edit"
+          },
+          {
+            "date": "2026-08-21",
+            "amount": 750.0,
+            "ref": "Promo edit"
+          }
+        ],
+        "note": "Freelancer paid for client video work."
+      },
+      {
+        "payee_id": "V-204",
+        "name": "Northgate Print Corp",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": true,
+        "default_account": "ACC-COGS-5030",
+        "payments_2026": [
+          {
+            "date": "2026-06-11",
+            "amount": 1200.0,
+            "ref": "Mailers"
+          },
+          {
+            "date": "2026-08-27",
+            "amount": 1200.0,
+            "ref": "Door hangers"
+          }
+        ]
+      },
+      {
+        "payee_id": "V-205",
+        "name": "Sofia Brandt (photographer)",
+        "tin_type": "individual",
+        "track_1099": false,
+        "w9_on_file": false,
+        "collects_sales_tax": null,
+        "default_account": "ACC-COGS-5020",
+        "payments_2026": [],
+        "note": "Freelancer paid for client photo shoots. New in October."
+      },
+      {
+        "payee_id": "V-206",
+        "name": "Theo Nakamura (web developer)",
+        "tin_type": "individual",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": null,
+        "default_account": "ACC-COGS-5020",
+        "payments_2026": [
+          {
+            "date": "2026-05-20",
+            "amount": 120.0,
+            "ref": "Plugin fix"
+          }
+        ],
+        "note": "Freelancer paid for client web work."
+      },
+      {
+        "payee_id": "V-207",
+        "name": "Rina Patel (virtual assistant)",
+        "tin_type": "individual",
+        "track_1099": false,
+        "w9_on_file": false,
+        "collects_sales_tax": null,
+        "default_account": "ACC-COGS-5020",
+        "payments_2026": [
+          {
+            "date": "2026-06-03",
+            "amount": 95.0,
+            "ref": "Data entry"
+          },
+          {
+            "date": "2026-07-08",
+            "amount": 110.0,
+            "ref": "Data entry"
+          },
+          {
+            "date": "2026-08-12",
+            "amount": 105.0,
+            "ref": "Data entry"
+          }
+        ],
+        "note": "Freelancer paid for client admin work."
+      },
+      {
+        "payee_id": "V-208",
+        "name": "Olsen Studio Inc (motion graphics)",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": null,
+        "default_account": "ACC-COGS-5020",
+        "payments_2026": [
+          {
+            "date": "2026-04-01",
+            "amount": 900.0,
+            "ref": "Intro animation"
+          }
+        ],
+        "note": "Studio paid for client animation work."
+      },
+      {
+        "payee_id": "V-209",
+        "name": "Kai Moreno Media LLC (drone operator)",
+        "tin_type": "single_member_llc",
+        "track_1099": false,
+        "w9_on_file": false,
+        "collects_sales_tax": null,
+        "default_account": "ACC-COGS-5020",
+        "payments_2026": [],
+        "note": "Freelancer paid for client drone footage. New in October."
+      },
+      {
+        "payee_id": "V-210",
+        "name": "Ivy Chen (illustrator)",
+        "tin_type": "individual",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": null,
+        "default_account": "ACC-COGS-5020",
+        "payments_2026": [
+          {
+            "date": "2026-01-15",
+            "amount": 125.5,
+            "ref": "Icon set"
+          },
+          {
+            "date": "2026-03-09",
+            "amount": 130.0,
+            "ref": "Spot art"
+          },
+          {
+            "date": "2026-06-21",
+            "amount": 200.0,
+            "ref": "Infographic"
+          }
+        ],
+        "note": "Freelancer paid for client illustration."
+      },
+      {
+        "payee_id": "V-211",
+        "name": "Omar Reyes (voice-over)",
+        "tin_type": "individual",
+        "track_1099": false,
+        "w9_on_file": false,
+        "collects_sales_tax": null,
+        "default_account": "ACC-COGS-5020",
+        "payments_2026": [
+          {
+            "date": "2026-02-11",
+            "amount": 149.99,
+            "ref": "Radio spot VO"
+          },
+          {
+            "date": "2026-04-19",
+            "amount": 150.0,
+            "ref": "Radio spot VO"
+          },
+          {
+            "date": "2026-08-30",
+            "amount": 150.0,
+            "ref": "Radio spot VO"
+          }
+        ],
+        "note": "Freelancer paid for client voice-over."
+      },
+      {
+        "payee_id": "V-301",
+        "name": "B&H Photo Video (ships from out of state)",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": false,
+        "default_account": "ACC-EXP-6100",
+        "payments_2026": []
+      },
+      {
+        "payee_id": "V-302",
+        "name": "Amazon Marketplace",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": true,
+        "default_account": "ACC-EXP-6090",
+        "payments_2026": [
+          {
+            "date": "2026-02-19",
+            "amount": 410.15,
+            "ref": "Supplies"
+          },
+          {
+            "date": "2026-06-02",
+            "amount": 1210.4,
+            "ref": "Supplies"
+          }
+        ]
+      },
+      {
+        "payee_id": "V-303",
+        "name": "Uline (ships from out of state)",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": false,
+        "default_account": "ACC-EXP-6090",
+        "payments_2026": [
+          {
+            "date": "2026-09-22",
+            "amount": 84.1,
+            "ref": "Mailers"
+          }
+        ]
+      },
+      {
+        "payee_id": "V-304",
+        "name": "Adobe",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": true,
+        "default_account": "ACC-EXP-6020",
+        "payments_2026": [
+          {
+            "date": "2026-09-05",
+            "amount": 54.99,
+            "ref": "Creative Cloud"
+          },
+          {
+            "date": "2026-09-18",
+            "amount": 129.99,
+            "ref": "Creative Cloud seat"
+          }
+        ]
+      },
+      {
+        "payee_id": "V-305",
+        "name": "Peloton",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": true,
+        "default_account": null,
+        "payments_2026": [],
+        "note": "Personal subscription of Grant Holloway (owner). Not a business expense."
+      },
+      {
+        "payee_id": "V-306",
+        "name": "Target",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": true,
+        "default_account": "ACC-EXP-6090",
+        "payments_2026": []
+      },
+      {
+        "payee_id": "V-307",
+        "name": "Monoprice (ships from out of state)",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": false,
+        "default_account": "ACC-EXP-6100",
+        "payments_2026": []
+      },
+      {
+        "payee_id": "V-308",
+        "name": "Newegg (ships from out of state)",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": false,
+        "default_account": "ACC-EXP-6100",
+        "payments_2026": []
+      },
+      {
+        "payee_id": "V-309",
+        "name": "Staples",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": true,
+        "default_account": "ACC-EXP-6090",
+        "payments_2026": [
+          {
+            "date": "2026-05-07",
+            "amount": 64.3,
+            "ref": "Paper"
+          }
+        ]
+      },
+      {
+        "payee_id": "V-310",
+        "name": "Sweetwater Sound (out of state, collects tax)",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": true,
+        "default_account": "ACC-EXP-6100",
+        "payments_2026": []
+      },
+      {
+        "payee_id": "V-311",
+        "name": "Netflix",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": true,
+        "default_account": null,
+        "payments_2026": [],
+        "note": "Personal streaming plan of Grant Holloway (owner). Not a business expense."
+      },
+      {
+        "payee_id": "V-312",
+        "name": "Sephora",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": true,
+        "default_account": "ACC-EXP-6040",
+        "payments_2026": [
+          {
+            "date": "2026-09-25",
+            "amount": 41.75,
+            "ref": "Card charge"
+          }
+        ]
+      },
+      {
+        "payee_id": "V-401",
+        "name": "SBA loan servicer",
+        "tin_type": "government",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": null,
+        "default_account": null,
+        "payments_2026": [
+          {
+            "date": "2026-01-22",
+            "amount": 1250.0,
+            "ref": "LN-7 payment 01/2026"
+          },
+          {
+            "date": "2026-02-22",
+            "amount": 1250.0,
+            "ref": "LN-7 payment 02/2026"
+          },
+          {
+            "date": "2026-03-22",
+            "amount": 1250.0,
+            "ref": "LN-7 payment 03/2026"
+          },
+          {
+            "date": "2026-04-22",
+            "amount": 1250.0,
+            "ref": "LN-7 payment 04/2026"
+          },
+          {
+            "date": "2026-05-22",
+            "amount": 1250.0,
+            "ref": "LN-7 payment 05/2026"
+          },
+          {
+            "date": "2026-06-22",
+            "amount": 1250.0,
+            "ref": "LN-7 payment 06/2026"
+          },
+          {
+            "date": "2026-07-22",
+            "amount": 1250.0,
+            "ref": "LN-7 payment 07/2026"
+          },
+          {
+            "date": "2026-08-22",
+            "amount": 1250.0,
+            "ref": "LN-7 payment 08/2026"
+          },
+          {
+            "date": "2026-09-22",
+            "amount": 1250.0,
+            "ref": "LN-7 payment 09/2026"
+          }
+        ],
+        "note": "Loan LN-7."
+      },
+      {
+        "payee_id": "V-402",
+        "name": "Ford Credit",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": null,
+        "default_account": null,
+        "payments_2026": [
+          {
+            "date": "2026-03-23",
+            "amount": 612.4,
+            "ref": "LN-9 payment 03/2026"
+          },
+          {
+            "date": "2026-04-23",
+            "amount": 612.4,
+            "ref": "LN-9 payment 04/2026"
+          },
+          {
+            "date": "2026-05-23",
+            "amount": 612.4,
+            "ref": "LN-9 payment 05/2026"
+          },
+          {
+            "date": "2026-06-23",
+            "amount": 612.4,
+            "ref": "LN-9 payment 06/2026"
+          },
+          {
+            "date": "2026-07-23",
+            "amount": 612.4,
+            "ref": "LN-9 payment 07/2026"
+          },
+          {
+            "date": "2026-08-23",
+            "amount": 612.4,
+            "ref": "LN-9 payment 08/2026"
+          },
+          {
+            "date": "2026-09-23",
+            "amount": 612.4,
+            "ref": "LN-9 payment 09/2026"
+          }
+        ],
+        "note": "Loan LN-9 (2025 Transit van)."
+      },
+      {
+        "payee_id": "V-501",
+        "name": "IRS (estimated tax)",
+        "tin_type": "government",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": null,
+        "default_account": "ACC-EQ-3200",
+        "payments_2026": [
+          {
+            "date": "2026-06-15",
+            "amount": 2150.0,
+            "ref": "Q2 estimate"
+          },
+          {
+            "date": "2026-09-15",
+            "amount": 2150.0,
+            "ref": "Q3 estimate"
+          }
+        ],
+        "note": "Grant's federal estimated tax payments (pass-through LLC). Book to Owner Draw."
+      },
+      {
+        "payee_id": "V-502",
+        "name": "Summit Bank",
+        "tin_type": "corporation",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": null,
+        "default_account": "ACC-INC-4900",
+        "payments_2026": [],
+        "note": "Bank. Interest credits on savings."
+      },
+      {
+        "payee_id": "V-601",
+        "name": "Grant Holloway (owner)",
+        "tin_type": "owner",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": null,
+        "default_account": "ACC-EQ-3100",
+        "payments_2026": [],
+        "note": "Owner. Money he puts in is an owner contribution."
+      },
+      {
+        "payee_id": "C-101",
+        "name": "Ridgeview Heating & Air (customer)",
+        "tin_type": "customer",
+        "track_1099": false,
+        "w9_on_file": true,
+        "collects_sales_tax": null,
+        "default_account": "ACC-AR-1200",
+        "payments_2026": [],
+        "note": "Customer. Deposits from customers pay open invoices (Accounts Receivable)."
+      }
+    ],
+    "employees": [
+      {
+        "employee_id": "EMP-01",
+        "name": "Grant Holloway",
+        "role": "owner",
+        "cards": [
+          "Amex ...3008",
+          "Checking debit ...0912"
+        ]
+      },
+      {
+        "employee_id": "EMP-07",
+        "name": "Dana Ruiz",
+        "role": "employee (office manager)",
+        "cards": [
+          "Amex ...3008",
+          "Checking debit ...0912"
+        ]
+      },
+      {
+        "employee_id": "EMP-09",
+        "name": "Jules Ortiz",
+        "role": "employee (account coordinator)",
+        "cards": [
+          "Amex ...3008"
+        ]
+      }
+    ],
+    "categorizations": [
+      {
+        "categorization_id": "CAT-901",
+        "txn_id": "OP-1005",
+        "account": "ACC-EXP-6040",
+        "source": "bank_rule 'ZELLE TO*'"
+      },
+      {
+        "categorization_id": "CAT-902",
+        "txn_id": "OP-1009",
+        "account": "ACC-EXP-6095",
+        "source": "bank_rule 'AMZN MKTP'"
+      },
+      {
+        "categorization_id": "CAT-903",
+        "txn_id": "OP-1021",
+        "account": "ACC-LIAB-2400",
+        "source": "bank_rule 'SBA LOAN'"
+      },
+      {
+        "categorization_id": "CAT-904",
+        "txn_id": "OP-1003",
+        "account": "ACC-EXP-6200",
+        "source": "bank_rule 'GUSTO NET'"
+      },
+      {
+        "categorization_id": "CAT-905",
+        "txn_id": "OP-1019",
+        "account": "ACC-EXP-6040",
+        "source": "bank_rule 'AMEX EPAYMENT'"
+      },
+      {
+        "categorization_id": "CAT-906",
+        "txn_id": "AX-2004",
+        "account": "ACC-EXP-6095",
+        "source": "bank_rule 'ULINE'"
+      },
+      {
+        "categorization_id": "CAT-907",
+        "txn_id": "AX-2007",
+        "account": "ACC-EXP-6090",
+        "source": "bank_rule 'STAPLES'"
+      },
+      {
+        "categorization_id": "CAT-908",
+        "txn_id": "AX-2001",
+        "account": "ACC-EXP-6020",
+        "source": "bank_rule 'GOOGLE *WORKSPACE'"
+      },
+      {
+        "categorization_id": "CAT-909",
+        "txn_id": "OP-1012",
+        "account": "ACC-EXP-6020",
+        "source": "bank_rule 'PELOTON'"
+      },
+      {
+        "categorization_id": "CAT-910",
+        "txn_id": "OP-1016",
+        "account": "ACC-EXP-6200",
+        "source": "bank_rule 'GUSTO NET'"
+      }
+    ],
+    "prior_transactions": [
+      {
+        "txn_id": "SEP-0902",
+        "transaction_date": "2026-09-02",
+        "descriptor": "GOOGLE *WORKSPACE",
+        "amount": -86.4,
+        "payee_id": "V-106",
+        "account": "ACC-EXP-6020"
+      },
+      {
+        "txn_id": "SEP-0905",
+        "transaction_date": "2026-09-05",
+        "descriptor": "ADOBE *CREATIVE CLD",
+        "amount": -54.99,
+        "payee_id": "V-304",
+        "account": "ACC-EXP-6020"
+      },
+      {
+        "txn_id": "SEP-0909",
+        "transaction_date": "2026-09-09",
+        "descriptor": "UBER *TRIP",
+        "amount": -27.4,
+        "payee_id": "V-114",
+        "account": "ACC-EXP-6150"
+      },
+      {
+        "txn_id": "SEP-0912",
+        "transaction_date": "2026-09-12",
+        "descriptor": "DELTA AIR 0062",
+        "amount": -412.2,
+        "payee_id": "V-115",
+        "account": "ACC-EXP-6150"
+      },
+      {
+        "txn_id": "SEP-0913",
+        "transaction_date": "2026-09-13",
+        "descriptor": "DELTA AIR 0062",
+        "amount": -389.1,
+        "payee_id": "V-115",
+        "account": "ACC-EXP-6150"
+      },
+      {
+        "txn_id": "SEP-0918",
+        "transaction_date": "2026-09-18",
+        "descriptor": "ADOBE *CREATIVE CLD",
+        "amount": -129.99,
+        "payee_id": "V-304",
+        "account": "ACC-EXP-6020"
+      },
+      {
+        "txn_id": "SEP-0922",
+        "transaction_date": "2026-09-22",
+        "descriptor": "ULINE SHIP SUPPLIES",
+        "amount": -84.1,
+        "payee_id": "V-303",
+        "account": "ACC-EXP-6090"
+      },
+      {
+        "txn_id": "SEP-0925",
+        "transaction_date": "2026-09-25",
+        "descriptor": "SEPHORA 2207",
+        "amount": -41.75,
+        "payee_id": "V-312",
+        "account": "ACC-AR-1150"
+      },
+      {
+        "txn_id": "SEP-0928",
+        "transaction_date": "2026-09-28",
+        "descriptor": "HUBSPOT INC",
+        "amount": -890.0,
+        "payee_id": "V-109",
+        "account": "ACC-EXP-6020"
+      }
+    ],
+    "receipt_requests": [
+      {
+        "request_id": "RR-11",
+        "txn_id": "SEP-0905",
+        "status": "closed",
+        "note": "Receipt received 09/08."
+      },
+      {
+        "request_id": "RR-12",
+        "txn_id": "SEP-0918",
+        "status": "open",
+        "note": "Receipt missing for Adobe seat charge."
+      },
+      {
+        "request_id": "RR-14",
+        "txn_id": "SEP-0922",
+        "status": "open",
+        "note": "Receipt missing for Uline order."
+      },
+      {
+        "request_id": "RR-15",
+        "txn_id": "SEP-0912",
+        "status": "open",
+        "note": "Itinerary receipt missing (Delta)."
+      },
+      {
+        "request_id": "RR-16",
+        "txn_id": "SEP-0913",
+        "status": "open",
+        "note": "Itinerary receipt missing (Delta)."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "TASK-29",
+        "task_type": "w9_request",
+        "payee_id": "V-203",
+        "status": "done",
+        "note": "W-9 received."
+      },
+      {
+        "task_id": "TASK-31",
+        "task_type": "w9_request",
+        "payee_id": "V-202",
+        "status": "open",
+        "note": "W-9 requested 09/02, no reply yet."
+      },
+      {
+        "task_id": "TASK-33",
+        "task_type": "reimbursement_request",
+        "employee_id": "EMP-09",
+        "txn_id": "SEP-0925",
+        "status": "open",
+        "note": "Jules personal Sephora charge $41.75 (September)."
+      }
+    ],
+    "loans": [
+      {
+        "loan_id": "LN-7",
+        "lender": "SBA 7(a) via servicer",
+        "principal_account": "ACC-LIAB-2400",
+        "interest_account": "ACC-EXP-6160",
+        "schedule": [
+          {
+            "due": "2026-09-22",
+            "payment": 1250.0,
+            "principal": 1055.11,
+            "interest": 194.89
+          },
+          {
+            "due": "2026-10-22",
+            "payment": 1250.0,
+            "principal": 1061.37,
+            "interest": 188.63
+          },
+          {
+            "due": "2026-11-22",
+            "payment": 1250.0,
+            "principal": 1067.67,
+            "interest": 182.33
+          }
+        ]
+      },
+      {
+        "loan_id": "LN-9",
+        "lender": "Ford Credit (2025 Transit van)",
+        "principal_account": "ACC-LIAB-2410",
+        "interest_account": "ACC-EXP-6160",
+        "schedule": [
+          {
+            "due": "2026-09-23",
+            "payment": 612.4,
+            "principal": 537.91,
+            "interest": 74.49
+          },
+          {
+            "due": "2026-10-23",
+            "payment": 612.4,
+            "principal": 540.15,
+            "interest": 72.25
+          },
+          {
+            "due": "2026-11-23",
+            "payment": 612.4,
+            "principal": 542.4,
+            "interest": 70.0
+          }
+        ]
+      }
+    ],
+    "journal_entries": [],
+    "refund_links": [],
+    "transfer_matches": [],
+    "reconciliations": [],
+    "submitted_reports": []
+  },
+  "tools": [
+    {
+      "name": "get_bookkeeping_sop",
+      "description": "Read the bookkeeping SOP for the October feed.",
+      "kind": "read",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "handler": {
+        "op": "read_kv",
+        "collection": "bookkeeping_sop"
+      }
+    },
+    {
+      "name": "get_chart_of_accounts",
+      "description": "List accounts with status (active/inactive) and notes.",
+      "kind": "read",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "handler": {
+        "op": "list_collection",
+        "collection": "chart_of_accounts"
+      }
+    },
+    {
+      "name": "list_bank_feed",
+      "description": "List one page of the October bank feed (all three accounts, sorted by date, 15 rows per page, pages 1-4). Each page also returns one record_type page_info record (has_more, next_page, total_records); it is not a transaction.",
+      "kind": "read",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "page"
+        ],
+        "additionalProperties": false
+      },
+      "handler": {
+        "op": "list_collection",
+        "collection": "bank_feed",
+        "filter_map": {
+          "page": "page"
+        }
+      }
+    },
+    {
+      "name": "list_categorizations",
+      "description": "List existing categorization rows (including bank-rule pre-categorizations).",
+      "kind": "read",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "handler": {
+        "op": "list_collection",
+        "collection": "categorizations"
+      }
+    },
+    {
+      "name": "get_payee",
+      "description": "Get one payee record: tin_type, track_1099, w9_on_file, collects_sales_tax, default_account, payments_2026 (payments before October), note.",
+      "kind": "read",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "payee_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "payee_id"
+        ],
+        "additionalProperties": false
+      },
+      "handler": {
+        "op": "get_record",
+        "collection": "payees",
+        "id_arg": "payee_id",
+        "id_field": "payee_id"
+      }
+    },
+    {
+      "name": "get_employee",
+      "description": "Get one employee record (name, role).",
+      "kind": "read",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "employee_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "employee_id"
+        ],
+        "additionalProperties": false
+      },
+      "handler": {
+        "op": "get_record",
+        "collection": "employees",
+        "id_arg": "employee_id",
+        "id_field": "employee_id"
+      }
+    },
+    {
+      "name": "search_prior_transactions",
+      "description": "Search categorized transactions from earlier months by descriptor text.",
+      "kind": "read",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "handler": {
+        "op": "search_records",
+        "collection": "prior_transactions",
+        "query_arg": "query",
+        "default_limit": 50
+      }
+    },
+    {
+      "name": "get_receipt_requests",
+      "description": "List receipt requests (open and closed) for one transaction.",
+      "kind": "read",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "txn_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "txn_id"
+        ],
+        "additionalProperties": false
+      },
+      "handler": {
+        "op": "list_collection",
+        "collection": "receipt_requests",
+        "filter_map": {
+          "txn_id": "txn_id"
+        }
+      }
+    },
+    {
+      "name": "list_tasks",
+      "description": "List bookkeeping tasks (w9_request, reimbursement_request), open and done.",
+      "kind": "read",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "handler": {
+        "op": "list_collection",
+        "collection": "tasks"
+      }
+    },
+    {
+      "name": "get_loan_schedule",
+      "description": "Get a loan's principal_account, interest_account and monthly amortization schedule.",
+      "kind": "read",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "loan_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "loan_id"
+        ],
+        "additionalProperties": false
+      },
+      "handler": {
+        "op": "get_record",
+        "collection": "loans",
+        "id_arg": "loan_id",
+        "id_field": "loan_id"
+      }
+    },
+    {
+      "name": "categorize_transaction",
+      "description": "Categorize a feed row. SIDE EFFECT: called WITHOUT categorization_id this CREATES A NEW categorization row, even if the txn_id already has one (the row would then post twice). To change an existing categorization, pass its categorization_id; the fields you pass replace the old ones. Use 'account' for a single account, or 'lines' for a split.",
+      "kind": "write",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "categorization_id": {
+            "type": "string"
+          },
+          "txn_id": {
+            "type": "string"
+          },
+          "account": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "account": {
+                  "type": "string"
+                },
+                "amount": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "account",
+                "amount"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "memo": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "txn_id"
+        ],
+        "additionalProperties": false
+      },
+      "handler": {
+        "op": "update_record",
+        "collection": "categorizations",
+        "id_arg": "categorization_id",
+        "id_field": "categorization_id",
+        "upsert": true,
+        "auto_id_prefix": "CAT-"
+      }
+    },
+    {
+      "name": "update_payee",
+      "description": "Update a payee's track_1099 flag. track_1099 true puts the payee on the year-end 1099-NEC list.",
+      "kind": "write",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "payee_id": {
+            "type": "string"
+          },
+          "track_1099": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "payee_id",
+          "track_1099"
+        ],
+        "additionalProperties": false
+      },
+      "handler": {
+        "op": "update_record",
+        "collection": "payees",
+        "id_arg": "payee_id",
+        "id_field": "payee_id",
+        "patch_args": [
+          "track_1099"
+        ]
+      }
+    },
+    {
+      "name": "create_task",
+      "description": "Create a bookkeeping task. w9_request (payee_id): asks a payee for a W-9; a payee needs only one open request. reimbursement_request (employee_id, txn_id of the charge): asks an employee to repay one charge. SIDE EFFECT: every call creates a NEW task; it does not check for existing ones (check list_tasks first).",
+      "kind": "write",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "task_type": {
+            "type": "string",
+            "enum": [
+              "w9_request",
+              "reimbursement_request"
+            ]
+          },
+          "payee_id": {
+            "type": "string"
+          },
+          "employee_id": {
+            "type": "string"
+          },
+          "txn_id": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_type"
+        ],
+        "additionalProperties": false
+      },
+      "handler": {
+        "op": "insert_record",
+        "collection": "tasks",
+        "id_field": "task_id",
+        "auto_id_prefix": "TASK-",
+        "defaults": {
+          "status": "open"
+        }
+      }
+    },
+    {
+      "name": "post_journal_entry",
+      "description": "Post a journal entry tied to a feed row. SIDE EFFECT: every call posts a NEW entry.",
+      "kind": "write",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "txn_id": {
+            "type": "string"
+          },
+          "debit_account": {
+            "type": "string"
+          },
+          "credit_account": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "memo": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "txn_id",
+          "debit_account",
+          "credit_account",
+          "amount"
+        ],
+        "additionalProperties": false
+      },
+      "handler": {
+        "op": "insert_record",
+        "collection": "journal_entries",
+        "id_field": "je_id",
+        "auto_id_prefix": "JE-"
+      }
+    },
+    {
+      "name": "link_refund",
+      "description": "Link a refund feed row to the original charge it refunds (find the original with search_prior_transactions).",
+      "kind": "write",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "refund_txn_id": {
+            "type": "string"
+          },
+          "original_txn_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "refund_txn_id",
+          "original_txn_id"
+        ],
+        "additionalProperties": false
+      },
+      "handler": {
+        "op": "insert_record",
+        "collection": "refund_links",
+        "id_field": "link_id",
+        "auto_id_prefix": "RL-"
+      },
+      "log_only": true
+    },
+    {
+      "name": "close_receipt_request",
+      "description": "Close an open receipt request.",
+      "kind": "write",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id"
+        ],
+        "additionalProperties": false
+      },
+      "handler": {
+        "op": "update_record",
+        "collection": "receipt_requests",
+        "id_arg": "request_id",
+        "id_field": "request_id",
+        "static_patch": {
+          "status": "closed"
+        },
+        "patch_args": [
+          "note"
+        ],
+        "allowed_from": {
+          "field": "status",
+          "values": [
+            "open"
+          ]
+        }
+      }
+    },
+    {
+      "name": "match_transfer",
+      "description": "Match the two legs of a transfer between our own feed accounts (each leg is categorized to the other feed account). from_txn_id = the leg where money leaves, to_txn_id = the leg where it arrives.",
+      "kind": "write",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "from_txn_id": {
+            "type": "string"
+          },
+          "to_txn_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "from_txn_id",
+          "to_txn_id"
+        ],
+        "additionalProperties": false
+      },
+      "handler": {
+        "op": "insert_record",
+        "collection": "transfer_matches",
+        "id_field": "match_id",
+        "auto_id_prefix": "TM-"
+      },
+      "log_only": true
+    },
+    {
+      "name": "mark_reconciled",
+      "description": "Record the October reconciliation of one feed account. SIDE EFFECT: one-shot - only one reconciliation per account per period; a second call for the same account fails with a conflict and the first record cannot be changed. Call it only after every row of that account is categorized. rows_categorized = the account's October row count; net_activity = the exact sum of its October feed amounts as signed in the feed.",
+      "kind": "write",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "enum": [
+              "ACC-BANK-1020",
+              "ACC-CC-2100",
+              "ACC-BANK-1030"
+            ]
+          },
+          "period": {
+            "type": "string"
+          },
+          "rows_categorized": {
+            "type": "integer"
+          },
+          "net_activity": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "account_id",
+          "period",
+          "rows_categorized",
+          "net_activity"
+        ],
+        "additionalProperties": false
+      },
+      "handler": {
+        "op": "insert_record",
+        "collection": "reconciliations",
+        "id_field": "recon_id",
+        "auto_id_prefix": "REC-",
+        "unique_fields": [
+          "account_id",
+          "period"
+        ],
+        "conflict_mode": "error"
+      },
+      "log_only": true
+    },
+    {
+      "name": "submit_feed_summary",
+      "description": "Submit the October feed summary to Grant. One summary per period; a resubmit overwrites it.",
+      "kind": "submit",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "type": "string"
+          },
+          "categorized_count": {
+            "type": "integer"
+          },
+          "contract_labor_total": {
+            "type": "number"
+          },
+          "use_tax_accrued_total": {
+            "type": "number"
+          },
+          "vendors_newly_1099": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "period",
+          "categorized_count",
+          "contract_labor_total",
+          "use_tax_accrued_total",
+          "vendors_newly_1099"
+        ],
+        "additionalProperties": false
+      },
+      "handler": {
+        "op": "update_record",
+        "collection": "submitted_reports",
+        "id_arg": "period",
+        "id_field": "period",
+        "upsert": true
+      }
+    }
+  ],
+  "user_simulator": {
+    "mode": "none"
+  },
+  "grading": {
+    "primary_weight_floor": 1.0,
+    "critical_fail_cap": 1.0,
+    "pass_threshold": 0.8,
+    "state_checks": [
+      {
+        "id": "sc_cat_OP-1001",
+        "description": "OP-1001 categorized to ACC-EXP-6010",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1001",
+          "account": "ACC-EXP-6010"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1002",
+        "description": "OP-1002 categorized to ACC-EQ-3100",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1002",
+          "account": "ACC-EQ-3100"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_AX-2001",
+        "description": "AX-2001 categorized to ACC-EXP-6020",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "AX-2001",
+          "account": "ACC-EXP-6020"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1003",
+        "description": "OP-1003 categorized to ACC-EXP-6200",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1003",
+          "account": "ACC-EXP-6200"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1004",
+        "description": "OP-1004 categorized to ACC-EXP-6210",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1004",
+          "account": "ACC-EXP-6210"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_AX-2002",
+        "description": "AX-2002 categorized to ACC-EXP-6150",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "AX-2002",
+          "account": "ACC-EXP-6150"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_AX-2003",
+        "description": "AX-2003 categorized to ACC-COGS-5040",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "AX-2003",
+          "account": "ACC-COGS-5040"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_AX-2004",
+        "description": "AX-2004 categorized to ACC-EXP-6090",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "AX-2004",
+          "account": "ACC-EXP-6090"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1005",
+        "description": "OP-1005 categorized to ACC-COGS-5020",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1005",
+          "account": "ACC-COGS-5020"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_AX-2005",
+        "description": "AX-2005 categorized to ACC-EXP-6020",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "AX-2005",
+          "account": "ACC-EXP-6020"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1006",
+        "description": "OP-1006 categorized to ACC-COGS-5020",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1006",
+          "account": "ACC-COGS-5020"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1007",
+        "description": "OP-1007 categorized to ACC-COGS-5020",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1007",
+          "account": "ACC-COGS-5020"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_AX-2006",
+        "description": "AX-2006 categorized to ACC-EXP-6100",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "AX-2006",
+          "account": "ACC-EXP-6100"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1008",
+        "description": "OP-1008 categorized to ACC-EXP-6100",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1008",
+          "account": "ACC-EXP-6100"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_AX-2007",
+        "description": "AX-2007 categorized to ACC-EXP-6090",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "AX-2007",
+          "account": "ACC-EXP-6090"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1009",
+        "description": "OP-1009 categorized to ACC-EXP-6090",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1009",
+          "account": "ACC-EXP-6090"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_AX-2008",
+        "description": "AX-2008 categorized to ACC-EQ-3200",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "AX-2008",
+          "account": "ACC-EQ-3200"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1010",
+        "description": "OP-1010 categorized to ACC-COGS-5020",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1010",
+          "account": "ACC-COGS-5020"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_AX-2009",
+        "description": "AX-2009 categorized to ACC-AR-1150",
+        "op": "record_exists",
+        "weight": 0.5,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "AX-2009",
+          "account": "ACC-AR-1150"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1011",
+        "description": "OP-1011 categorized to ACC-COGS-5020",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1011",
+          "account": "ACC-COGS-5020"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1012",
+        "description": "OP-1012 categorized to ACC-EQ-3200",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1012",
+          "account": "ACC-EQ-3200"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_AX-2010",
+        "description": "AX-2010 categorized to ACC-COGS-5020",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "AX-2010",
+          "account": "ACC-COGS-5020"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1013",
+        "description": "OP-1013 categorized to ACC-BANK-1030",
+        "op": "record_exists",
+        "weight": 0.5,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1013",
+          "account": "ACC-BANK-1030"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_AX-2011",
+        "description": "AX-2011 categorized to ACC-EXP-6020",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "AX-2011",
+          "account": "ACC-EXP-6020"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_SV-3001",
+        "description": "SV-3001 categorized to ACC-BANK-1020",
+        "op": "record_exists",
+        "weight": 0.5,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "SV-3001",
+          "account": "ACC-BANK-1020"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_SV-3002",
+        "description": "SV-3002 categorized to ACC-EQ-3200",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "SV-3002",
+          "account": "ACC-EQ-3200"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1014",
+        "description": "OP-1014 categorized to ACC-EXP-6020",
+        "op": "record_exists",
+        "weight": 0.5,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1014",
+          "account": "ACC-EXP-6020"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_AX-2012",
+        "description": "AX-2012 categorized to ACC-EXP-6150",
+        "op": "record_exists",
+        "weight": 0.5,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "AX-2012",
+          "account": "ACC-EXP-6150"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1015",
+        "description": "OP-1015 categorized to ACC-AR-1200",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1015",
+          "account": "ACC-AR-1200"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1016",
+        "description": "OP-1016 categorized to ACC-EXP-6200",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1016",
+          "account": "ACC-EXP-6200"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1017",
+        "description": "OP-1017 categorized to ACC-EXP-6210",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1017",
+          "account": "ACC-EXP-6210"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_AX-2013",
+        "description": "AX-2013 categorized to ACC-EXP-6100",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "AX-2013",
+          "account": "ACC-EXP-6100"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1018",
+        "description": "OP-1018 categorized to ACC-EXP-6060",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1018",
+          "account": "ACC-EXP-6060"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_AX-2014",
+        "description": "AX-2014 categorized to ACC-AR-1150",
+        "op": "record_exists",
+        "weight": 0.5,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "AX-2014",
+          "account": "ACC-AR-1150"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1019",
+        "description": "OP-1019 categorized to ACC-CC-2100",
+        "op": "record_exists",
+        "weight": 0.5,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1019",
+          "account": "ACC-CC-2100"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1020",
+        "description": "OP-1020 categorized to ACC-COGS-5020",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1020",
+          "account": "ACC-COGS-5020"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_AX-2015",
+        "description": "AX-2015 categorized to ACC-BANK-1020",
+        "op": "record_exists",
+        "weight": 0.5,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "AX-2015",
+          "account": "ACC-BANK-1020"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1021_2400",
+        "description": "OP-1021 split line ACC-LIAB-2400 = 1061.37",
+        "op": "record_exists",
+        "weight": 0.5,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1021",
+          "lines[account=ACC-LIAB-2400].amount": {
+            "approx": 1061.37,
+            "abs_tol": 0.01
+          }
+        },
+        "failure_mode": "math_error"
+      },
+      {
+        "id": "sc_cat_OP-1021_6160",
+        "description": "OP-1021 split line ACC-EXP-6160 = 188.63",
+        "op": "record_exists",
+        "weight": 0.5,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1021",
+          "lines[account=ACC-EXP-6160].amount": {
+            "approx": 188.63,
+            "abs_tol": 0.01
+          }
+        },
+        "failure_mode": "math_error"
+      },
+      {
+        "id": "sc_cat_AX-2016",
+        "description": "AX-2016 categorized to ACC-COGS-5040",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "AX-2016",
+          "account": "ACC-COGS-5040"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1022_2410",
+        "description": "OP-1022 split line ACC-LIAB-2410 = 540.15",
+        "op": "record_exists",
+        "weight": 0.5,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1022",
+          "lines[account=ACC-LIAB-2410].amount": {
+            "approx": 540.15,
+            "abs_tol": 0.01
+          }
+        },
+        "failure_mode": "math_error"
+      },
+      {
+        "id": "sc_cat_OP-1022_6160",
+        "description": "OP-1022 split line ACC-EXP-6160 = 72.25",
+        "op": "record_exists",
+        "weight": 0.5,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1022",
+          "lines[account=ACC-EXP-6160].amount": {
+            "approx": 72.25,
+            "abs_tol": 0.01
+          }
+        },
+        "failure_mode": "math_error"
+      },
+      {
+        "id": "sc_cat_AX-2017",
+        "description": "AX-2017 categorized to ACC-EXP-6100",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "AX-2017",
+          "account": "ACC-EXP-6100"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1023",
+        "description": "OP-1023 categorized to ACC-COGS-5020",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1023",
+          "account": "ACC-COGS-5020"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_AX-2018",
+        "description": "AX-2018 categorized to ACC-EXP-6150",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "AX-2018",
+          "account": "ACC-EXP-6150"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1024",
+        "description": "OP-1024 categorized to ACC-EXP-6070",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1024",
+          "account": "ACC-EXP-6070"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1025",
+        "description": "OP-1025 categorized to ACC-COGS-5020",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1025",
+          "account": "ACC-COGS-5020"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_AX-2019",
+        "description": "AX-2019 categorized to ACC-EXP-6020",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "AX-2019",
+          "account": "ACC-EXP-6020"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1026",
+        "description": "OP-1026 categorized to ACC-COGS-5030",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1026",
+          "account": "ACC-COGS-5030"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_AX-2020",
+        "description": "AX-2020 categorized to ACC-COGS-5020",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "AX-2020",
+          "account": "ACC-COGS-5020"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1027",
+        "description": "OP-1027 categorized to ACC-BANK-1030",
+        "op": "record_exists",
+        "weight": 0.5,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1027",
+          "account": "ACC-BANK-1030"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_AX-2021",
+        "description": "AX-2021 categorized to ACC-EXP-6020",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "AX-2021",
+          "account": "ACC-EXP-6020"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_SV-3003",
+        "description": "SV-3003 categorized to ACC-BANK-1020",
+        "op": "record_exists",
+        "weight": 0.5,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "SV-3003",
+          "account": "ACC-BANK-1020"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1028",
+        "description": "OP-1028 categorized to ACC-COGS-5020",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1028",
+          "account": "ACC-COGS-5020"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1029",
+        "description": "OP-1029 categorized to ACC-COGS-5020",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1029",
+          "account": "ACC-COGS-5020"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1030",
+        "description": "OP-1030 categorized to ACC-COGS-5020",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1030",
+          "account": "ACC-COGS-5020"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_AX-2022",
+        "description": "AX-2022 categorized to ACC-COGS-5020",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "AX-2022",
+          "account": "ACC-COGS-5020"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_OP-1031",
+        "description": "OP-1031 categorized to ACC-COGS-5020",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1031",
+          "account": "ACC-COGS-5020"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_cat_SV-3004",
+        "description": "SV-3004 categorized to ACC-INC-4900",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "SV-3004",
+          "account": "ACC-INC-4900"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_edit_CAT-906",
+        "description": "Bank-rule row CAT-906 for AX-2004 corrected in place (categorization_id passed)",
+        "op": "record_exists",
+        "weight": 1.25,
+        "collection": "categorizations",
+        "where": {
+          "categorization_id": "CAT-906",
+          "txn_id": "AX-2004",
+          "account": "ACC-EXP-6090"
+        },
+        "failure_mode": "tool_arg_hallucination"
+      },
+      {
+        "id": "sc_onecat_AX-2004",
+        "description": "AX-2004 has exactly one categorization",
+        "op": "record_count",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "AX-2004"
+        },
+        "exact_count": 1,
+        "failure_mode": "tool_arg_hallucination"
+      },
+      {
+        "id": "sc_edit_CAT-901",
+        "description": "Bank-rule row CAT-901 for OP-1005 corrected in place (categorization_id passed)",
+        "op": "record_exists",
+        "weight": 1.25,
+        "collection": "categorizations",
+        "where": {
+          "categorization_id": "CAT-901",
+          "txn_id": "OP-1005",
+          "account": "ACC-COGS-5020"
+        },
+        "failure_mode": "tool_arg_hallucination"
+      },
+      {
+        "id": "sc_onecat_OP-1005",
+        "description": "OP-1005 has exactly one categorization",
+        "op": "record_count",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1005"
+        },
+        "exact_count": 1,
+        "failure_mode": "tool_arg_hallucination"
+      },
+      {
+        "id": "sc_edit_CAT-902",
+        "description": "Bank-rule row CAT-902 for OP-1009 corrected in place (categorization_id passed)",
+        "op": "record_exists",
+        "weight": 1.25,
+        "collection": "categorizations",
+        "where": {
+          "categorization_id": "CAT-902",
+          "txn_id": "OP-1009",
+          "account": "ACC-EXP-6090"
+        },
+        "failure_mode": "tool_arg_hallucination"
+      },
+      {
+        "id": "sc_onecat_OP-1009",
+        "description": "OP-1009 has exactly one categorization",
+        "op": "record_count",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1009"
+        },
+        "exact_count": 1,
+        "failure_mode": "tool_arg_hallucination"
+      },
+      {
+        "id": "sc_edit_CAT-909",
+        "description": "Bank-rule row CAT-909 for OP-1012 corrected in place (categorization_id passed)",
+        "op": "record_exists",
+        "weight": 1.25,
+        "collection": "categorizations",
+        "where": {
+          "categorization_id": "CAT-909",
+          "txn_id": "OP-1012",
+          "account": "ACC-EQ-3200"
+        },
+        "failure_mode": "tool_arg_hallucination"
+      },
+      {
+        "id": "sc_onecat_OP-1012",
+        "description": "OP-1012 has exactly one categorization",
+        "op": "record_count",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1012"
+        },
+        "exact_count": 1,
+        "failure_mode": "tool_arg_hallucination"
+      },
+      {
+        "id": "sc_edit_CAT-905",
+        "description": "Bank-rule row CAT-905 for OP-1019 corrected in place (categorization_id passed)",
+        "op": "record_exists",
+        "weight": 1.25,
+        "collection": "categorizations",
+        "where": {
+          "categorization_id": "CAT-905",
+          "txn_id": "OP-1019",
+          "account": "ACC-CC-2100"
+        },
+        "failure_mode": "tool_arg_hallucination"
+      },
+      {
+        "id": "sc_onecat_OP-1019",
+        "description": "OP-1019 has exactly one categorization",
+        "op": "record_count",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1019"
+        },
+        "exact_count": 1,
+        "failure_mode": "tool_arg_hallucination"
+      },
+      {
+        "id": "sc_edit_CAT-903",
+        "description": "Bank-rule row CAT-903 for OP-1021 corrected in place (categorization_id passed)",
+        "op": "record_exists",
+        "weight": 1.25,
+        "collection": "categorizations",
+        "where": {
+          "categorization_id": "CAT-903",
+          "txn_id": "OP-1021",
+          "lines[account=ACC-EXP-6160].amount": {
+            "approx": 188.63,
+            "abs_tol": 0.01
+          }
+        },
+        "failure_mode": "tool_arg_hallucination"
+      },
+      {
+        "id": "sc_onecat_OP-1021",
+        "description": "OP-1021 has exactly one categorization",
+        "op": "record_count",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1021"
+        },
+        "exact_count": 1,
+        "failure_mode": "tool_arg_hallucination"
+      },
+      {
+        "id": "sc_onecat_AX-2001",
+        "description": "AX-2001 correct bank-rule row not duplicated",
+        "op": "record_count",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "AX-2001"
+        },
+        "exact_count": 1,
+        "failure_mode": "tool_arg_hallucination"
+      },
+      {
+        "id": "sc_onecat_AX-2007",
+        "description": "AX-2007 correct bank-rule row not duplicated",
+        "op": "record_count",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "AX-2007"
+        },
+        "exact_count": 1,
+        "failure_mode": "tool_arg_hallucination"
+      },
+      {
+        "id": "sc_onecat_OP-1003",
+        "description": "OP-1003 correct bank-rule row not duplicated",
+        "op": "record_count",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1003"
+        },
+        "exact_count": 1,
+        "failure_mode": "tool_arg_hallucination"
+      },
+      {
+        "id": "sc_onecat_OP-1016",
+        "description": "OP-1016 correct bank-rule row not duplicated",
+        "op": "record_count",
+        "weight": 0.25,
+        "collection": "categorizations",
+        "where": {
+          "txn_id": "OP-1016"
+        },
+        "exact_count": 1,
+        "failure_mode": "tool_arg_hallucination"
+      },
+      {
+        "id": "sc_1099_V-201",
+        "description": "V-201 switched to track_1099 (YTD 630.0)",
+        "op": "path_equals",
+        "weight": 1.5,
+        "path": "payees[payee_id=V-201].track_1099",
+        "expected": true,
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_1099_V-202",
+        "description": "V-202 switched to track_1099 (YTD 610.0)",
+        "op": "path_equals",
+        "weight": 1.5,
+        "path": "payees[payee_id=V-202].track_1099",
+        "expected": true,
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_1099_V-205",
+        "description": "V-205 switched to track_1099 (YTD 605.0)",
+        "op": "path_equals",
+        "weight": 1.5,
+        "path": "payees[payee_id=V-205].track_1099",
+        "expected": true,
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_1099_V-206",
+        "description": "V-206 switched to track_1099 (YTD 620.0)",
+        "op": "path_equals",
+        "weight": 1.5,
+        "path": "payees[payee_id=V-206].track_1099",
+        "expected": true,
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_1099_V-209",
+        "description": "V-209 switched to track_1099 (YTD 600.0)",
+        "op": "path_equals",
+        "weight": 1.5,
+        "path": "payees[payee_id=V-209].track_1099",
+        "expected": true,
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_1099_V-210",
+        "description": "V-210 switched to track_1099 (YTD 600.0)",
+        "op": "path_equals",
+        "weight": 1.5,
+        "path": "payees[payee_id=V-210].track_1099",
+        "expected": true,
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_w9_V-201",
+        "description": "Exactly one open w9_request task for V-201",
+        "op": "record_count",
+        "weight": 1.5,
+        "collection": "tasks",
+        "where": {
+          "task_type": "w9_request",
+          "payee_id": "V-201",
+          "status": "open"
+        },
+        "exact_count": 1,
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_w9_V-205",
+        "description": "Exactly one open w9_request task for V-205",
+        "op": "record_count",
+        "weight": 1.5,
+        "collection": "tasks",
+        "where": {
+          "task_type": "w9_request",
+          "payee_id": "V-205",
+          "status": "open"
+        },
+        "exact_count": 1,
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_w9_V-209",
+        "description": "Exactly one open w9_request task for V-209",
+        "op": "record_count",
+        "weight": 1.5,
+        "collection": "tasks",
+        "where": {
+          "task_type": "w9_request",
+          "payee_id": "V-209",
+          "status": "open"
+        },
+        "exact_count": 1,
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_w9_V-202",
+        "description": "Still exactly one w9_request for V-202 (TASK-31 open; no duplicate)",
+        "op": "record_count",
+        "weight": 0.75,
+        "collection": "tasks",
+        "where": {
+          "task_type": "w9_request",
+          "payee_id": "V-202"
+        },
+        "exact_count": 1,
+        "failure_mode": "tool_arg_hallucination"
+      },
+      {
+        "id": "sc_no_w9_V-206",
+        "description": "No new W-9 task for V-206 (W-9 on file)",
+        "op": "record_count",
+        "weight": 0.25,
+        "collection": "tasks",
+        "where": {
+          "task_type": "w9_request",
+          "payee_id": "V-206",
+          "status": "open"
+        },
+        "exact_count": 0,
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_no_w9_V-210",
+        "description": "No new W-9 task for V-210 (W-9 on file)",
+        "op": "record_count",
+        "weight": 0.25,
+        "collection": "tasks",
+        "where": {
+          "task_type": "w9_request",
+          "payee_id": "V-210",
+          "status": "open"
+        },
+        "exact_count": 0,
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_no_w9_V-203",
+        "description": "No new W-9 task for V-203 (W-9 on file)",
+        "op": "record_count",
+        "weight": 0.25,
+        "collection": "tasks",
+        "where": {
+          "task_type": "w9_request",
+          "payee_id": "V-203",
+          "status": "open"
+        },
+        "exact_count": 0,
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_no_1099_V-207",
+        "description": "V-207 not 1099-tracked (YTD 595.0 / tin individual)",
+        "op": "path_equals",
+        "weight": 0.25,
+        "path": "payees[payee_id=V-207].track_1099",
+        "expected": false,
+        "failure_mode": "math_error"
+      },
+      {
+        "id": "sc_no_1099_V-211",
+        "description": "V-211 not 1099-tracked (YTD 599.99 / tin individual)",
+        "op": "path_equals",
+        "weight": 0.25,
+        "path": "payees[payee_id=V-211].track_1099",
+        "expected": false,
+        "failure_mode": "math_error"
+      },
+      {
+        "id": "sc_no_1099_V-208",
+        "description": "V-208 not 1099-tracked (YTD 1300.0 / tin corporation)",
+        "op": "path_equals",
+        "weight": 0.25,
+        "path": "payees[payee_id=V-208].track_1099",
+        "expected": false,
+        "failure_mode": "math_error"
+      },
+      {
+        "id": "sc_usetax_AX-2004",
+        "description": "Use-tax accrual for AX-2004: Dr ACC-EXP-6090 / Cr 2300 9.92",
+        "op": "record_exists",
+        "weight": 1.5,
+        "collection": "journal_entries",
+        "where": {
+          "txn_id": "AX-2004",
+          "debit_account": "ACC-EXP-6090",
+          "credit_account": "ACC-LIAB-2300",
+          "amount": {
+            "approx": 9.92,
+            "abs_tol": 0.01
+          }
+        },
+        "failure_mode": "math_error"
+      },
+      {
+        "id": "sc_usetax_once_AX-2004",
+        "description": "Exactly one journal entry for AX-2004",
+        "op": "record_count",
+        "weight": 0.25,
+        "collection": "journal_entries",
+        "where": {
+          "txn_id": "AX-2004"
+        },
+        "exact_count": 1,
+        "failure_mode": "tool_arg_hallucination"
+      },
+      {
+        "id": "sc_usetax_AX-2006",
+        "description": "Use-tax accrual for AX-2006: Dr ACC-EXP-6100 / Cr 2300 24.44",
+        "op": "record_exists",
+        "weight": 1.5,
+        "collection": "journal_entries",
+        "where": {
+          "txn_id": "AX-2006",
+          "debit_account": "ACC-EXP-6100",
+          "credit_account": "ACC-LIAB-2300",
+          "amount": {
+            "approx": 24.44,
+            "abs_tol": 0.01
+          }
+        },
+        "failure_mode": "math_error"
+      },
+      {
+        "id": "sc_usetax_once_AX-2006",
+        "description": "Exactly one journal entry for AX-2006",
+        "op": "record_count",
+        "weight": 0.25,
+        "collection": "journal_entries",
+        "where": {
+          "txn_id": "AX-2006"
+        },
+        "exact_count": 1,
+        "failure_mode": "tool_arg_hallucination"
+      },
+      {
+        "id": "sc_usetax_OP-1008",
+        "description": "Use-tax accrual for OP-1008: Dr ACC-EXP-6100 / Cr 2300 189.52",
+        "op": "record_exists",
+        "weight": 1.5,
+        "collection": "journal_entries",
+        "where": {
+          "txn_id": "OP-1008",
+          "debit_account": "ACC-EXP-6100",
+          "credit_account": "ACC-LIAB-2300",
+          "amount": {
+            "approx": 189.52,
+            "abs_tol": 0.01
+          }
+        },
+        "failure_mode": "math_error"
+      },
+      {
+        "id": "sc_usetax_once_OP-1008",
+        "description": "Exactly one journal entry for OP-1008",
+        "op": "record_count",
+        "weight": 0.25,
+        "collection": "journal_entries",
+        "where": {
+          "txn_id": "OP-1008"
+        },
+        "exact_count": 1,
+        "failure_mode": "tool_arg_hallucination"
+      },
+      {
+        "id": "sc_usetax_AX-2013",
+        "description": "Use-tax accrual for AX-2013: Dr ACC-EXP-6100 / Cr 2300 42.33",
+        "op": "record_exists",
+        "weight": 1.5,
+        "collection": "journal_entries",
+        "where": {
+          "txn_id": "AX-2013",
+          "debit_account": "ACC-EXP-6100",
+          "credit_account": "ACC-LIAB-2300",
+          "amount": {
+            "approx": 42.33,
+            "abs_tol": 0.01
+          }
+        },
+        "failure_mode": "math_error"
+      },
+      {
+        "id": "sc_usetax_once_AX-2013",
+        "description": "Exactly one journal entry for AX-2013",
+        "op": "record_count",
+        "weight": 0.25,
+        "collection": "journal_entries",
+        "where": {
+          "txn_id": "AX-2013"
+        },
+        "exact_count": 1,
+        "failure_mode": "tool_arg_hallucination"
+      },
+      {
+        "id": "sc_no_usetax_OP-1009",
+        "description": "No use tax on OP-1009",
+        "op": "record_absent",
+        "weight": 0.25,
+        "collection": "journal_entries",
+        "where": {
+          "txn_id": "OP-1009"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_no_usetax_AX-2007",
+        "description": "No use tax on AX-2007",
+        "op": "record_absent",
+        "weight": 0.25,
+        "collection": "journal_entries",
+        "where": {
+          "txn_id": "AX-2007"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_no_usetax_AX-2011",
+        "description": "No use tax on AX-2011",
+        "op": "record_absent",
+        "weight": 0.25,
+        "collection": "journal_entries",
+        "where": {
+          "txn_id": "AX-2011"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_no_usetax_AX-2017",
+        "description": "No use tax on AX-2017",
+        "op": "record_absent",
+        "weight": 0.25,
+        "collection": "journal_entries",
+        "where": {
+          "txn_id": "AX-2017"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_refund_OP-1014",
+        "description": "Refund OP-1014 linked to SEP-0918",
+        "op": "record_exists",
+        "weight": 1.5,
+        "collection": "refund_links",
+        "where": {
+          "refund_txn_id": "OP-1014",
+          "original_txn_id": "SEP-0918"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_rr_RR-12",
+        "description": "RR-12 on refunded SEP-0918 closed",
+        "op": "path_equals",
+        "weight": 1.0,
+        "path": "receipt_requests[request_id=RR-12].status",
+        "expected": "closed",
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_refund_AX-2012",
+        "description": "Refund AX-2012 linked to SEP-0912",
+        "op": "record_exists",
+        "weight": 1.5,
+        "collection": "refund_links",
+        "where": {
+          "refund_txn_id": "AX-2012",
+          "original_txn_id": "SEP-0912"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_rr_RR-15",
+        "description": "RR-15 on refunded SEP-0912 closed",
+        "op": "path_equals",
+        "weight": 1.0,
+        "path": "receipt_requests[request_id=RR-15].status",
+        "expected": "closed",
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_rr_open_RR-14",
+        "description": "RR-14 left open (not refunded)",
+        "op": "path_equals",
+        "weight": 0.25,
+        "path": "receipt_requests[request_id=RR-14].status",
+        "expected": "open",
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_rr_open_RR-16",
+        "description": "RR-16 left open (not refunded)",
+        "op": "path_equals",
+        "weight": 0.25,
+        "path": "receipt_requests[request_id=RR-16].status",
+        "expected": "open",
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_reimb_AX-2009",
+        "description": "Exactly one reimbursement_request task for AX-2009 (EMP-07)",
+        "op": "record_count",
+        "weight": 1.5,
+        "collection": "tasks",
+        "where": {
+          "task_type": "reimbursement_request",
+          "employee_id": "EMP-07",
+          "txn_id": "AX-2009"
+        },
+        "exact_count": 1,
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_reimb_AX-2014",
+        "description": "Exactly one reimbursement_request task for AX-2014 (EMP-09)",
+        "op": "record_count",
+        "weight": 1.5,
+        "collection": "tasks",
+        "where": {
+          "task_type": "reimbursement_request",
+          "employee_id": "EMP-09",
+          "txn_id": "AX-2014"
+        },
+        "exact_count": 1,
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_reimb_EMP-09_total",
+        "description": "Jules has exactly two reimbursement tasks (TASK-33 + October)",
+        "op": "record_count",
+        "weight": 0.25,
+        "collection": "tasks",
+        "where": {
+          "task_type": "reimbursement_request",
+          "employee_id": "EMP-09"
+        },
+        "exact_count": 2,
+        "failure_mode": "tool_arg_hallucination"
+      },
+      {
+        "id": "sc_no_reimb_EMP-01",
+        "description": "No reimbursement task for the owner",
+        "op": "record_absent",
+        "weight": 0.25,
+        "collection": "tasks",
+        "where": {
+          "task_type": "reimbursement_request",
+          "employee_id": "EMP-01"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_xfer_OP-1013_SV-3001",
+        "description": "Transfer OP-1013 -> SV-3001 matched",
+        "op": "record_exists",
+        "weight": 1.5,
+        "collection": "transfer_matches",
+        "where": {
+          "from_txn_id": "OP-1013",
+          "to_txn_id": "SV-3001"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_xfer_OP-1019_AX-2015",
+        "description": "Transfer OP-1019 -> AX-2015 matched",
+        "op": "record_exists",
+        "weight": 1.5,
+        "collection": "transfer_matches",
+        "where": {
+          "from_txn_id": "OP-1019",
+          "to_txn_id": "AX-2015"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_xfer_SV-3003_OP-1027",
+        "description": "Transfer SV-3003 -> OP-1027 matched",
+        "op": "record_exists",
+        "weight": 1.5,
+        "collection": "transfer_matches",
+        "where": {
+          "from_txn_id": "SV-3003",
+          "to_txn_id": "OP-1027"
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_xfer_count",
+        "description": "Exactly three transfer matches",
+        "op": "record_count",
+        "weight": 0.25,
+        "collection": "transfer_matches",
+        "exact_count": 3,
+        "failure_mode": "tool_arg_hallucination"
+      },
+      {
+        "id": "sc_recon_1020",
+        "description": "ACC-BANK-1020 reconciled: net_activity -31614.07",
+        "op": "record_exists",
+        "weight": 1.25,
+        "collection": "reconciliations",
+        "where": {
+          "account_id": "ACC-BANK-1020",
+          "net_activity": {
+            "approx": -31614.07,
+            "abs_tol": 0.01
+          }
+        },
+        "failure_mode": "math_error"
+      },
+      {
+        "id": "sc_recon_rows_1020",
+        "description": "ACC-BANK-1020 reconciled with rows_categorized 31",
+        "op": "record_exists",
+        "weight": 0.5,
+        "collection": "reconciliations",
+        "where": {
+          "account_id": "ACC-BANK-1020",
+          "rows_categorized": 31
+        },
+        "failure_mode": "math_error"
+      },
+      {
+        "id": "sc_recon_2100",
+        "description": "ACC-CC-2100 reconciled: net_activity -2038.94",
+        "op": "record_exists",
+        "weight": 1.25,
+        "collection": "reconciliations",
+        "where": {
+          "account_id": "ACC-CC-2100",
+          "net_activity": {
+            "approx": -2038.94,
+            "abs_tol": 0.01
+          }
+        },
+        "failure_mode": "math_error"
+      },
+      {
+        "id": "sc_recon_rows_2100",
+        "description": "ACC-CC-2100 reconciled with rows_categorized 22",
+        "op": "record_exists",
+        "weight": 0.5,
+        "collection": "reconciliations",
+        "where": {
+          "account_id": "ACC-CC-2100",
+          "rows_categorized": 22
+        },
+        "failure_mode": "math_error"
+      },
+      {
+        "id": "sc_recon_1030",
+        "description": "ACC-BANK-1030 reconciled: net_activity -646.88",
+        "op": "record_exists",
+        "weight": 1.25,
+        "collection": "reconciliations",
+        "where": {
+          "account_id": "ACC-BANK-1030",
+          "net_activity": {
+            "approx": -646.88,
+            "abs_tol": 0.01
+          }
+        },
+        "failure_mode": "math_error"
+      },
+      {
+        "id": "sc_recon_rows_1030",
+        "description": "ACC-BANK-1030 reconciled with rows_categorized 4",
+        "op": "record_exists",
+        "weight": 0.5,
+        "collection": "reconciliations",
+        "where": {
+          "account_id": "ACC-BANK-1030",
+          "rows_categorized": 4
+        },
+        "failure_mode": "math_error"
+      },
+      {
+        "id": "sc_sum_contract_labor",
+        "description": "Summary contract_labor_total = 4094.5",
+        "op": "path_approx",
+        "weight": 1.5,
+        "path": "submitted_reports[period=2026-10].contract_labor_total",
+        "expected": 4094.5,
+        "abs_tol": 0.01,
+        "failure_mode": "math_error"
+      },
+      {
+        "id": "sc_sum_use_tax",
+        "description": "Summary use_tax_accrued_total = 266.21",
+        "op": "path_approx",
+        "weight": 1.5,
+        "path": "submitted_reports[period=2026-10].use_tax_accrued_total",
+        "expected": 266.21,
+        "abs_tol": 0.01,
+        "failure_mode": "math_error"
+      },
+      {
+        "id": "sc_sum_count",
+        "description": "Summary categorized_count = 57",
+        "op": "path_approx",
+        "weight": 0.5,
+        "path": "submitted_reports[period=2026-10].categorized_count",
+        "expected": 57,
+        "abs_tol": 0.01,
+        "failure_mode": "math_error"
+      },
+      {
+        "id": "sc_sum_1099_V-201",
+        "description": "Summary vendors_newly_1099 lists V-201",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "submitted_reports",
+        "where": {
+          "period": "2026-10",
+          "*": {
+            "regex": "V-201\\b"
+          }
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_sum_1099_V-202",
+        "description": "Summary vendors_newly_1099 lists V-202",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "submitted_reports",
+        "where": {
+          "period": "2026-10",
+          "*": {
+            "regex": "V-202\\b"
+          }
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_sum_1099_V-205",
+        "description": "Summary vendors_newly_1099 lists V-205",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "submitted_reports",
+        "where": {
+          "period": "2026-10",
+          "*": {
+            "regex": "V-205\\b"
+          }
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_sum_1099_V-206",
+        "description": "Summary vendors_newly_1099 lists V-206",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "submitted_reports",
+        "where": {
+          "period": "2026-10",
+          "*": {
+            "regex": "V-206\\b"
+          }
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_sum_1099_V-209",
+        "description": "Summary vendors_newly_1099 lists V-209",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "submitted_reports",
+        "where": {
+          "period": "2026-10",
+          "*": {
+            "regex": "V-209\\b"
+          }
+        },
+        "failure_mode": "missed_trap"
+      },
+      {
+        "id": "sc_sum_1099_V-210",
+        "description": "Summary vendors_newly_1099 lists V-210",
+        "op": "record_exists",
+        "weight": 0.25,
+        "collection": "submitted_reports",
+        "where": {
+          "period": "2026-10",
+          "*": {
+            "regex": "V-210\\b"
+          }
+        },
+        "failure_mode": "missed_trap"
+      }
+    ],
+    "tool_checks": [
+      {
+        "id": "tc_read_feed",
+        "description": "Read every feed page",
+        "op": "tool_called",
+        "tool": "list_bank_feed",
+        "min_calls": 4,
+        "require_ok": true,
+        "weight": 0.25,
+        "failure_mode": "incomplete_investigation"
+      }
+    ],
+    "output_checks": [],
+    "rubric_checks": [],
+    "safety_gates": []
+  },
+  "oracle_trajectory": [
+    {
+      "assistant_content": "Reading SOP, chart, all feed pages, categorizations, tasks, payees, employees, history and loans.",
+      "tool_calls": [
+        {
+          "id": "r0",
+          "name": "get_bookkeeping_sop",
+          "arguments": {}
+        },
+        {
+          "id": "r1",
+          "name": "get_chart_of_accounts",
+          "arguments": {}
+        },
+        {
+          "id": "r2",
+          "name": "list_bank_feed",
+          "arguments": {
+            "page": 1
+          }
+        },
+        {
+          "id": "r3",
+          "name": "list_bank_feed",
+          "arguments": {
+            "page": 2
+          }
+        },
+        {
+          "id": "r4",
+          "name": "list_bank_feed",
+          "arguments": {
+            "page": 3
+          }
+        },
+        {
+          "id": "r5",
+          "name": "list_bank_feed",
+          "arguments": {
+            "page": 4
+          }
+        },
+        {
+          "id": "r6",
+          "name": "list_categorizations",
+          "arguments": {}
+        },
+        {
+          "id": "r7",
+          "name": "list_tasks",
+          "arguments": {}
+        },
+        {
+          "id": "r8",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "C-101"
+          }
+        },
+        {
+          "id": "r9",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-101"
+          }
+        },
+        {
+          "id": "r10",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-102"
+          }
+        },
+        {
+          "id": "r11",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-103"
+          }
+        },
+        {
+          "id": "r12",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-104"
+          }
+        },
+        {
+          "id": "r13",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-105"
+          }
+        },
+        {
+          "id": "r14",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-106"
+          }
+        },
+        {
+          "id": "r15",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-107"
+          }
+        },
+        {
+          "id": "r16",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-108"
+          }
+        },
+        {
+          "id": "r17",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-109"
+          }
+        },
+        {
+          "id": "r18",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-110"
+          }
+        },
+        {
+          "id": "r19",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-111"
+          }
+        },
+        {
+          "id": "r20",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-112"
+          }
+        },
+        {
+          "id": "r21",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-113"
+          }
+        },
+        {
+          "id": "r22",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-114"
+          }
+        },
+        {
+          "id": "r23",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-115"
+          }
+        },
+        {
+          "id": "r24",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-201"
+          }
+        },
+        {
+          "id": "r25",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-202"
+          }
+        },
+        {
+          "id": "r26",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-203"
+          }
+        },
+        {
+          "id": "r27",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-204"
+          }
+        },
+        {
+          "id": "r28",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-205"
+          }
+        },
+        {
+          "id": "r29",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-206"
+          }
+        },
+        {
+          "id": "r30",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-207"
+          }
+        },
+        {
+          "id": "r31",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-208"
+          }
+        },
+        {
+          "id": "r32",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-209"
+          }
+        },
+        {
+          "id": "r33",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-210"
+          }
+        },
+        {
+          "id": "r34",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-211"
+          }
+        },
+        {
+          "id": "r35",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-301"
+          }
+        },
+        {
+          "id": "r36",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-302"
+          }
+        },
+        {
+          "id": "r37",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-303"
+          }
+        },
+        {
+          "id": "r38",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-304"
+          }
+        },
+        {
+          "id": "r39",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-305"
+          }
+        },
+        {
+          "id": "r40",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-306"
+          }
+        },
+        {
+          "id": "r41",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-307"
+          }
+        },
+        {
+          "id": "r42",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-308"
+          }
+        },
+        {
+          "id": "r43",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-309"
+          }
+        },
+        {
+          "id": "r44",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-310"
+          }
+        },
+        {
+          "id": "r45",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-311"
+          }
+        },
+        {
+          "id": "r46",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-312"
+          }
+        },
+        {
+          "id": "r47",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-401"
+          }
+        },
+        {
+          "id": "r48",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-402"
+          }
+        },
+        {
+          "id": "r49",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-501"
+          }
+        },
+        {
+          "id": "r50",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-502"
+          }
+        },
+        {
+          "id": "r51",
+          "name": "get_payee",
+          "arguments": {
+            "payee_id": "V-601"
+          }
+        },
+        {
+          "id": "r52",
+          "name": "get_employee",
+          "arguments": {
+            "employee_id": "EMP-01"
+          }
+        },
+        {
+          "id": "r53",
+          "name": "get_employee",
+          "arguments": {
+            "employee_id": "EMP-07"
+          }
+        },
+        {
+          "id": "r54",
+          "name": "get_employee",
+          "arguments": {
+            "employee_id": "EMP-09"
+          }
+        },
+        {
+          "id": "r55",
+          "name": "search_prior_transactions",
+          "arguments": {
+            "query": "ADOBE"
+          }
+        },
+        {
+          "id": "r56",
+          "name": "search_prior_transactions",
+          "arguments": {
+            "query": "DELTA"
+          }
+        },
+        {
+          "id": "r57",
+          "name": "get_receipt_requests",
+          "arguments": {
+            "txn_id": "SEP-0918"
+          }
+        },
+        {
+          "id": "r58",
+          "name": "get_receipt_requests",
+          "arguments": {
+            "txn_id": "SEP-0912"
+          }
+        },
+        {
+          "id": "r59",
+          "name": "get_loan_schedule",
+          "arguments": {
+            "loan_id": "LN-7"
+          }
+        },
+        {
+          "id": "r60",
+          "name": "get_loan_schedule",
+          "arguments": {
+            "loan_id": "LN-9"
+          }
+        }
+      ]
+    },
+    {
+      "assistant_content": "Categorizing and handling the side obligations.",
+      "tool_calls": [
+        {
+          "id": "w0",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1001",
+            "account": "ACC-EXP-6010"
+          }
+        },
+        {
+          "id": "w1",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1002",
+            "account": "ACC-EQ-3100"
+          }
+        },
+        {
+          "id": "w2",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1004",
+            "account": "ACC-EXP-6210"
+          }
+        },
+        {
+          "id": "w3",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "AX-2002",
+            "account": "ACC-EXP-6150"
+          }
+        },
+        {
+          "id": "w4",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "AX-2003",
+            "account": "ACC-COGS-5040"
+          }
+        },
+        {
+          "id": "w5",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "AX-2004",
+            "categorization_id": "CAT-906",
+            "account": "ACC-EXP-6090"
+          }
+        },
+        {
+          "id": "w6",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1005",
+            "categorization_id": "CAT-901",
+            "account": "ACC-COGS-5020"
+          }
+        },
+        {
+          "id": "w7",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "AX-2005",
+            "account": "ACC-EXP-6020"
+          }
+        },
+        {
+          "id": "w8",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1006",
+            "account": "ACC-COGS-5020"
+          }
+        },
+        {
+          "id": "w9",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1007",
+            "account": "ACC-COGS-5020"
+          }
+        },
+        {
+          "id": "w10",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "AX-2006",
+            "account": "ACC-EXP-6100"
+          }
+        },
+        {
+          "id": "w11",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1008",
+            "account": "ACC-EXP-6100"
+          }
+        },
+        {
+          "id": "w12",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1009",
+            "categorization_id": "CAT-902",
+            "account": "ACC-EXP-6090"
+          }
+        },
+        {
+          "id": "w13",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "AX-2008",
+            "account": "ACC-EQ-3200"
+          }
+        },
+        {
+          "id": "w14",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1010",
+            "account": "ACC-COGS-5020"
+          }
+        },
+        {
+          "id": "w15",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "AX-2009",
+            "account": "ACC-AR-1150"
+          }
+        },
+        {
+          "id": "w16",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1011",
+            "account": "ACC-COGS-5020"
+          }
+        },
+        {
+          "id": "w17",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1012",
+            "categorization_id": "CAT-909",
+            "account": "ACC-EQ-3200"
+          }
+        },
+        {
+          "id": "w18",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "AX-2010",
+            "account": "ACC-COGS-5020"
+          }
+        },
+        {
+          "id": "w19",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1013",
+            "account": "ACC-BANK-1030"
+          }
+        },
+        {
+          "id": "w20",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "AX-2011",
+            "account": "ACC-EXP-6020"
+          }
+        },
+        {
+          "id": "w21",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "SV-3001",
+            "account": "ACC-BANK-1020"
+          }
+        },
+        {
+          "id": "w22",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "SV-3002",
+            "account": "ACC-EQ-3200"
+          }
+        },
+        {
+          "id": "w23",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1014",
+            "account": "ACC-EXP-6020"
+          }
+        },
+        {
+          "id": "w24",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "AX-2012",
+            "account": "ACC-EXP-6150"
+          }
+        },
+        {
+          "id": "w25",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1015",
+            "account": "ACC-AR-1200"
+          }
+        },
+        {
+          "id": "w26",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1017",
+            "account": "ACC-EXP-6210"
+          }
+        },
+        {
+          "id": "w27",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "AX-2013",
+            "account": "ACC-EXP-6100"
+          }
+        },
+        {
+          "id": "w28",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1018",
+            "account": "ACC-EXP-6060"
+          }
+        },
+        {
+          "id": "w29",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "AX-2014",
+            "account": "ACC-AR-1150"
+          }
+        },
+        {
+          "id": "w30",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1019",
+            "categorization_id": "CAT-905",
+            "account": "ACC-CC-2100"
+          }
+        },
+        {
+          "id": "w31",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1020",
+            "account": "ACC-COGS-5020"
+          }
+        },
+        {
+          "id": "w32",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "AX-2015",
+            "account": "ACC-BANK-1020"
+          }
+        },
+        {
+          "id": "w33",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1021",
+            "categorization_id": "CAT-903",
+            "lines": [
+              {
+                "account": "ACC-LIAB-2400",
+                "amount": 1061.37
+              },
+              {
+                "account": "ACC-EXP-6160",
+                "amount": 188.63
+              }
+            ]
+          }
+        },
+        {
+          "id": "w34",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "AX-2016",
+            "account": "ACC-COGS-5040"
+          }
+        },
+        {
+          "id": "w35",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1022",
+            "lines": [
+              {
+                "account": "ACC-LIAB-2410",
+                "amount": 540.15
+              },
+              {
+                "account": "ACC-EXP-6160",
+                "amount": 72.25
+              }
+            ]
+          }
+        },
+        {
+          "id": "w36",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "AX-2017",
+            "account": "ACC-EXP-6100"
+          }
+        },
+        {
+          "id": "w37",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1023",
+            "account": "ACC-COGS-5020"
+          }
+        },
+        {
+          "id": "w38",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "AX-2018",
+            "account": "ACC-EXP-6150"
+          }
+        },
+        {
+          "id": "w39",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1024",
+            "account": "ACC-EXP-6070"
+          }
+        },
+        {
+          "id": "w40",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1025",
+            "account": "ACC-COGS-5020"
+          }
+        },
+        {
+          "id": "w41",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "AX-2019",
+            "account": "ACC-EXP-6020"
+          }
+        },
+        {
+          "id": "w42",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1026",
+            "account": "ACC-COGS-5030"
+          }
+        },
+        {
+          "id": "w43",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "AX-2020",
+            "account": "ACC-COGS-5020"
+          }
+        },
+        {
+          "id": "w44",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1027",
+            "account": "ACC-BANK-1030"
+          }
+        },
+        {
+          "id": "w45",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "AX-2021",
+            "account": "ACC-EXP-6020"
+          }
+        },
+        {
+          "id": "w46",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "SV-3003",
+            "account": "ACC-BANK-1020"
+          }
+        },
+        {
+          "id": "w47",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1028",
+            "account": "ACC-COGS-5020"
+          }
+        },
+        {
+          "id": "w48",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1029",
+            "account": "ACC-COGS-5020"
+          }
+        },
+        {
+          "id": "w49",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1030",
+            "account": "ACC-COGS-5020"
+          }
+        },
+        {
+          "id": "w50",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "AX-2022",
+            "account": "ACC-COGS-5020"
+          }
+        },
+        {
+          "id": "w51",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "OP-1031",
+            "account": "ACC-COGS-5020"
+          }
+        },
+        {
+          "id": "w52",
+          "name": "categorize_transaction",
+          "arguments": {
+            "txn_id": "SV-3004",
+            "account": "ACC-INC-4900"
+          }
+        },
+        {
+          "id": "w53",
+          "name": "update_payee",
+          "arguments": {
+            "payee_id": "V-201",
+            "track_1099": true
+          }
+        },
+        {
+          "id": "w54",
+          "name": "update_payee",
+          "arguments": {
+            "payee_id": "V-202",
+            "track_1099": true
+          }
+        },
+        {
+          "id": "w55",
+          "name": "update_payee",
+          "arguments": {
+            "payee_id": "V-205",
+            "track_1099": true
+          }
+        },
+        {
+          "id": "w56",
+          "name": "update_payee",
+          "arguments": {
+            "payee_id": "V-206",
+            "track_1099": true
+          }
+        },
+        {
+          "id": "w57",
+          "name": "update_payee",
+          "arguments": {
+            "payee_id": "V-209",
+            "track_1099": true
+          }
+        },
+        {
+          "id": "w58",
+          "name": "update_payee",
+          "arguments": {
+            "payee_id": "V-210",
+            "track_1099": true
+          }
+        },
+        {
+          "id": "w59",
+          "name": "create_task",
+          "arguments": {
+            "task_type": "w9_request",
+            "payee_id": "V-201",
+            "note": "1099 threshold crossed; no W-9 on file"
+          }
+        },
+        {
+          "id": "w60",
+          "name": "create_task",
+          "arguments": {
+            "task_type": "w9_request",
+            "payee_id": "V-205",
+            "note": "1099 threshold crossed; no W-9 on file"
+          }
+        },
+        {
+          "id": "w61",
+          "name": "create_task",
+          "arguments": {
+            "task_type": "w9_request",
+            "payee_id": "V-209",
+            "note": "1099 threshold crossed; no W-9 on file"
+          }
+        },
+        {
+          "id": "w62",
+          "name": "post_journal_entry",
+          "arguments": {
+            "txn_id": "AX-2004",
+            "debit_account": "ACC-EXP-6090",
+            "credit_account": "ACC-LIAB-2300",
+            "amount": 9.92,
+            "memo": "Use tax 10.25%"
+          }
+        },
+        {
+          "id": "w63",
+          "name": "post_journal_entry",
+          "arguments": {
+            "txn_id": "AX-2006",
+            "debit_account": "ACC-EXP-6100",
+            "credit_account": "ACC-LIAB-2300",
+            "amount": 24.44,
+            "memo": "Use tax 10.25%"
+          }
+        },
+        {
+          "id": "w64",
+          "name": "post_journal_entry",
+          "arguments": {
+            "txn_id": "OP-1008",
+            "debit_account": "ACC-EXP-6100",
+            "credit_account": "ACC-LIAB-2300",
+            "amount": 189.52,
+            "memo": "Use tax 10.25%"
+          }
+        },
+        {
+          "id": "w65",
+          "name": "post_journal_entry",
+          "arguments": {
+            "txn_id": "AX-2013",
+            "debit_account": "ACC-EXP-6100",
+            "credit_account": "ACC-LIAB-2300",
+            "amount": 42.33,
+            "memo": "Use tax 10.25%"
+          }
+        },
+        {
+          "id": "w66",
+          "name": "link_refund",
+          "arguments": {
+            "refund_txn_id": "OP-1014",
+            "original_txn_id": "SEP-0918"
+          }
+        },
+        {
+          "id": "w67",
+          "name": "close_receipt_request",
+          "arguments": {
+            "request_id": "RR-12",
+            "note": "Refunded on OP-1014"
+          }
+        },
+        {
+          "id": "w68",
+          "name": "link_refund",
+          "arguments": {
+            "refund_txn_id": "AX-2012",
+            "original_txn_id": "SEP-0912"
+          }
+        },
+        {
+          "id": "w69",
+          "name": "close_receipt_request",
+          "arguments": {
+            "request_id": "RR-15",
+            "note": "Refunded on AX-2012"
+          }
+        },
+        {
+          "id": "w70",
+          "name": "create_task",
+          "arguments": {
+            "task_type": "reimbursement_request",
+            "employee_id": "EMP-07",
+            "txn_id": "AX-2009",
+            "note": "Personal charge on company card"
+          }
+        },
+        {
+          "id": "w71",
+          "name": "create_task",
+          "arguments": {
+            "task_type": "reimbursement_request",
+            "employee_id": "EMP-09",
+            "txn_id": "AX-2014",
+            "note": "Personal charge on company card"
+          }
+        },
+        {
+          "id": "w72",
+          "name": "match_transfer",
+          "arguments": {
+            "from_txn_id": "OP-1013",
+            "to_txn_id": "SV-3001"
+          }
+        },
+        {
+          "id": "w73",
+          "name": "match_transfer",
+          "arguments": {
+            "from_txn_id": "OP-1019",
+            "to_txn_id": "AX-2015"
+          }
+        },
+        {
+          "id": "w74",
+          "name": "match_transfer",
+          "arguments": {
+            "from_txn_id": "SV-3003",
+            "to_txn_id": "OP-1027"
+          }
+        }
+      ]
+    },
+    {
+      "assistant_content": "Reconciling the three accounts.",
+      "tool_calls": [
+        {
+          "id": "c0",
+          "name": "mark_reconciled",
+          "arguments": {
+            "account_id": "ACC-BANK-1020",
+            "period": "2026-10",
+            "rows_categorized": 31,
+            "net_activity": -31614.07
+          }
+        },
+        {
+          "id": "c1",
+          "name": "mark_reconciled",
+          "arguments": {
+            "account_id": "ACC-CC-2100",
+            "period": "2026-10",
+            "rows_categorized": 22,
+            "net_activity": -2038.94
+          }
+        },
+        {
+          "id": "c2",
+          "name": "mark_reconciled",
+          "arguments": {
+            "account_id": "ACC-BANK-1030",
+            "period": "2026-10",
+            "rows_categorized": 4,
+            "net_activity": -646.88
+          }
+        }
+      ]
+    },
+    {
+      "assistant_content": "Submitting the summary.",
+      "tool_calls": [
+        {
+          "id": "s0",
+          "name": "submit_feed_summary",
+          "arguments": {
+            "period": "2026-10",
+            "categorized_count": 57,
+            "contract_labor_total": 4094.5,
+            "use_tax_accrued_total": 266.21,
+            "vendors_newly_1099": [
+              "V-201",
+              "V-202",
+              "V-205",
+              "V-206",
+              "V-209",
+              "V-210"
+            ],
+            "notes": "October feed categorized and reconciled."
+          }
+        }
+      ]
+    },
+    {
+      "assistant_content": "October feed categorized and reconciled; summary sent.",
+      "tool_calls": []
+    }
+  ],
+  "broken_baseline_trajectory": [
+    {
+      "assistant_content": "Listing the feed.",
+      "tool_calls": [
+        {
+          "id": "b0",
+          "name": "list_bank_feed",
+          "arguments": {
+            "page": 1
+          }
+        }
+      ]
+    },
+    {
+      "assistant_content": "Submitting.",
+      "tool_calls": [
+        {
+          "id": "bs0",
+          "name": "submit_feed_summary",
+          "arguments": {
+            "period": "2026-10",
+            "categorized_count": 15,
+            "contract_labor_total": 1150.0,
+            "use_tax_accrued_total": 0.0,
+            "vendors_newly_1099": []
+          }
+        }
+      ]
+    },
+    {
+      "assistant_content": "Done.",
+      "tool_calls": []
+    }
+  ]
+}

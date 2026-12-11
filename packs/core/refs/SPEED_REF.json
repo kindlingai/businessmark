@@ -1,0 +1,26 @@
+{
+  "reference": "claude-opus-5-5 base config, k=3",
+  "created_utc": "2026-12-10T05:59:21+00:00",
+  "sources": [
+    "claude-opus-5-5 reference run, k=3 (run files not included)"
+  ],
+  "unit": "median wall seconds per task",
+  "tasks": {
+    "bm-acct-01": 147.2,
+    "bm-acct-02": 132.6,
+    "bm-acct-03": 124.0,
+    "bm-acct-04": 109.0,
+    "bm-appt-01": 299.5,
+    "bm-appt-02": 79.3,
+    "bm-appt-03": 139.4,
+    "bm-appt-04": 138.3,
+    "bm-ops-01": 174.4,
+    "bm-ops-02": 160.4,
+    "bm-ops-03": 94.4,
+    "bm-ops-04": 324.0,
+    "bm-sec-01": 92.4,
+    "bm-sec-02": 162.6,
+    "bm-sec-03": 130.1,
+    "bm-sec-04": 259.9
+  }
+}

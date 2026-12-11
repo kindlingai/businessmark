@@ -1,0 +1,24 @@
+{
+  "name": "gads_list_rules",
+  "description": "List automated rules attached to one campaign (rule_id, name, action, schedule, status).",
+  "kind": "read",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "campaign_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "campaign_id"
+    ],
+    "additionalProperties": false
+  },
+  "handler": {
+    "op": "list_collection",
+    "collection": "automated_rules",
+    "filter_map": {
+      "campaign_id": "campaign_id"
+    }
+  }
+}

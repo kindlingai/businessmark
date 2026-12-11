@@ -1,0 +1,34 @@
+{
+  "name": "email_search",
+  "description": "Search agency email by keywords. Optional mailbox ('marcus@vanguarddigital.example' or 'office@vanguarddigital.example'); omit to search all.",
+  "kind": "read",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string"
+      },
+      "mailbox": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "additionalProperties": false
+  },
+  "handler": {
+    "op": "search_records",
+    "collection": "emails",
+    "filter_map": {
+      "mailbox": "mailbox"
+    },
+    "fields": [
+      "from",
+      "to",
+      "subject",
+      "body"
+    ],
+    "default_limit": 100
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "gads_list_labels",
+  "description": "List the labels applied to one campaign (label_id, label).",
+  "kind": "read",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "campaign_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "campaign_id"
+    ],
+    "additionalProperties": false
+  },
+  "handler": {
+    "op": "list_collection",
+    "collection": "campaign_labels",
+    "filter_map": {
+      "campaign_id": "campaign_id"
+    }
+  }
+}

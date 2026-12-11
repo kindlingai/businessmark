@@ -1,0 +1,30 @@
+{
+  "name": "comms_get_history",
+  "description": "SMS/email history. Filters: contact_id, channel ('sms','email' or 'all'). Sorted by timestamp.",
+  "kind": "read",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "contact_id": {
+        "type": "string"
+      },
+      "channel": {
+        "type": "string"
+      }
+    },
+    "required": []
+  },
+  "handler": {
+    "op": "list_collection",
+    "collection": "messages",
+    "filter_map": {
+      "contact_id": "contact_id",
+      "channel": {
+        "field": "channel",
+        "mode": "eq_ci",
+        "wildcard": "all"
+      }
+    },
+    "sort_by": "timestamp"
+  }
+}

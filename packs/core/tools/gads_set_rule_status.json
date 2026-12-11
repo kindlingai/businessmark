@@ -1,0 +1,31 @@
+{
+  "name": "gads_set_rule_status",
+  "description": "Pause or enable an automated rule.",
+  "kind": "write",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "rule_id": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "ENABLED",
+          "PAUSED"
+        ]
+      }
+    },
+    "required": [
+      "rule_id",
+      "status"
+    ],
+    "additionalProperties": false
+  },
+  "handler": {
+    "op": "update_record",
+    "collection": "automated_rules",
+    "id_arg": "rule_id",
+    "id_field": "rule_id"
+  }
+}

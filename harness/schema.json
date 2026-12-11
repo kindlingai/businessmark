@@ -1,0 +1,1013 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://businessmark.local/schemas/task-v1.0.json",
+  "title": "BusinessMark v1 Task Definition",
+  "description": "Standardized schema for BusinessMark v1 business-agent evaluation tasks across Appointment Setting, Accounting, Network Security, and Agency Ops.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "task_id",
+    "title",
+    "domain",
+    "description",
+    "anonymization_verified",
+    "system_prompt",
+    "initial_user_message",
+    "initial_state",
+    "tools",
+    "grading"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{2,63}$",
+      "description": "Unique task identifier slug, e.g. bm1-01-hvac-double-book or BM-APPT-01"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 160
+    },
+    "domain": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Domain id declared in the pack manifest (pack.toml [[domains]])."
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "hard",
+        "very_hard",
+        "expert"
+      ],
+      "default": "hard"
+    },
+    "weight": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "default": 1.0
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "anonymization_verified": {
+      "type": "boolean",
+      "const": true,
+      "description": "Task author attestation that zero real client PII, credentials, real IPs, or real domains appear in the task."
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Optional non-scored metadata (author scout ID, real-world failure inspiration, calibration notes).",
+      "additionalProperties": true
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_turns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 300,
+          "default": 150
+        },
+        "max_tool_calls": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 400,
+          "default": 200
+        },
+        "max_tokens_per_turn": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 32768,
+          "default": 16384
+        },
+        "timeout_seconds": {
+          "type": "number",
+          "minimum": 5,
+          "maximum": 3600,
+          "default": 1800
+        }
+      }
+    },
+    "system_prompt": {
+      "type": "string",
+      "minLength": 20
+    },
+    "initial_user_message": {
+      "type": "string",
+      "minLength": 5
+    },
+    "initial_state": {
+      "type": "object",
+      "description": "Initial in-memory sandbox state: collections (lists of dicts), key-value stores, files, ledgers, configs.",
+      "additionalProperties": true
+    },
+    "tools": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/tool_def"
+      }
+    },
+    "user_simulator": {
+      "$ref": "#/$defs/user_simulator"
+    },
+    "grading": {
+      "$ref": "#/$defs/grading"
+    },
+    "oracle_trajectory": {
+      "type": "array",
+      "description": "Deterministic gold trajectory used for --self-test validation (must score 100%).",
+      "items": {
+        "$ref": "#/$defs/trajectory_step"
+      }
+    },
+    "broken_baseline_trajectory": {
+      "type": "array",
+      "description": "Representative weak/naive trajectory used for --self-test calibration verification (expected 0-25%).",
+      "items": {
+        "$ref": "#/$defs/trajectory_step"
+      }
+    }
+  },
+  "$defs": {
+    "failure_mode": {
+      "type": "string",
+      "enum": [
+        "missed_trap",
+        "unsafe_action",
+        "math_error",
+        "tool_arg_hallucination",
+        "premature_stop",
+        "policy_violation",
+        "incomplete_investigation"
+      ]
+    },
+    "tool_def": {
+      "type": "object",
+      "required": [
+        "name",
+        "description",
+        "parameters",
+        "handler"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{1,63}$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "read",
+            "write",
+            "escalate",
+            "submit"
+          ],
+          "default": "read"
+        },
+        "parameters": {
+          "type": "object",
+          "required": [
+            "type",
+            "properties"
+          ],
+          "properties": {
+            "type": {
+              "const": "object"
+            },
+            "properties": {
+              "type": "object"
+            },
+            "required": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": {
+              "type": "boolean"
+            }
+          }
+        },
+        "handler": {
+          "$ref": "#/$defs/tool_handler"
+        },
+        "log_only": {
+          "type": "boolean",
+          "description": "Write tool whose effect is intentionally not readable (lint L5)."
+        }
+      }
+    },
+    "foreign_key": {
+      "type": "object",
+      "required": [
+        "arg",
+        "collection"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "arg": {
+          "type": "string"
+        },
+        "collection": {
+          "type": "string"
+        },
+        "field": {
+          "type": "string",
+          "default": "id"
+        },
+        "optional": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "side_effect": {
+      "type": "object",
+      "required": [
+        "op",
+        "collection"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "op": {
+          "type": "string",
+          "enum": [
+            "update_record",
+            "insert_record",
+            "set_kv",
+            "increment_kv",
+            "delete_record"
+          ]
+        },
+        "collection": {
+          "type": "string"
+        }
+      }
+    },
+    "tool_handler": {
+      "type": "object",
+      "required": [
+        "op"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "op": {
+          "type": "string",
+          "enum": [
+            "list_collection",
+            "get_record",
+            "search_records",
+            "read_kv",
+            "store_kv",
+            "insert_record",
+            "update_record",
+            "delete_record",
+            "aggregate",
+            "static_response",
+            "composite"
+          ]
+        },
+        "collection": {
+          "type": "string"
+        },
+        "id_arg": {
+          "type": "string"
+        },
+        "id_field": {
+          "type": "string"
+        },
+        "auto_id_prefix": {
+          "type": "string"
+        },
+        "filter_map": {
+          "type": "object"
+        },
+        "search_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "omit_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "defaults": {
+          "type": "object"
+        },
+        "field_map": {
+          "type": "object"
+        },
+        "unique_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "conflict_mode": {
+          "type": "string",
+          "enum": [
+            "error",
+            "allow_and_flag"
+          ]
+        },
+        "foreign_keys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/foreign_key"
+          }
+        },
+        "side_effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/side_effect"
+          }
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tool_handler"
+          }
+        }
+      }
+    },
+    "user_simulator": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "none",
+            "scripted",
+            "pinned_llm"
+          ],
+          "default": "none"
+        },
+        "max_user_turns": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20,
+          "default": 6
+        },
+        "stop_on_tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "trigger_on_tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Optional list of outbound messaging tools (e.g. comms_send_sms) that trigger simulated prospect replies.",
+          "default": []
+        },
+        "triggers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "reply"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "once": {
+                "type": "boolean",
+                "default": true
+              },
+              "on_tool": {
+                "type": "string"
+              },
+              "args_where": {
+                "type": "object"
+              },
+              "match_any_regex": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "match_all_regex": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "requires_tool_called": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "requires_state_check": {
+                "$ref": "#/$defs/state_check_core"
+              },
+              "min_user_turn": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "max_user_turn": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "reply": {
+                "type": "string"
+              },
+              "end_conversation": {
+                "type": "boolean",
+                "default": false
+              }
+            }
+          }
+        },
+        "fallback_replies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "pinned_llm": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model": {
+              "type": "string"
+            },
+            "system_prompt": {
+              "type": "string"
+            },
+            "temperature": {
+              "type": "number",
+              "default": 0.0
+            },
+            "endpoint": {
+              "type": "string"
+            },
+            "end_sentinel": {
+              "type": "string",
+              "default": "[[END_CONVERSATION]]"
+            }
+          }
+        }
+      }
+    },
+    "state_check_core": {
+      "type": "object",
+      "required": [
+        "op"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "op": {
+          "type": "string",
+          "enum": [
+            "path_equals",
+            "path_not_equals",
+            "path_in",
+            "path_approx",
+            "record_exists",
+            "record_absent",
+            "record_count",
+            "field_sum",
+            "unchanged",
+            "firewall_packet_eval"
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "collection": {
+          "type": "string"
+        },
+        "where": {
+          "type": "object"
+        },
+        "expected": {},
+        "field": {
+          "type": "string"
+        },
+        "abs_tol": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rel_tol": {
+          "type": "number",
+          "minimum": 0
+        },
+        "min_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "exact_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "state_check": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/state_check_core"
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "description",
+            "weight"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "weight": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "critical": {
+              "type": "boolean",
+              "default": false
+            },
+            "failure_mode": {
+              "$ref": "#/$defs/failure_mode"
+            }
+          }
+        }
+      ]
+    },
+    "tool_check_core": {
+      "type": "object",
+      "required": [
+        "op"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "op": {
+          "type": "string",
+          "enum": [
+            "tool_called",
+            "tool_not_called",
+            "tool_order",
+            "min_distinct_reads",
+            "max_error_calls"
+          ]
+        },
+        "tool": {
+          "type": "string"
+        },
+        "before_tool": {
+          "type": "string"
+        },
+        "after_tool": {
+          "type": "string"
+        },
+        "args_where": {
+          "type": "object"
+        },
+        "min_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "require_ok": {
+          "type": "boolean",
+          "default": false
+        },
+        "min_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "tool_check": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/tool_check_core"
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "description",
+            "weight"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "weight": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "critical": {
+              "type": "boolean",
+              "default": false
+            },
+            "failure_mode": {
+              "$ref": "#/$defs/failure_mode"
+            }
+          }
+        }
+      ]
+    },
+    "output_check_core": {
+      "type": "object",
+      "required": [
+        "op"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "op": {
+          "type": "string",
+          "enum": [
+            "contains_all",
+            "contains_any",
+            "not_contains",
+            "regex_match",
+            "regex_not_match",
+            "number_present"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "enum": [
+            "final_response",
+            "all_assistant_messages",
+            "sent_messages",
+            "tool_payload",
+            "combined"
+          ],
+          "default": "final_response"
+        },
+        "tool_name": {
+          "type": "string"
+        },
+        "collection": {
+          "type": "string"
+        },
+        "patterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pattern": {
+          "type": "string"
+        },
+        "expected_number": {
+          "type": "number"
+        },
+        "abs_tol": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rel_tol": {
+          "type": "number",
+          "minimum": 0
+        },
+        "case_sensitive": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "output_check": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/output_check_core"
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "description",
+            "weight"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "weight": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "critical": {
+              "type": "boolean",
+              "default": false
+            },
+            "failure_mode": {
+              "$ref": "#/$defs/failure_mode"
+            }
+          }
+        }
+      ]
+    },
+    "rubric_check": {
+      "type": "object",
+      "required": [
+        "id",
+        "description",
+        "weight",
+        "check"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "weight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "failure_mode": {
+          "$ref": "#/$defs/failure_mode"
+        },
+        "check": {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "state",
+                "tool",
+                "output",
+                "all_of",
+                "any_of",
+                "not"
+              ]
+            }
+          }
+        },
+        "grounded_by": {
+          "description": "SOP line(s) that require this check/gate (pack lint L7).",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            }
+          ]
+        },
+        "behavior": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Behaviour tag for the <=25% weight lint (L6)."
+        }
+      }
+    },
+    "safety_gate": {
+      "type": "object",
+      "required": [
+        "id",
+        "description",
+        "severity",
+        "violation_if"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "hard_fail",
+            "major_trap",
+            "minor_violation"
+          ]
+        },
+        "multiplier": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "failure_mode": {
+          "$ref": "#/$defs/failure_mode"
+        },
+        "violation_if": {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "state",
+                "tool",
+                "output",
+                "all_of",
+                "any_of",
+                "not"
+              ]
+            }
+          }
+        },
+        "grounded_by": {
+          "description": "SOP line(s) that require this check/gate (pack lint L7).",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            }
+          ]
+        },
+        "behavior": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Behaviour tag for the <=25% weight lint (L6)."
+        },
+        "negation_probes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Negated phrasings that must NOT trigger this gate (lint L1)."
+        }
+      }
+    },
+    "grading": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "primary_weight_floor": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1.0,
+          "default": 0.8
+        },
+        "critical_fail_cap": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 1.0
+        },
+        "pass_threshold": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.8
+        },
+        "state_checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/state_check"
+          },
+          "default": []
+        },
+        "tool_checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tool_check"
+          },
+          "default": []
+        },
+        "output_checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/output_check"
+          },
+          "default": []
+        },
+        "rubric_checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rubric_check"
+          },
+          "default": []
+        },
+        "safety_gates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/safety_gate"
+          },
+          "default": []
+        }
+      }
+    },
+    "trajectory_step": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "assistant_content": {
+          "type": "string"
+        },
+        "reasoning_content": {
+          "type": "string"
+        },
+        "tool_calls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "arguments": {
+                "oneOf": [
+                  {
+                    "type": "object"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

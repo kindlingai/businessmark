@@ -1,0 +1,43 @@
+{
+  "name": "comms_send_email",
+  "description": "Send an outbound email.",
+  "kind": "write",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "contact_id": {
+        "type": "string"
+      },
+      "to": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "cc": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "subject": {
+        "type": "string"
+      },
+      "body": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "to",
+      "subject",
+      "body"
+    ]
+  },
+  "handler": {
+    "op": "insert_record",
+    "collection": "outbound_emails",
+    "id_field": "email_id",
+    "auto_id_prefix": "eml_out_"
+  },
+  "log_only": true
+}

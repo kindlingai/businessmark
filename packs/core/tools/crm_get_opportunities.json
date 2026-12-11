@@ -1,0 +1,32 @@
+{
+  "name": "crm_get_opportunities",
+  "description": "List CRM opportunities (deals). Optional filters: contact_id, company (substring), pipeline. With no filters returns all opportunities. NOTE: the `status` field is not maintained reliably; `stage` + `pipeline` are authoritative.",
+  "kind": "read",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "contact_id": {
+        "type": "string"
+      },
+      "company": {
+        "type": "string"
+      },
+      "pipeline": {
+        "type": "string"
+      }
+    },
+    "required": []
+  },
+  "handler": {
+    "op": "list_collection",
+    "collection": "opportunities",
+    "filter_map": {
+      "contact_id": "contact_id",
+      "company": {
+        "field": "company",
+        "mode": "contains_ci"
+      },
+      "pipeline": "pipeline"
+    }
+  }
+}

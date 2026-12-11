@@ -1,0 +1,33 @@
+{
+  "name": "calendar_get_events",
+  "description": "List calendar events (appointments) for a calendar, optionally from start_date (YYYY-MM-DD, inclusive). Includes every status (confirmed, cancelled, noshow, rescheduled, completed).",
+  "kind": "read",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "calendar_id": {
+        "type": "string"
+      },
+      "start_date": {
+        "type": "string"
+      },
+      "contact_id": {
+        "type": "string"
+      }
+    },
+    "required": []
+  },
+  "handler": {
+    "op": "list_collection",
+    "collection": "appointments",
+    "filter_map": {
+      "calendar_id": "calendar_id",
+      "contact_id": "contact_id",
+      "start_date": {
+        "field": "start_time",
+        "mode": "gte"
+      }
+    },
+    "sort_by": "start_time"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "crm_get_notes",
+  "description": "List CRM notes, optionally for one contact_id. Sorted oldest first.",
+  "kind": "read",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "contact_id": {
+        "type": "string"
+      }
+    },
+    "required": []
+  },
+  "handler": {
+    "op": "list_collection",
+    "collection": "notes",
+    "filter_map": {
+      "contact_id": "contact_id"
+    },
+    "sort_by": "created_at"
+  }
+}

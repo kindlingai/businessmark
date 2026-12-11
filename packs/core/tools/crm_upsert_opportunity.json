@@ -1,0 +1,54 @@
+{
+  "name": "crm_upsert_opportunity",
+  "description": "Update an opportunity by opportunity_id, or create one if opportunity_id is omitted/unknown.",
+  "kind": "write",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "opportunity_id": {
+        "type": "string"
+      },
+      "contact_id": {
+        "type": "string"
+      },
+      "company": {
+        "type": "string"
+      },
+      "pipeline": {
+        "type": "string"
+      },
+      "stage": {
+        "type": "string"
+      },
+      "lost_reason": {
+        "type": "string"
+      },
+      "assigned_to": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "pipeline",
+      "stage"
+    ]
+  },
+  "handler": {
+    "op": "update_record",
+    "collection": "opportunities",
+    "id_arg": "opportunity_id",
+    "id_field": "opportunity_id",
+    "upsert": true,
+    "auto_id_prefix": "opp_new_",
+    "defaults": {
+      "status": "open"
+    },
+    "foreign_keys": [
+      {
+        "arg": "contact_id",
+        "collection": "contacts",
+        "field": "contact_id",
+        "optional": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "crm_search_contacts",
+  "description": "Search CRM contacts. Optional filters: query (free text over the whole record), phone (any format substring), email, company, contact_id. With no filters returns every contact.",
+  "kind": "read",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string"
+      },
+      "phone": {
+        "type": "string"
+      },
+      "email": {
+        "type": "string"
+      },
+      "company": {
+        "type": "string"
+      },
+      "contact_id": {
+        "type": "string"
+      }
+    },
+    "required": []
+  },
+  "handler": {
+    "op": "list_collection",
+    "collection": "contacts",
+    "query_arg": "query",
+    "filter_map": {
+      "phone": {
+        "field": "phone_lookup",
+        "mode": "contains_ci"
+      },
+      "email": {
+        "field": "email_lookup",
+        "mode": "contains_ci"
+      },
+      "company": {
+        "field": "company",
+        "mode": "contains_ci"
+      },
+      "contact_id": "contact_id"
+    }
+  }
+}

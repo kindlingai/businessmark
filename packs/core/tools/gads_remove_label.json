@@ -1,0 +1,23 @@
+{
+  "name": "gads_remove_label",
+  "description": "Remove one applied label by label_id.",
+  "kind": "write",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "label_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "label_id"
+    ],
+    "additionalProperties": false
+  },
+  "handler": {
+    "op": "delete_record",
+    "collection": "campaign_labels",
+    "id_arg": "label_id",
+    "id_field": "label_id"
+  }
+}

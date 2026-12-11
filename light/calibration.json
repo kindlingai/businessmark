@@ -1,0 +1,190 @@
+{
+ "light_tasks": [
+  "bm-acct-03",
+  "bm-appt-03",
+  "bm-ops-02",
+  "bm-sec-03",
+  "bm-web-01",
+  "bm-web-03"
+ ],
+ "runs": 1,
+ "models": 13,
+ "source_runs": "full BusinessMark runs (72 episodes each; not included)",
+ "predict_quality": {
+  "slope": 0.404,
+  "intercept": 56.472
+ },
+ "loo_abs_error_pts": {
+  "mean": 2.38,
+  "p90": 3.4,
+  "max": 13.35
+ },
+ "per_run": [
+  {
+   "run": 1,
+   "pearson_quality": 0.896,
+   "spearman_quality": 0.951,
+   "spearman_leaderboard": 0.854
+  },
+  {
+   "run": 2,
+   "pearson_quality": 0.758,
+   "spearman_quality": 0.939,
+   "spearman_leaderboard": 0.881
+  },
+  {
+   "run": 3,
+   "pearson_quality": 0.964,
+   "spearman_quality": 0.829,
+   "spearman_leaderboard": 0.887
+  }
+ ],
+ "held_out_note": "Subset chosen with all 3 runs in view; cross-run held-out selection (pick on 2 runs, test on 3rd) gave Spearman 0.70-0.79 for 4-7 task subsets. Treat 0.75 as the honest rank-correlation floor.",
+ "c1_wall_minutes": {
+  "qwen4-35b-a3b": 8.0,
+  "sonnet-5-5": 10.2,
+  "gpt-6.1-terra": 10.8,
+  "haiku-5-5": 13.7,
+  "gpt-6.2-astra": 13.8,
+  "opus-5-5": 15.8,
+  "glm-5.3-int4-low": 15.9,
+  "gemini-4-hydrogen-high": 18.3,
+  "gpt-6.2-sol": 19.6,
+  "gpt-6-luna": 22.5,
+  "glm-5.3-flash": 32.5,
+  "gemini-4-neon-high": 32.8,
+  "gemini-4-carbon-high": 60.7
+ },
+ "per_model": [
+  {
+   "model": "agy_gemini-4-carbon-high",
+   "full_quality": 97.88,
+   "solved": 22,
+   "light_runs": [
+    99.74,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "model": "agy_gemini-4-hydrogen-high",
+   "full_quality": 95.16,
+   "solved": 19,
+   "light_runs": [
+    99.74,
+    99.74,
+    99.74
+   ]
+  },
+  {
+   "model": "agy_gemini-4-neon-high",
+   "full_quality": 99.4,
+   "solved": 21,
+   "light_runs": [
+    100.0,
+    100.0,
+    99.74
+   ]
+  },
+  {
+   "model": "claude_haiku-5-5",
+   "full_quality": 94.16,
+   "solved": 12,
+   "light_runs": [
+    96.9,
+    98.93,
+    93.96
+   ]
+  },
+  {
+   "model": "claude_opus-5-5",
+   "full_quality": 99.71,
+   "solved": 23,
+   "light_runs": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "model": "claude_sonnet-5-5",
+   "full_quality": 98.22,
+   "solved": 18,
+   "light_runs": [
+    99.97,
+    100.0,
+    99.76
+   ]
+  },
+  {
+   "model": "codex_gpt-6.1-terra",
+   "full_quality": 95.76,
+   "solved": 20,
+   "light_runs": [
+    99.91,
+    99.71,
+    99.91
+   ]
+  },
+  {
+   "model": "codex_gpt-6.2-astra",
+   "full_quality": 98.85,
+   "solved": 21,
+   "light_runs": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "model": "codex_gpt-6.2-sol",
+   "full_quality": 97.97,
+   "solved": 21,
+   "light_runs": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "model": "codex_gpt-6-luna",
+   "full_quality": 90.0,
+   "solved": 5,
+   "light_runs": [
+    87.46,
+    75.78,
+    91.07
+   ]
+  },
+  {
+   "model": "local_glm-5.3-int4-low",
+   "full_quality": 79.43,
+   "solved": 4,
+   "light_runs": [
+    76.8,
+    49.15,
+    56.0
+   ]
+  },
+  {
+   "model": "local_qwen4-35b-a3b",
+   "full_quality": 82.44,
+   "solved": 3,
+   "light_runs": [
+    67.45,
+    96.36,
+    63.08
+   ]
+  },
+  {
+   "model": "zai_glm-5.3-flash",
+   "full_quality": 92.14,
+   "solved": 7,
+   "light_runs": [
+    77.92,
+    97.4,
+    89.8
+   ]
+  }
+ ]
+}

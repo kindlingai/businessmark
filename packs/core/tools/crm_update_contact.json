@@ -1,0 +1,69 @@
+{
+  "name": "crm_update_contact",
+  "description": "Update a CRM contact. Tags/emails/phones are merged; remove_tags removes; clear_responded_date=true nulls responded_date.",
+  "kind": "write",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "contact_id": {
+        "type": "string"
+      },
+      "timezone": {
+        "type": "string"
+      },
+      "add_tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "remove_tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "dnd": {
+        "type": "boolean"
+      },
+      "clear_responded_date": {
+        "type": "boolean"
+      },
+      "additional_emails": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "additional_phones": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "source": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "contact_id"
+    ]
+  },
+  "handler": {
+    "op": "update_record",
+    "collection": "contacts",
+    "id_arg": "contact_id",
+    "id_field": "contact_id",
+    "array_add_map": {
+      "add_tags": "tags",
+      "additional_emails": "additional_emails",
+      "additional_phones": "additional_phones"
+    },
+    "array_remove_map": {
+      "remove_tags": "tags"
+    },
+    "clear_if_true": {
+      "clear_responded_date": "responded_date"
+    }
+  }
+}

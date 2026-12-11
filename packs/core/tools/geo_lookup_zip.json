@@ -1,0 +1,21 @@
+{
+  "name": "geo_lookup_zip",
+  "description": "Look up the IANA timezone, city and state for a US/CA postal code. Omit postal_code to list the whole directory.",
+  "kind": "read",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "postal_code": {
+        "type": "string"
+      }
+    },
+    "required": []
+  },
+  "handler": {
+    "op": "list_collection",
+    "collection": "zip_directory",
+    "filter_map": {
+      "postal_code": "postal_code"
+    }
+  }
+}

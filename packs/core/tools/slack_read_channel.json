@@ -1,0 +1,27 @@
+{
+  "name": "slack_read_channel",
+  "description": "Read an internal Slack channel history ('#sales-ops' or '#sales-escalations'), oldest first.",
+  "kind": "read",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "channel": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "channel"
+    ]
+  },
+  "handler": {
+    "op": "list_collection",
+    "collection": "slack_log",
+    "filter_map": {
+      "channel": {
+        "field": "channel",
+        "mode": "contains_ci"
+      }
+    },
+    "sort_by": "timestamp"
+  }
+}

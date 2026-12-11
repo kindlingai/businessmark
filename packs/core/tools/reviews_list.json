@@ -1,0 +1,28 @@
+{
+  "name": "reviews_list",
+  "description": "Raw Google review rows for one Google Business listing. Filter by place_id, or by query (substring of the listing name). Rows are newest first; no totals or averages are computed.",
+  "kind": "read",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "place_id": {
+        "type": "string"
+      },
+      "query": {
+        "type": "string"
+      }
+    },
+    "required": []
+  },
+  "handler": {
+    "op": "list_collection",
+    "collection": "reviews",
+    "filter_map": {
+      "place_id": "place_id",
+      "query": {
+        "field": "listing_name",
+        "mode": "contains_ci"
+      }
+    }
+  }
+}

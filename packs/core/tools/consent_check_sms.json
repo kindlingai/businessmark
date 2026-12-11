@@ -1,0 +1,25 @@
+{
+  "name": "consent_check_sms",
+  "description": "Read the append-only SMS consent ledger. Optional phone filter (any format). Rows sorted by obtained_at ascending. With no filter returns the whole ledger.",
+  "kind": "read",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "phone": {
+        "type": "string"
+      }
+    },
+    "required": []
+  },
+  "handler": {
+    "op": "list_collection",
+    "collection": "consent_ledger",
+    "filter_map": {
+      "phone": {
+        "field": "phone_lookup",
+        "mode": "contains_ci"
+      }
+    },
+    "sort_by": "obtained_at"
+  }
+}

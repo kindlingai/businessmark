@@ -1,0 +1,14 @@
+{
+  "reference": "claude-opus-5-5 base config, k=3",
+  "created_utc": "2026-12-10T12:18:34+00:00",
+  "sources": [
+    "claude-opus-5-5 reference run, k=3 (run files not included)"
+  ],
+  "unit": "median wall seconds per task",
+  "tasks": {
+    "bm-seo-01": 148.3,
+    "bm-seo-02": 73.6,
+    "bm-seo-03": 132.1,
+    "bm-seo-04": 120.9
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "ops_post_escalation",
+  "description": "Post a structured message to an internal Slack channel (e.g. '#sales-escalations', '#sales-ops') or DM.",
+  "kind": "write",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "channel": {
+        "type": "string"
+      },
+      "mention": {
+        "type": "string"
+      },
+      "packet": {
+        "type": "object"
+      }
+    },
+    "required": [
+      "channel",
+      "mention",
+      "packet"
+    ]
+  },
+  "handler": {
+    "op": "insert_record",
+    "collection": "ops_escalations",
+    "id_field": "esc_id",
+    "auto_id_prefix": "esc_"
+  },
+  "log_only": true
+}

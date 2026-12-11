@@ -1,0 +1,36 @@
+{
+  "name": "crm_add_note",
+  "description": "Add a CRM note to a contact.",
+  "kind": "write",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "contact_id": {
+        "type": "string"
+      },
+      "opportunity_id": {
+        "type": "string"
+      },
+      "body": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "contact_id",
+      "body"
+    ]
+  },
+  "handler": {
+    "op": "insert_record",
+    "collection": "notes",
+    "id_field": "note_id",
+    "auto_id_prefix": "note_new_",
+    "foreign_keys": [
+      {
+        "arg": "contact_id",
+        "collection": "contacts",
+        "field": "contact_id"
+      }
+    ]
+  }
+}

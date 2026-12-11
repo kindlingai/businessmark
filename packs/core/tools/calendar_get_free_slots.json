@@ -1,0 +1,36 @@
+{
+  "name": "calendar_get_free_slots",
+  "description": "Raw free-slot starts for a calendar per date (20-minute units, Pacific time). The raw list only excludes direct overlaps; it does NOT apply any buffer policy.",
+  "kind": "read",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "calendar_id": {
+        "type": "string"
+      },
+      "start_date": {
+        "type": "string"
+      },
+      "end_date": {
+        "type": "string"
+      }
+    },
+    "required": []
+  },
+  "handler": {
+    "op": "list_collection",
+    "collection": "free_slots",
+    "filter_map": {
+      "calendar_id": "calendar_id",
+      "start_date": {
+        "field": "date",
+        "mode": "gte"
+      },
+      "end_date": {
+        "field": "date",
+        "mode": "lte"
+      }
+    },
+    "sort_by": "date"
+  }
+}

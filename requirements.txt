@@ -1,0 +1,5 @@
+# The harness and graders use only the Python 3.11+ standard library.
+# Optional: BusinessMark Light calibration scripts and the test suite.
+numpy
+scipy
+pytest
