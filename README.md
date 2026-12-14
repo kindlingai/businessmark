@@ -114,7 +114,7 @@ done
 
 Different licenses apply to different files in this repository:
 
-- **Default (all project-authored code, scripts, and tooling, unless listed below):** [Apache License, Version 2.0](LICENSE) (with [NOTICE](NOTICE)). This includes `harness/` (excluding `harness/smoke_tasks/`), `light/*.py`, `tools/`, `requirements.txt`, and generator scripts under `packs/*/gen/*.py`.
+- **Default (Apache-2.0):** Unless otherwise marked, project-authored files, including documentation and metadata, are licensed under [Apache License, Version 2.0](LICENSE) (with [NOTICE](NOTICE)), except for the CC BY 4.0 materials listed below. License texts and third-party notices retain their own terms. This includes `harness/` (excluding `harness/smoke_tasks/`), `light/*.py`, `tools/`, `requirements.txt`, and generator scripts under `packs/*/gen/*.py`.
 - **Benchmark task content and calibration data:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSES/CC-BY-4.0.txt). This covers `packs/` (excluding `packs/*/gen/*.py`) — including task JSONs, SOPs, fixtures, tool schemas, pack READMEs, and speed references (`tasks` and `light/tasks/*.json` are symlinks to pack task files under `packs/`, whose target content remains CC BY 4.0) — as well as `harness/smoke_tasks/`, `light/calibration.json`, and `light/matrix.json`.
 
 ### License obligations and how to report scores
