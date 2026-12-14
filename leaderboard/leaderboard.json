@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "packs": {
+    "core": "1.1-rc2-ops04weight",
+    "local-seo": "1.2-rc1",
+    "web-delivery": "1.2-rc1"
+  },
+  "rows": [],
+  "rejected": []
+}

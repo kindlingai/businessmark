@@ -5,8 +5,9 @@
         Build a submission bundle from a full run (24 tasks x 3 runs) and a metadata file you fill in.
   leaderboard.py verify leaderboard/submissions/SLUG [--json OUT.json] [--md OUT.md]
         Strict check. Exit 0 = accepted, 1 = rejected. Never trusts a claimed score or a saved state.
-  leaderboard.py diff-guard --kind submission|pack --name-status FILE
-        Check a PR's changed paths (output of `git diff --name-status`). Prints the slug / pack id.
+  leaderboard.py diff-guard --kind submission|pack (--name-status FILE | --github-files FILE)
+        Check a PR's changed paths (`git diff --name-status`, or the GitHub API PR file list).
+        Prints the slug / pack id.
   leaderboard.py build [--out-json leaderboard/leaderboard.json] [--out-md leaderboard/LEADERBOARD.md]
         Verify every bundle and write the leaderboard (Verified first, Community separate).
   leaderboard.py light-check leaderboard/submissions/SLUG LIGHT_RUN.json
@@ -46,6 +47,7 @@ from grader import aggregate_suite_results, grade_episode  # noqa: E402
 from sandbox import Sandbox  # noqa: E402
 
 SCHEMA_VERSION = 1
+PROJECT_CREDIT = "Chuck - AdaptAISystems - KindlingAI"  # README: official submissions must carry it
 RUNS = 3
 SUBMISSIONS_DIR = ROOT / "leaderboard" / "submissions"
 VERIFIED_FILE = ROOT / "leaderboard" / "verified.json"
@@ -140,12 +142,14 @@ def validate_metadata(meta: Any, slug: Optional[str] = None) -> list[str]:
         return ["submission.json must be a JSON object"]
     allowed = {"schema_version", "slug", "model", "engine", "sampling", "extra_body", "runner",
                "harness_commit", "packs", "runs", "config", "trust_tier_requested", "submitter",
-               "task_hashes", "claimed", "notes"}
+               "task_hashes", "claimed", "credit", "notes"}
     for k in meta:
         if k not in allowed:
             errs.append(f"unknown field '{k}'")
     if meta.get("schema_version") != SCHEMA_VERSION:
         errs.append(f"schema_version must be {SCHEMA_VERSION}")
+    if meta.get("credit") != PROJECT_CREDIT:
+        errs.append(f"credit must be {PROJECT_CREDIT!r} (project credit, see README)")
     s = _req(meta, "slug", str, "submission", errs)
     if s is not None and not SLUG_RE.match(s):
         errs.append("slug: 3-64 chars, lowercase letters, digits and '-', starting with a letter or digit")
@@ -254,7 +258,7 @@ def replay_episode(task: dict[str, Any], ep: dict[str, Any]) -> dict[str, Any]:
         raise Rejected(f"{where}: transcript/tool_trace must be lists, metrics an object")
     stop = ep["metrics"].get("stop_reason")
     if stop == "api_error" or ep["metrics"].get("api_error"):
-        raise Rejected(f"{where}: api_error episode; rerun it (--resume) before submitting")
+        raise Rejected(f"{where}: api_error episode; rerun it before submitting")
     if stop not in ALLOWED_STOP:
         raise Rejected(f"{where}: unknown stop_reason {stop!r}")
     if len(tr) < 2 or tr[0] != {"role": "system", "content": task["system_prompt"]} \
@@ -483,19 +487,27 @@ def report_markdown(rep: dict[str, Any]) -> str:
                   f"Episodes replayed: {rep['episodes']}. Tier on merge: **Community**. "
                   "Verified tiers are added by maintainers in `leaderboard/verified.json`."]
     else:
-        lines += ["**Result: FAIL.** Fix the problems below and push again.", ""]
-        lines += [f"- {e}" for e in rep["errors"]]
+        lines += ["**Result: FAIL.** Fix the problems below and push again.", ""] + fenced(rep["errors"])
     if rep.get("warnings"):
-        lines += ["", "Warnings:"] + [f"- {w}" for w in rep["warnings"]]
+        lines += ["", "Warnings:", ""] + fenced(rep["warnings"])
     return "\n".join(lines) + "\n"
 
 
+def fenced(items: list[str]) -> list[str]:
+    """Messages can quote PR-controlled text; a code block keeps it from rendering as markdown or @-mentions."""
+    body = "\n".join(f"- {x}" for x in items).replace("`", "'")
+    return ["```text", body, "```"]
+
+
 def render_pack_md(rep: dict[str, Any]) -> str:  # used by tools/community_pack.py
-    lines = [f"## Community pack check: `{rep['slug']}`", "", f"**Result: {'PASS' if rep['ok'] else 'FAIL'}**", ""]
-    lines += [f"- {e}" for e in rep.get("errors", [])]
+    lines = [f"## Community pack check: `{rep['slug']}`", ""]
+    if rep["ok"]:
+        lines += ["**Result: PASS.** A maintainer still reviews the content before merging.", ""]
+    else:
+        lines += ["**Result: FAIL.** Fix the problems below and push again.", ""] + (fenced(rep["errors"]) if rep.get("errors") else [])
     if rep.get("pack_check_output"):
-        lines += ["", "<details><summary><code>bm pack check</code> output</summary>", "", "```",
-                  rep["pack_check_output"][-20000:].rstrip(), "```", "</details>"]
+        lines += ["", "<details><summary><code>bm pack check</code> output</summary>", "", "```text",
+                  rep["pack_check_output"][-20000:].rstrip().replace("`", "'"), "```", "</details>"]
     return "\n".join(lines) + "\n"
 
 
@@ -527,7 +539,7 @@ def cmd_prepare(a: argparse.Namespace) -> int:
         regraded.append(slim)
     agg = aggregate_suite_results(regraded, {"runs": RUNS, "speed_ref": packs_mod.speed_ref_for_packs(list(OFFICIAL_PACKS))})
     row = summary_row(agg)
-    meta.update(schema_version=SCHEMA_VERSION, slug=out.name, runs=RUNS, config=meta.get("config", "base"),
+    meta.update(schema_version=SCHEMA_VERSION, credit=PROJECT_CREDIT, slug=out.name, runs=RUNS, config=meta.get("config", "base"),
                 packs=pack_versions(), task_hashes=task_hashes(),
                 claimed={"solved": row["solved"], "quality_pct": row["quality_pct"]})
     meta.setdefault("trust_tier_requested", "community")
@@ -547,10 +559,26 @@ def parse_name_status(text: str) -> list[tuple[str, str]]:
             continue
         parts = line.split("\t")
         status = parts[0].strip()
-        if status[:1] in ("R", "C"):  # rename/copy: both paths count
-            out += [(status[:1], parts[1]), (status[:1], parts[2])]
+        if status[:1] == "R" and len(parts) > 2:  # rename = delete + add, like --no-renames
+            out += [("D", parts[1]), ("A", parts[2])]
+        elif status[:1] == "C" and len(parts) > 2:  # copy = add (the source is unchanged)
+            out.append(("A", parts[2]))
         else:
             out.append((status[:1], parts[1] if len(parts) > 1 else ""))
+    return out
+
+
+GITHUB_STATUS = {"added": "A", "modified": "M", "removed": "D", "renamed": "A", "copied": "A"}
+
+
+def parse_github_files(data: Any) -> list[tuple[str, str]]:
+    """The JSON list from GET /repos/{repo}/pulls/{n}/files (all pages) -> (status, path) pairs."""
+    out = []
+    for f in data if isinstance(data, list) else []:
+        st = GITHUB_STATUS.get(f.get("status"), "X")
+        out.append((st, f.get("filename", "")))
+        if f.get("status") == "renamed" and f.get("previous_filename"):  # rename = delete + add
+            out.append(("D", f["previous_filename"]))
     return out
 
 
@@ -584,7 +612,14 @@ def diff_guard(kind: str, changes: list[tuple[str, str]]) -> str:
 
 def cmd_diff_guard(a: argparse.Namespace) -> int:
     try:
-        print(diff_guard(a.kind, parse_name_status(Path(a.name_status).read_text())))
+        if a.github_files:
+            raw = json.loads(Path(a.github_files).read_text())
+            if raw and isinstance(raw[0], list):  # `gh api --paginate --slurp` gives a list of pages
+                raw = [f for page in raw for f in page]
+            changes = parse_github_files(raw)
+        else:
+            changes = parse_name_status(Path(a.name_status).read_text())
+        print(diff_guard(a.kind, changes))
         return 0
     except Rejected as exc:
         print(f"diff-guard: {exc}", file=sys.stderr)
@@ -719,7 +754,9 @@ def main(argv: Optional[list[str]] = None) -> int:
     p = sub.add_parser("prepare"); p.add_argument("run"); p.add_argument("--meta", required=True); p.add_argument("--out", required=True)
     p = sub.add_parser("verify"); p.add_argument("bundle"); p.add_argument("--json"); p.add_argument("--md")
     p = sub.add_parser("diff-guard"); p.add_argument("--kind", choices=("submission", "pack"), required=True)
-    p.add_argument("--name-status", required=True)
+    g = p.add_mutually_exclusive_group(required=True)
+    g.add_argument("--name-status", help="output of `git diff --no-renames --name-status BASE HEAD`")
+    g.add_argument("--github-files", help="JSON from `gh api --paginate --slurp repos/R/pulls/N/files`")
     p = sub.add_parser("build"); p.add_argument("--submissions", default=str(SUBMISSIONS_DIR))
     p.add_argument("--verified", default=str(VERIFIED_FILE))
     p.add_argument("--out-json", default=str(ROOT / "leaderboard" / "leaderboard.json"))
