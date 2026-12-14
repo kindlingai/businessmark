@@ -7,6 +7,9 @@ on:
   pull_request:
     paths:
       - "packs/community/**"
+      # Maintainer scaffolding; the diff guard rejects these paths in a pack PR anyway.
+      - "!packs/community/README.md"
+      - "!packs/community/_*/**"
 
 permissions:
   contents: read

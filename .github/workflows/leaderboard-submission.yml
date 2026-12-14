@@ -7,6 +7,9 @@ on:
   pull_request:
     paths:
       - "leaderboard/submissions/**"
+      # Maintainer scaffolding; the diff guard rejects these paths in a submission PR anyway.
+      - "!leaderboard/submissions/.gitkeep"
+      - "!leaderboard/submissions/_*/**"
 
 permissions:
   contents: read
