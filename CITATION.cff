@@ -1,15 +1,11 @@
 cff-version: 1.2.0
-message: "If you use BusinessMark or BusinessMark Light, or publish benchmark results, please cite it using this metadata."
+message: "Project credit: Chuck - AdaptAISystems - KindlingAI. Different licenses apply to different files; see README.md for the file-scope license map."
 title: "BusinessMark: Agentic Business-Operations Benchmark and BusinessMark Light"
 type: software
 authors:
-  - name: "Chuck"
-    affiliation: "AdaptAISystems / KindlingAI"
-  - name: "AdaptAISystems"
-  - name: "KindlingAI"
+  - name: "Kindling AI"
 repository-code: "https://github.com/kindlingai/businessmark"
 url: "https://github.com/kindlingai/businessmark"
-license: Apache-2.0
 keywords:
   - benchmark
   - llm-evaluation

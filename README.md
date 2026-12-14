@@ -110,23 +110,23 @@ done
 - `tools/` run helpers: `probe_api.py`, `regrade.py`, `merge_runs.py`, `make_speed_ref.py`
 - `tasks` link to `packs/core/tasks` (used by the tests)
 
-## License, Attribution & Reporting
+## License, obligations, and how to report scores
 
-BusinessMark is created by **Chuck — AdaptAISystems — KindlingAI** and is dual-licensed so attribution is preserved across both code and benchmark tasks:
+Different licenses apply to different files in this repository:
 
-- **Code (`harness/`, `light/`, `tools/`):** [Apache License 2.0](LICENSE) with mandatory [NOTICE](NOTICE).
-- **Benchmark tasks, datasets, SOPs, and references (`packs/`):** [Creative Commons Attribution 4.0 International (CC BY 4.0)](packs/LICENSE).
+- **Default (all project-authored code, scripts, and tooling, unless listed below):** [Apache License, Version 2.0](LICENSE) (with [NOTICE](NOTICE)). This includes `harness/` (excluding `harness/smoke_tasks/`), `light/*.py`, `tools/`, `requirements.txt`, and generator scripts under `packs/*/gen/*.py`.
+- **Benchmark task content and calibration data:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSES/CC-BY-4.0.txt). This covers `packs/` (excluding `packs/*/gen/*.py`) — including task JSONs, SOPs, fixtures, tool schemas, pack READMEs, and speed references (`tasks` and `light/tasks/*.json` are symlinks to pack task files under `packs/`, whose target content remains CC BY 4.0) — as well as `harness/smoke_tasks/`, `light/calibration.json`, and `light/matrix.json`.
 
-### Required Attribution & Reporting Rules
+### License obligations and how to report scores
 
-If you use BusinessMark or BusinessMark Light — including publishing scores, charts, leaderboards, blog posts, papers, or model cards — you must:
+- **Code redistribution:** When redistributing code, follow Apache-2.0 §4, including its applicable notice requirements ([NOTICE](NOTICE)).
+- **Sharing benchmark content:** When sharing licensed benchmark content, including modified content, follow CC BY 4.0 §3(a): credit the designated party (`Chuck - AdaptAISystems - KindlingAI`), retain applicable notices, link the license, and indicate modifications.
+- **Reporting independent scores:** When reporting scores, please cite `BusinessMark: Chuck - AdaptAISystems - KindlingAI (https://github.com/kindlingai/businessmark)`. Please identify the commit, packs, run count, and any material changes. Do not imply official endorsement.
+- **Official leaderboard submissions:** For acceptance on our official leaderboard, submissions must include the project credit (`Chuck - AdaptAISystems - KindlingAI`) and full run details (commit, packs, run count, and configuration).
 
-1. **Attribute the creators with a link:**
-   `BusinessMark by Chuck — AdaptAISystems — KindlingAI (https://github.com/kindlingai/businessmark)`
-2. **Preserve `NOTICE` and license notices** in any redistribution or derivative work (required by Apache-2.0 §4(d) and CC BY 4.0 §3(a)).
-3. **Report runs accurately when using the "BusinessMark" or "BusinessMark Light" name:**
-   - State the exact repository commit/version, packs run (full 24 tasks × 3 runs vs BusinessMark Light 6 tasks × 1 run), and any non-default harness, prompt, or sampling changes.
-   - Do not present modified tasks, partial task subsets, or altered graders as official BusinessMark scores without clearly stating the modification.
+### Prior MIT release
+
+Commit `9739e2f` was released under MIT. This change does not withdraw permissions already granted under MIT for that material; the original MIT license text and copyright notice are preserved in [LICENSES/MIT-9739e2f.txt](LICENSES/MIT-9739e2f.txt).
 
 ### How to Cite
 
@@ -134,9 +134,10 @@ See [CITATION.cff](CITATION.cff) (or click **Cite this repository** on GitHub):
 
 ```bibtex
 @misc{businessmark2026,
-  author       = {Chuck and {AdaptAISystems} and {KindlingAI}},
+  author       = {{Kindling AI}},
   title        = {BusinessMark: Agentic Business-Operations Benchmark and BusinessMark Light},
   year         = {2026},
-  howpublished = {\url{https://github.com/kindlingai/businessmark}}
+  howpublished = {\url{https://github.com/kindlingai/businessmark}},
+  note         = {Project credit: Chuck - AdaptAISystems - KindlingAI}
 }
 ```
