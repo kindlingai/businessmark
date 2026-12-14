@@ -1,0 +1,16 @@
+BusinessMark
+Copyright 2026 Chuck — AdaptAISystems / KindlingAI
+
+Created by Chuck — AdaptAISystems — KindlingAI
+Canonical repository: https://github.com/kindlingai/businessmark
+
+This repository is dual-licensed:
+- Harness, evaluation runner, light scripts, and tools (harness/, light/, tools/):
+  Apache License, Version 2.0 (see LICENSE).
+- Benchmark tasks, SOPs, synthetic datasets, and speed references (packs/):
+  Creative Commons Attribution 4.0 International (CC BY 4.0, see packs/LICENSE).
+
+Attribution requirement:
+If you use, redistribute, adapt, or publish scores or derivative work from
+BusinessMark or BusinessMark Light, retain this notice and attribute:
+  "BusinessMark — Chuck - AdaptAISystems - KindlingAI (https://github.com/kindlingai/businessmark)"

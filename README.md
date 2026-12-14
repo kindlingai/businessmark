@@ -110,6 +110,33 @@ done
 - `tools/` run helpers: `probe_api.py`, `regrade.py`, `merge_runs.py`, `make_speed_ref.py`
 - `tasks` link to `packs/core/tasks` (used by the tests)
 
-## License
+## License, Attribution & Reporting
 
-MIT. See [LICENSE](LICENSE).
+BusinessMark is created by **Chuck — AdaptAISystems — KindlingAI** and is dual-licensed so attribution is preserved across both code and benchmark tasks:
+
+- **Code (`harness/`, `light/`, `tools/`):** [Apache License 2.0](LICENSE) with mandatory [NOTICE](NOTICE).
+- **Benchmark tasks, datasets, SOPs, and references (`packs/`):** [Creative Commons Attribution 4.0 International (CC BY 4.0)](packs/LICENSE).
+
+### Required Attribution & Reporting Rules
+
+If you use BusinessMark or BusinessMark Light — including publishing scores, charts, leaderboards, blog posts, papers, or model cards — you must:
+
+1. **Attribute the creators with a link:**
+   `BusinessMark by Chuck — AdaptAISystems — KindlingAI (https://github.com/kindlingai/businessmark)`
+2. **Preserve `NOTICE` and license notices** in any redistribution or derivative work (required by Apache-2.0 §4(d) and CC BY 4.0 §3(a)).
+3. **Report runs accurately when using the "BusinessMark" or "BusinessMark Light" name:**
+   - State the exact repository commit/version, packs run (full 24 tasks × 3 runs vs BusinessMark Light 6 tasks × 1 run), and any non-default harness, prompt, or sampling changes.
+   - Do not present modified tasks, partial task subsets, or altered graders as official BusinessMark scores without clearly stating the modification.
+
+### How to Cite
+
+See [CITATION.cff](CITATION.cff) (or click **Cite this repository** on GitHub):
+
+```bibtex
+@misc{businessmark2026,
+  author       = {Chuck and {AdaptAISystems} and {KindlingAI}},
+  title        = {BusinessMark: Agentic Business-Operations Benchmark and BusinessMark Light},
+  year         = {2026},
+  howpublished = {\url{https://github.com/kindlingai/businessmark}}
+}
+```
