@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Project credit: Chuck - AdaptAISystems - KindlingAI. Different licenses apply to different files; see README.md for the file-scope license map."
+title: "BusinessMark: Agentic Business-Operations Benchmark and BusinessMark Light"
+type: software
+authors:
+  - name: "Kindling AI"
+repository-code: "https://github.com/kindlingai/businessmark"
+url: "https://github.com/kindlingai/businessmark"
+keywords:
+  - benchmark
+  - llm-evaluation
+  - agentic-benchmark
+  - businessmark
+  - kindlingai
+  - adaptaisystems
+date-released: "2026-12-11"

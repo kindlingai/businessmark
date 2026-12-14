@@ -110,6 +110,34 @@ done
 - `tools/` run helpers: `probe_api.py`, `regrade.py`, `merge_runs.py`, `make_speed_ref.py`
 - `tasks` link to `packs/core/tasks` (used by the tests)
 
-## License
+## License, obligations, and how to report scores
 
-MIT. See [LICENSE](LICENSE).
+Different licenses apply to different files in this repository:
+
+- **Default (Apache-2.0):** Unless otherwise marked, project-authored files, including documentation and metadata, are licensed under [Apache License, Version 2.0](LICENSE) (with [NOTICE](NOTICE)), except for the CC BY 4.0 materials listed below. License texts and third-party notices retain their own terms. This includes `harness/` (excluding `harness/smoke_tasks/`), `light/*.py`, `tools/`, `requirements.txt`, and generator scripts under `packs/*/gen/*.py`.
+- **Benchmark task content and calibration data:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSES/CC-BY-4.0.txt). This covers `packs/` (excluding `packs/*/gen/*.py`) — including task JSONs, SOPs, fixtures, tool schemas, pack READMEs, and speed references (`tasks` and `light/tasks/*.json` are symlinks to pack task files under `packs/`, whose target content remains CC BY 4.0) — as well as `harness/smoke_tasks/`, `light/calibration.json`, and `light/matrix.json`.
+
+### License obligations and how to report scores
+
+- **Code redistribution:** When redistributing code, follow Apache-2.0 §4, including its applicable notice requirements ([NOTICE](NOTICE)).
+- **Sharing benchmark content:** When sharing licensed benchmark content, including modified content, follow CC BY 4.0 §3(a): credit the designated party (`Chuck - AdaptAISystems - KindlingAI`), retain applicable notices, link the license, and indicate modifications.
+- **Reporting independent scores:** When reporting scores, please cite `BusinessMark: Chuck - AdaptAISystems - KindlingAI (https://github.com/kindlingai/businessmark)`. Please identify the commit, packs, run count, and any material changes. Do not imply official endorsement.
+- **Official leaderboard submissions:** For acceptance on our official leaderboard, submissions must include the project credit (`Chuck - AdaptAISystems - KindlingAI`) and full run details (commit, packs, run count, and configuration).
+
+### Prior MIT release
+
+Commit `9739e2f` was released under MIT. This change does not withdraw permissions already granted under MIT for that material; the original MIT license text and copyright notice are preserved in [LICENSES/MIT-9739e2f.txt](LICENSES/MIT-9739e2f.txt).
+
+### How to Cite
+
+See [CITATION.cff](CITATION.cff) (or click **Cite this repository** on GitHub):
+
+```bibtex
+@misc{businessmark2026,
+  author       = {{Kindling AI}},
+  title        = {BusinessMark: Agentic Business-Operations Benchmark and BusinessMark Light},
+  year         = {2026},
+  howpublished = {\url{https://github.com/kindlingai/businessmark}},
+  note         = {Project credit: Chuck - AdaptAISystems - KindlingAI}
+}
+```
