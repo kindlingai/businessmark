@@ -1,0 +1,89 @@
+# Leaderboard submission: checks a PR with main's code only.
+# The PR is checked out as data in pr/. Nothing from pr/ is executed. No secrets are used.
+# The result is posted as a PR comment by pr-comment.yml (which runs from main).
+name: Leaderboard submission
+
+on:
+  pull_request:
+    paths:
+      - "leaderboard/submissions/**"
+      # Maintainer scaffolding; the diff guard rejects these paths in a submission PR anyway.
+      - "!leaderboard/submissions/.gitkeep"
+      - "!leaderboard/submissions/_*/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: submission-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out the PR (data only)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: pr
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Find the base commit
+        id: base
+        run: echo "sha=$(git -C pr rev-parse HEAD^1)" >> "$GITHUB_OUTPUT"
+
+      - name: Check out main's code (trusted)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.base.outputs.sha }}
+          path: trusted
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Diff guard
+        id: guard
+        run: |
+          git -C pr diff --no-renames --name-status HEAD^1 HEAD > changes.txt
+          if id=$(python3 trusted/tools/leaderboard.py diff-guard --kind submission --name-status changes.txt 2> guard.err); then
+            echo "id=$id" >> "$GITHUB_OUTPUT"
+          else
+            {
+              echo "## BusinessMark submission check"
+              echo
+              echo "**Result: FAIL.** This PR changes files it may not change."
+              echo
+              echo '```text'
+              tr -d '`' < guard.err
+              echo '```'
+            } > report.md
+            exit 1
+          fi
+
+      - name: Check with main's code
+        env:
+          ID: ${{ steps.guard.outputs.id }}
+        run: python3 trusted/tools/leaderboard.py verify "pr/leaderboard/submissions/$ID" --md report.md --json report.json
+
+      - name: Report
+        if: always()
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          [ -f report.md ] || echo "The check did not finish. See the job log." > report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "$PR_NUMBER" > pr-number.txt
+
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bm-report
+          path: |
+            report.md
+            pr-number.txt
+          retention-days: 7

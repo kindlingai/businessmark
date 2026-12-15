@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Submit a leaderboard score
+    url: https://github.com/kindlingai/businessmark/blob/main/leaderboard/README.md
+    about: Scores are submitted as a pull request with a replayable bundle.
+  - name: Add a community pack
+    url: https://github.com/kindlingai/businessmark/blob/main/CONTRIBUTING.md
+    about: New tasks are added as a pull request under packs/community/.

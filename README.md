@@ -93,10 +93,21 @@ python3 harness/bm.py report runs/MODEL.json
 
 Each run also writes `runs/MODEL.md`, a per-task and per-domain report.
 
+## Leaderboard and submissions
+
+Scores are listed in [leaderboard/LEADERBOARD.md](leaderboard/LEADERBOARD.md). Anyone can submit a full run as a pull request. CI replays every episode
+through `main`'s sandbox and grader and never trusts a claimed score. Rows have one of three trust
+tiers: Community, Verified API and Verified Local. See [leaderboard/README.md](leaderboard/README.md).
+
+## Contributing
+
+Suggest a test scenario in plain English with the "Test scenario" issue form, or add a community
+pack under `packs/community/`. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Check the install
 
 ```bash
-python3 -m pytest -q harness/test_harness.py
+python3 -m pytest -q harness/test_harness.py tests/
 for p in core local-seo web-delivery; do
   python3 harness/businessmark.py --tasks packs/$p --self-test   # oracle 100%, broken baseline <= 25%
 done
@@ -107,8 +118,11 @@ done
 - `harness/` runner, sandbox, user simulator, grader, pack CLI (`bm.py`), MCP bridge for agent CLIs, tests
 - `packs/` task packs (task JSON, tool schemas, SOPs, generators, speed references)
 - `light/` BusinessMark Light runner, scorer and calibration
-- `tools/` run helpers: `probe_api.py`, `regrade.py`, `merge_runs.py`, `make_speed_ref.py`
+- `tools/` run helpers: `probe_api.py`, `regrade.py`, `merge_runs.py`, `make_speed_ref.py`, `leaderboard.py`, `community_pack.py`
 - `tasks` link to `packs/core/tasks` (used by the tests)
+- `leaderboard/` submission bundles, trust tiers (`verified.json`), the generated leaderboard
+- `packs/community/` community packs (not part of the official score) and the pack template
+- `tests/` tests for the leaderboard and community pack checks
 
 ## License, obligations, and how to report scores
 
