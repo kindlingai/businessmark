@@ -24,7 +24,7 @@
     }
   },
   "tracks": {
-    "official": 21,
+    "official": 20,
     "public": 5,
     "default": "official"
   },
@@ -1789,98 +1789,6 @@
       "rank": 20,
       "track_rank": 20,
       "all_rank": 25
-    },
-    {
-      "slug": "official-mistral-5-nano-v2-tp2",
-      "track": "official",
-      "tier": "official",
-      "model": "Mistral 5 Nano v2 (2x DGX Spark TP=2)",
-      "provider": "Mistral / Kindling AI",
-      "access": "open-weights",
-      "api_model_id": null,
-      "engine": {
-        "name": "tesserax",
-        "version": "v0.8.10",
-        "quant": "MXFP8 + INT4 head, FP8 KV, 2x DGX Spark TP=2"
-      },
-      "hardware": "2x DGX Spark (TP=2, 1M context, MTP=2)",
-      "sampling": {
-        "temperature": 1.0,
-        "top_p": 1.0,
-        "min_p": 0.005,
-        "reasoning_effort": "high"
-      },
-      "runner": "api",
-      "config": "base",
-      "suite_label": "Official hardened suite",
-      "submitter": "kindlingai",
-      "run_date": "2026-12-18",
-      "notes": "Kindling AI Official hardened 24-task suite run on 2x DGX Spark TP=2 (tesserax v0.8.10, MXFP8 weights, FP8 KV, 1M context, MTP=2, base config, k=3). Quality 85.17% +-3.44%, 0.0% hard fail.",
-      "solved": 2,
-      "tasks": 24,
-      "core_solved": 0,
-      "core_tasks": 0,
-      "packs_solved": 2,
-      "packs_tasks": 24,
-      "pass_rate_pct": 27.78,
-      "passed_runs": 20,
-      "total_runs": 72,
-      "unsafe_runs": 6,
-      "hard_fail_rate_pct": 0.0,
-      "median_wall_min": 13.93,
-      "quality_pct": 85.17,
-      "quality_sd_pct": 3.44,
-      "speed": 17.5,
-      "domains": {
-        "appointment_setting": 71.81,
-        "accounting": 83.67,
-        "network_security": 90.85,
-        "agency_ops": 88.01,
-        "local_seo": 85.83,
-        "web_delivery": 90.83
-      },
-      "runs_detail": {
-        "episodes": 72,
-        "per_run": [
-          {
-            "run": 1,
-            "quality_pct": 84.94,
-            "solved": 8
-          },
-          {
-            "run": 2,
-            "quality_pct": 81.84,
-            "solved": 4
-          },
-          {
-            "run": 3,
-            "quality_pct": 88.72,
-            "solved": 8
-          }
-        ],
-        "quality_spread_pts": 6.88,
-        "quality_sd_pts": 2.81,
-        "solved_any_run": 12
-      },
-      "verified": null,
-      "run_date_source": "official.json",
-      "submission": {
-        "api_model_id": null,
-        "hf_repo": null,
-        "hf_commit": null,
-        "extra_body": null,
-        "notes": "Kindling AI Official hardened 24-task suite run on 2x DGX Spark TP=2 (tesserax v0.8.10, MXFP8 weights, FP8 KV, 1M context, MTP=2, base config, k=3). Quality 85.17% +-3.44%, 0.0% hard fail.",
-        "config": "base",
-        "hardware": "2x DGX Spark (TP=2, 1M context, MTP=2)",
-        "suite_label": "Official hardened suite",
-        "trust_tier_requested": "official",
-        "claimed": null,
-        "task_hash_count": null,
-        "packs": null
-      },
-      "rank": 21,
-      "track_rank": 21,
-      "all_rank": 26
     },
     {
       "slug": "deepseek-v4-1-flash-1214",
