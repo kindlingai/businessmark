@@ -146,7 +146,8 @@ def test_og_card_png_is_1200x630():
 @pytest.mark.parametrize("which", ["empty", "populated"])
 def test_no_dashes_or_banned_strings(tmp_path, populated, which):
     out = _build(tmp_path, [])[0] if which == "empty" else populated[0]
-    texts = [(out / "index.html").read_text(), (out / "data" / "leaderboard.json").read_text(),
+    texts = [(out / "index.html").read_text(), (out / "about.html").read_text(),
+             (out / "data" / "leaderboard.json").read_text(),
              (ROOT / "assets" / "og" / "businessmark.html").read_text(), (ROOT / "tools" / "build_site.py").read_text()]
     for t in texts:
         for d in DASHES:
@@ -159,10 +160,11 @@ def test_no_dashes_or_banned_strings(tmp_path, populated, which):
 @pytest.mark.parametrize("which", ["empty", "populated"])
 def test_page_js_is_valid(tmp_path, populated, which):
     out = _build(tmp_path, [])[0] if which == "empty" else populated[0]
-    js = tmp_path / "page.js"
-    js.write_text(_js((out / "index.html").read_text()))
-    r = subprocess.run(["node", "--check", str(js)], capture_output=True, text=True)
-    assert r.returncode == 0, r.stderr
+    for page in ("index.html", "about.html"):
+        js = tmp_path / f"{page}.js"
+        js.write_text(_js((out / page).read_text()))
+        r = subprocess.run(["node", "--check", str(js)], capture_output=True, text=True)
+        assert r.returncode == 0, f"{page}: {r.stderr}"
 
 
 def test_cli_builds_repo_leaderboard(tmp_path):
@@ -204,7 +206,13 @@ def test_official_json_integrity_and_tracks(tmp_path):
     out = tmp_path / "site"
     assert bs.main(["--out", str(out), "--no-git"]) == 0
     html = (out / "index.html").read_text(encoding="utf-8")
+    about_html = (out / "about.html").read_text(encoding="utf-8")
     for needle in ('id="track-switch"', 'data-track="official"', 'data-track="public"', 'data-track="all"',
-                   'id="fb-website"', "Public · Verified API", "Official"):
+                   'id="fb-website"', 'id="g-tip"', 'data-tip="solved"', 'data-tip="quality"',
+                   'href="./about.html"', 'class="tier-key"', 'sort: "solved", dir: -1',
+                   "Public · Verified API", "Official"):
         assert needle in html, needle
     assert "scatter" not in html.lower()
+    for needle in ("About BusinessMark", "Solved % vs Quality %", 'id="fb-website"',
+                   'property="og:image"', 'name="twitter:card"', 'href="./index.html"'):
+        assert needle in about_html, needle

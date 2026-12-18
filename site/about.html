@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About BusinessMark · Kindling AI</title>
+  <meta name="description" content="Why we built BusinessMark: realistic multi-tool business workflows scored on verified state changes, Solved % vs Quality %, and Official vs Public replay-verified tracks.">
+  <meta name="theme-color" content="#FF6B1A">
+  <link rel="canonical" href="https://kindlingai.github.io/businessmark/about.html">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kindling AI BusinessMark">
+  <meta property="og:url" content="https://kindlingai.github.io/businessmark/about.html">
+  <meta property="og:title" content="About BusinessMark · Kindling AI">
+  <meta property="og:description" content="Why we built BusinessMark: 24 real multi-tool business tasks across 6 domains, 3 runs each, ranked by reliable unattended Solved %.">
+  <meta property="og:image" content="https://kindlingai.github.io/businessmark/assets/og-businessmark.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Kindling AI BusinessMark: real business work, replay verified.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About BusinessMark · Kindling AI">
+  <meta name="twitter:description" content="Why we built BusinessMark: 24 real multi-tool business tasks across 6 domains, 3 runs each, ranked by Solved %.">
+  <meta name="twitter:image" content="https://kindlingai.github.io/businessmark/assets/og-businessmark.png">
+  <meta name="twitter:image:alt" content="Kindling AI BusinessMark: real business work, replay verified.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #16130F; --canvas: #13100D;
+      --surface-0: #110E0B; --surface-1: #181410; --surface-2: #1E1914; --surface-3: #28211A;
+      --paper: #F2EDE4; --muted: #A39A8C; --dim: #7D7468;
+      --ember: #FF6B1A; --amber: #FFC24A; --gold: #EAB531; --white-hot: #FFF6E3;
+      --good: #6EE7A0; --good-bg: rgba(110, 231, 160, 0.13);
+      --line: rgba(242, 237, 228, 0.09); --line-strong: rgba(242, 237, 228, 0.17); --line-ignited: rgba(255, 107, 26, 0.45);
+      --font-display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius: 14px; --radius-sm: 10px; --max-w: 1120px;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--paper); font-family: var(--font-display); font-size: 15.5px; line-height: 1.6;
+      background:
+        radial-gradient(960px 440px at 82% -60px, rgba(255, 107, 26, 0.12), transparent 62%),
+        radial-gradient(640px 360px at 10% 10%, rgba(255, 194, 74, 0.05), transparent 60%),
+        var(--canvas);
+      min-height: 100vh; overflow-x: clip; -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--amber); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--font-mono); font-size: 0.88em; background: var(--surface-3);
+      border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; color: var(--white-hot); overflow-wrap: anywhere;
+    }
+    button, input, textarea { font-family: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+    .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 22px; }
+    .site-header .wrap { max-width: 1400px; }
+
+    /* Header */
+    .site-header { position: sticky; top: 0; z-index: 40; background: rgba(19, 16, 13, 0.88); backdrop-filter: blur(12px) saturate(1.2); border-bottom: 1px solid var(--line); }
+    .header-row { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--paper); min-width: 0; }
+    .brand:hover { text-decoration: none; }
+    .brand img { height: 28px; width: auto; display: block; flex-shrink: 0; }
+    .brand-sep { width: 1px; height: 20px; background: var(--line-strong); flex-shrink: 0; }
+    .brand-sub { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); white-space: nowrap; }
+    .nav { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .nav a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; padding: 7px 11px; border-radius: 8px; transition: color 0.15s, background 0.15s; white-space: nowrap; }
+    .nav a:hover { color: var(--paper); background: var(--surface-2); text-decoration: none; }
+    .nav a.active { color: var(--white-hot); background: var(--surface-2); box-shadow: inset 0 -2px 0 var(--ember); }
+    .nav .nav-cta { background: rgba(255, 107, 26, 0.14); color: var(--amber); border: 1px solid var(--line-ignited); font-weight: 600; }
+    .nav .nav-cta:hover { background: var(--ember); color: var(--ink); border-color: var(--ember); }
+    .nav .nav-fb { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line-strong); background: transparent; color: var(--muted); font-family: var(--font-display); font-size: 13.5px; font-weight: 500; padding: 6px 11px; border-radius: 8px; cursor: pointer; white-space: nowrap; transition: color 0.15s, border-color 0.15s, background 0.15s; }
+    .nav .nav-fb svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .nav .nav-fb:hover, .nav .nav-fb:focus-visible { color: var(--paper); border-color: var(--line-ignited); background: rgba(255, 107, 26, 0.08); }
+    .nav-sep { width: 1px; height: 18px; background: var(--line-strong); margin: 0 4px; }
+
+    /* Hero */
+    .about-hero { padding: 42px 0 28px; border-bottom: 1px solid var(--line); }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--amber); background: rgba(255, 107, 26, 0.10);
+      border: 1px solid rgba(255, 107, 26, 0.34);
+      padding: 4px 11px; border-radius: 999px; max-width: 100%;
+    }
+    .kicker-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ember); flex-shrink: 0; }
+    .about-hero h1 {
+      margin: 14px 0 12px; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.08;
+      letter-spacing: -0.03em; color: var(--white-hot); max-width: 18ch;
+    }
+    .about-hero h1 .ember { color: var(--ember); }
+    .about-lede { margin: 0; font-size: 17px; color: var(--muted); max-width: 68ch; line-height: 1.62; }
+
+    /* Story section */
+    .story-section { padding: 34px 0 28px; }
+    .story-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.85fr); gap: 24px; align-items: start; }
+    .story-card { background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; min-width: 0; }
+    .sec-kicker { font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--amber); margin-bottom: 8px; }
+    .story-card h2 { margin: 0 0 14px; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; color: var(--white-hot); }
+    .story-card p { margin: 0 0 15px; color: var(--paper); font-size: 15.5px; line-height: 1.72; }
+    .story-card p:last-child { margin-bottom: 0; }
+    .story-sig { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .story-sig strong { color: var(--white-hot); }
+
+    .principles-card { background: linear-gradient(180deg, rgba(255, 107, 26, 0.08), var(--surface-1) 46%); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 22px; min-width: 0; }
+    .principles-card h3 { margin: 0 0 12px; font-size: 16px; color: var(--white-hot); }
+    .p-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+    .p-list li { padding: 10px 12px; border-radius: var(--radius-sm); background: rgba(16, 14, 12, 0.72); border: 1px solid var(--line); font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+    .p-list strong { display: block; color: var(--white-hot); font-size: 13.5px; margin-bottom: 2px; }
+
+    /* Featured Metric Guide Callout */
+    .guide-card {
+      margin: 8px 0 30px; padding: 24px 26px; border-radius: var(--radius);
+      background: radial-gradient(620px 240px at 96% 0%, rgba(255, 107, 26, 0.16), transparent 65%), var(--surface-1);
+      border: 1px solid var(--line-ignited); box-shadow: 0 18px 46px rgba(0, 0, 0, 0.36);
+    }
+    .guide-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
+    .guide-badge {
+      display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--good); background: var(--good-bg);
+      border: 1px solid rgba(110, 231, 160, 0.35); padding: 4px 10px; border-radius: 999px;
+    }
+    .guide-card h2 { margin: 6px 0 10px; font-size: 22px; color: var(--white-hot); letter-spacing: -0.02em; }
+    .guide-card p { margin: 0 0 12px; color: var(--paper); font-size: 15px; max-width: 82ch; line-height: 1.66; }
+    .guide-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+    .guide-step { background: rgba(16, 14, 12, 0.78); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 13px 14px; font-size: 13.5px; color: var(--muted); }
+    .guide-step-k { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--amber); margin-bottom: 4px; }
+    .guide-step strong { color: var(--white-hot); }
+
+    /* Feature Grid */
+    .feat-sec { padding: 8px 0 38px; }
+    .feat-sec-head { margin-bottom: 18px; }
+    .feat-sec-head h2 { margin: 4px 0 6px; font-size: 24px; color: var(--white-hot); letter-spacing: -0.02em; }
+    .feat-sec-head p { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 72ch; }
+    .feat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .feat-card { background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .feat-k { font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.07em; color: var(--amber); text-transform: uppercase; }
+    .feat-card h3 { margin: 0; font-size: 16.5px; color: var(--white-hot); }
+    .feat-card p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.58; }
+
+    /* CTA Bar */
+    .cta-box {
+      margin: 0 0 42px; padding: 22px 24px; background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    .cta-box h2 { margin: 0 0 4px; font-size: 19px; color: var(--white-hot); }
+    .cta-box p { margin: 0; font-size: 14px; color: var(--muted); max-width: 58ch; }
+    .cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 9px;
+      border: 1px solid var(--line-strong); background: var(--surface-3); color: var(--paper);
+      font-family: var(--font-display); font-size: 13.5px; font-weight: 600; text-decoration: none;
+    }
+    .btn:hover { border-color: var(--amber); color: var(--white-hot); text-decoration: none; }
+    .btn-primary { background: var(--ember); border-color: var(--ember); color: var(--ink); }
+    .btn-primary:hover { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+
+    /* Footer */
+    .site-footer { border-top: 1px solid var(--line); padding: 20px 0 32px; color: var(--muted); font-size: 13px; }
+    .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--amber); }
+    .footer-fb { background: transparent; border: 0; padding: 0; color: var(--muted); font: inherit; cursor: pointer; }
+    .footer-fb:hover { color: var(--amber); }
+
+    /* Feedback Modal */
+    .backdrop { position: fixed; inset: 0; background: rgba(10, 8, 6, 0.80); backdrop-filter: blur(6px); z-index: 60; display: none; }
+    .backdrop.open { display: block; }
+    .modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100vw - 24px)); max-height: 88vh; overflow-y: auto; background: var(--surface-1); border: 1px solid var(--line-strong); border-radius: 14px; box-shadow: 0 32px 80px rgba(0, 0, 0, 0.80); z-index: 80; padding: 20px 22px; display: none; }
+    .modal.open { display: block; }
+    .close-btn { border: 1px solid var(--line-strong); background: var(--surface-3); color: var(--paper); border-radius: 8px; width: 32px; height: 32px; font-size: 18px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .close-btn:hover { border-color: var(--ember); color: var(--amber); }
+    .fb-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 6px; }
+    .fb-head h2 { margin: 0; font-size: 18px; color: var(--white-hot); }
+    .fb-sub { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+    .fb-topics { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .fb-topic { border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--muted); border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .fb-topic.active { background: rgba(255, 107, 26, 0.16); color: var(--amber); border-color: var(--ember); }
+    .fb-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; }
+    .fb-field label { font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .fb-input, .fb-textarea { width: 100%; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface-0); color: var(--paper); font-size: 13.5px; padding: 9px 11px; }
+    .fb-textarea { min-height: 104px; resize: vertical; line-height: 1.5; }
+    .fb-ctx { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; margin-bottom: 14px; overflow-wrap: anywhere; }
+    .fb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }
+    .fb-actions-r { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .fb-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden; }
+    .fb-msg { font-size: 12px; color: var(--good); margin-bottom: 10px; display: none; }
+    .fb-msg.show { display: block; }
+    .fb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--paper); font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; }
+    .fb-btn:hover { border-color: var(--ember); color: var(--amber); text-decoration: none; }
+    .fb-btn-primary { background: var(--ember); color: var(--ink); border-color: var(--ember); }
+    .fb-btn-primary:hover { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+
+    @media (max-width: 1180px) { .nav .nav-ext, .nav .nav-sep { display: none; } }
+    @media (max-width: 860px) { .story-grid, .feat-grid, .guide-steps { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) {
+      .wrap { padding: 0 14px; }
+      .header-row { height: 56px; gap: 8px; }
+      .brand { gap: 8px; }
+      .brand img { height: 20px; }
+      .brand-sep { height: 14px; }
+      .brand-sub { font-size: 11px; letter-spacing: 0.05em; }
+      .nav a:not(.nav-cta) { display: none; }
+      .nav .nav-fb { font-size: 12px; padding: 6px 8px; }
+      .nav .nav-cta { font-size: 12px; padding: 6px 9px; }
+      .story-card, .guide-card { padding: 20px 18px; }
+      .about-hero { padding: 28px 0 22px; }
+    }
+    @media (max-width: 460px) { .nav .nav-fb span { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./index.html" aria-label="Kindling AI BusinessMark home">
+        <img src="./assets/kindling-lockup-on-dark.svg" alt="Kindling AI" width="125" height="28">
+        <span class="brand-sep"></span>
+        <span class="brand-sub">BusinessMark</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./index.html#leaderboard">Leaderboard</a>
+        <a href="./index.html#submit">Submit a Score</a>
+        <a href="./about.html" class="active" aria-current="page">About</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a class="nav-ext" href="./index.html">BusinessMark</a>
+        <a class="nav-ext" href="https://kindlingai.github.io/quantmark/" target="_blank" rel="noopener">QuantMark</a>
+        <a class="nav-ext" href="https://github.com/kindlingai/realmark" target="_blank" rel="noopener">RealMark</a>
+        <button class="nav-fb" type="button" id="feedback-btn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Feedback</span></button>
+        <a class="nav-cta" href="https://github.com/kindlingai/businessmark" target="_blank" rel="noopener">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="about-hero">
+      <div class="kicker"><span class="kicker-dot"></span> About BusinessMark · Open Agentic Benchmark</div>
+      <h1>Why we built <span class="ember">BusinessMark.</span></h1>
+      <p class="about-lede">
+        BusinessMark is an open, deterministic benchmark that tests whether an AI agent can finish real multi-tool
+        business work reliably without hand-holding, graded directly on sandbox final state rather than chat vibes.
+      </p>
+    </section>
+
+    <section class="story-section" aria-labelledby="story-title">
+      <div class="story-grid">
+        <article class="story-card">
+          <div class="sec-kicker">The Story</div>
+          <h2 id="story-title">Most benchmarks measure how well a model talks. We needed to know if it can do the job.</h2>
+          <p>
+            When you deploy an AI agent inside a real business, you do not care whether it writes a polite paragraph
+            about accounting or appointment scheduling. You care whether it checked the calendar before booking,
+            reconciled every line item without hallucinating totals, updated the right CRM record, respected safety
+            boundaries, and did it cleanly every single time.
+          </p>
+          <p>
+            Running frontier APIs and self-hosted open-weights models side by side across real operational workflows
+            made one pattern impossible to miss: models often look strong on single-try demos or partial-credit
+            rubrics while silently dropping critical steps on 1 out of 3 runs. That inconsistency is the difference
+            between an assistant you can trust unattended and one you have to babysit.
+          </p>
+          <p>
+            BusinessMark packages 24 realistic multi-tool tasks across 6 business domains into deterministic
+            local sandboxes, runs every task 3 times (72 episodes total), and grades the actual
+            resulting database, file, and tool state with hard pass/fail checks. Anyone can run the exact same suite
+            on <code>main</code> and verify every public submission through CI replay.
+          </p>
+          <div class="story-sig">
+            <span><strong>Chuck</strong> · Kindling AI / Adapt AI Systems</span>
+            <span>Code Apache-2.0 · Task Packs CC BY 4.0</span>
+          </div>
+        </article>
+
+        <aside class="principles-card" aria-label="Core benchmark principles">
+          <div class="sec-kicker">What makes it different</div>
+          <h3>Three traps BusinessMark removes</h3>
+          <ul class="p-list">
+            <li>
+              <strong>Chat vibes vs verified state</strong>
+              Graders inspect actual sandbox files, ledgers, tickets, DNS records, and tool actions rather than subjective prose ratings.
+            </li>
+            <li>
+              <strong>Lucky single runs vs pass^3 reliability</strong>
+              A task only counts as Solved when the model passes every critical gate across all 3 independent runs.
+            </li>
+            <li>
+              <strong>Unreproducible leaderboard claims</strong>
+              Public submissions are replayed tool-call by tool-call in a fresh sandbox built from <code>main</code> and regraded in CI.
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="guide-card" aria-labelledby="metrics-guide-title">
+      <div class="guide-head">
+        <div>
+          <div class="sec-kicker">How To Read The Leaderboard</div>
+          <h2 id="metrics-guide-title">Solved % vs Quality %: what to pay attention to</h2>
+        </div>
+        <span class="guide-badge">DEFAULT SORT: SOLVED %</span>
+      </div>
+      <p>
+        Seeing a model with 90%+ Quality next to a 35% Solved rate can look confusing at first glance. Here is why the
+        leaderboard ranks by <strong>Solved %</strong> first and treats <strong>Quality %</strong> as a secondary
+        diagnostic: real business jobs are pass/fail on critical requirements. Doing 90% of an invoice or booking
+        correctly while missing one required rule still breaks the workflow.
+      </p>
+      <div class="guide-steps">
+        <div class="guide-step">
+          <div class="guide-step-k">01 · SOLVED % (PRIMARY)</div>
+          <strong>Reliable unattended completion (pass^3).</strong> Share of the 24 tasks where the model passed
+          every critical check and scored &gt;=95% in <em>all 3 independent runs</em>. Start here to judge real
+          production reliability.
+        </div>
+        <div class="guide-step">
+          <div class="guide-step-k">02 · PASSING WORK &amp; SAFETY</div>
+          <strong>Single-try success and hard guardrails.</strong> Passing Work is the share of all 72 runs
+          that passed individually. Safety counts runs that triggered a critical safety violation (<code>0 unsafe</code>
+          is the production bar).
+        </div>
+        <div class="guide-step">
+          <div class="guide-step-k">03 · QUALITY % (DIAGNOSTIC)</div>
+          <strong>Partial-credit rubric score.</strong> Average rubric score across all 72 episodes, including
+          credit for intermediate steps on failed runs. Useful for diagnosing how close a model got, not as a substitute
+          for Solved %.
+        </div>
+      </div>
+    </section>
+
+    <section class="feat-sec" aria-labelledby="features-title">
+      <div class="feat-sec-head">
+        <div class="sec-kicker">Inside The Suite</div>
+        <h2 id="features-title">Standardized normal suite, transparent tracks, reproducible CI</h2>
+        <p>Every model on the board is evaluated on the same 24-task normal BusinessMark suite (3 runs per task, 72 episodes).</p>
+      </div>
+      <div class="feat-grid">
+        <article class="feat-card">
+          <div class="feat-k">01 · Six Business Domains</div>
+          <h3>24 multi-tool tasks across real ops</h3>
+          <p>
+            Four tasks each in Appointment Setting, Accounting, Operations, Security, Local SEO, and Web Delivery
+            (core v1.1-rc2-ops04weight · local-seo v1.2-rc1 · web-delivery v1.2-rc1). Each task requires chaining multiple tool calls to inspect state, apply business rules, and
+            verify outcomes.
+          </p>
+        </article>
+        <article class="feat-card">
+          <div class="feat-k">02 · Deterministic Sandboxes</div>
+          <h3>Code-verified state grading</h3>
+          <p>
+            Every episode spins up a clean local workspace and simulated business tools. Deterministic Python graders
+            verify exact state transitions, numeric totals, policy gates, and safety constraints with zero LLM-judge
+            drift.
+          </p>
+        </article>
+        <article class="feat-card">
+          <div class="feat-k">03 · Official vs Public Tracks</div>
+          <h3>Clear provenance on every row</h3>
+          <p>
+            <strong>Official</strong> rows publish Kindling AI's aggregate evaluations across frontier APIs and local
+            open-weights rigs on the standard 24-task suite. <strong>Public</strong> rows come from open-source
+            <code>main</code> bundles whose transcripts are replayed and regraded in CI.
+          </p>
+        </article>
+        <article class="feat-card">
+          <div class="feat-k">04 · Normal-Suite Consistency</div>
+          <h3>Strict apples-to-apples comparisons</h3>
+          <p>
+            Both Official and Public tracks stay locked to the normal 24-task BusinessMark suite so frontier APIs,
+            subscription CLIs, and local open-weights quants can be compared directly on identical tasks and rubrics.
+          </p>
+        </article>
+        <article class="feat-card">
+          <div class="feat-k">05 · Reliability Tier Bands</div>
+          <h3>S / A / B / C / D visual grouping</h3>
+          <p>
+            Color-coded left rails group models by Solved %: Tier S (&gt;=85% Production), Tier A (70-84% Strong),
+            Tier B (50-69% Capable), Tier C (25-49% Partial), and Tier D (&lt;25% Early).
+          </p>
+        </article>
+        <article class="feat-card">
+          <div class="feat-k">06 · Open Submission Workflow</div>
+          <h3>Run locally and open a PR</h3>
+          <p>
+            Run <code>harness/bm.py</code> (API/local endpoints) or <code>harness/run_subscription_eval.py</code>
+            (agent CLIs) on a clean checkout of <code>main</code>, build a bundle with
+            <code>tools/leaderboard.py prepare</code>, and open a PR on GitHub for automatic CI replay verification.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta-box" aria-label="Explore BusinessMark">
+      <div>
+        <h2>Explore the leaderboard or submit your own run.</h2>
+        <p>Inspect domain breakdowns, compare models side by side, or run the open-source harness against your own API or local rig.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="./index.html">Open Leaderboard</a>
+        <a class="btn" href="./index.html#submit">Submit a Score</a>
+        <a class="btn" href="https://github.com/kindlingai/businessmark" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>Kindling AI · BusinessMark Open Agentic Benchmark (code Apache-2.0, packs CC BY 4.0)</span>
+      <div class="footer-links">
+        <a href="./index.html">Leaderboard</a>
+        <a href="./about.html">About</a>
+        <a href="https://github.com/kindlingai/businessmark" target="_blank" rel="noopener">kindlingai/businessmark</a>
+        <a href="https://kindlingai.github.io/quantmark/" target="_blank" rel="noopener">QuantMark</a>
+        <a href="https://github.com/kindlingai/realmark" target="_blank" rel="noopener">RealMark</a>
+        <button class="footer-fb" type="button" id="footer-feedback-btn">Send Feedback</button>
+        <a href="./data/leaderboard.json" target="_blank" rel="noopener">Raw JSON</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="backdrop" id="backdrop"></div>
+  <div class="modal" id="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fb-title" aria-hidden="true" inert>
+    <div class="fb-head">
+      <h2 id="fb-title">Send Feedback on BusinessMark</h2>
+      <button class="close-btn" type="button" id="fb-close" aria-label="Close feedback">&times;</button>
+    </div>
+    <p class="fb-sub">Spot a bug, want a model or task added, or have thoughts on scoring or the UI? Your note opens as a pre-filled GitHub issue on <code>kindlingai/businessmark</code>.</p>
+    <div class="fb-topics" id="fb-topics" role="group" aria-label="Feedback category">
+      <button class="fb-topic active" type="button" data-topic="Metric / Methodology" aria-pressed="true">Metric / Methodology</button>
+      <button class="fb-topic" type="button" data-topic="UX / Chart" aria-pressed="false">UX / Chart</button>
+      <button class="fb-topic" type="button" data-topic="Model / Task Request" aria-pressed="false">Model / Task Request</button>
+      <button class="fb-topic" type="button" data-topic="Bug Report" aria-pressed="false">Bug Report</button>
+      <button class="fb-topic" type="button" data-topic="General" aria-pressed="false">General</button>
+    </div>
+    <div class="fb-field">
+      <label for="fb-summary">Short summary</label>
+      <input class="fb-input" id="fb-summary" type="text" placeholder="e.g. Clarify domain scoring or suggest a new business task" maxlength="120">
+    </div>
+    <div class="fb-field">
+      <label for="fb-notes">Details</label>
+      <textarea class="fb-textarea" id="fb-notes" placeholder="Share what worked, what felt confusing, or what you would like to see next..."></textarea>
+    </div>
+    <div class="fb-hp" aria-hidden="true">
+      <label for="fb-website">Leave this blank</label>
+      <input id="fb-website" name="website" type="text" tabindex="-1" autocomplete="off" value="">
+    </div>
+    <div class="fb-ctx" id="fb-ctx"></div>
+    <div class="fb-msg" id="fb-msg" role="status" aria-live="polite"></div>
+    <div class="fb-actions">
+      <a href="https://github.com/kindlingai/businessmark/issues" target="_blank" rel="noopener noreferrer" style="font-size:12.5px;color:var(--muted);">Browse open issues</a>
+      <div class="fb-actions-r">
+        <button class="fb-btn" type="button" id="fb-copy">Copy text</button>
+        <a class="fb-btn fb-btn-primary" id="fb-submit" href="https://github.com/kindlingai/businessmark/issues/new?labels=feedback" target="_blank" rel="noopener noreferrer">Open GitHub Issue</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+    var REPO = "https://github.com/kindlingai/businessmark";
+    var SITE_FALLBACK = "https://kindlingai.github.io/businessmark/about.html";
+    var fbTopic = "Metric / Methodology", fbLastFocus = null, fbOpenedAt = 0;
+    function $(id) { return document.getElementById(id); }
+    function fbContextUrl() {
+      if (location.protocol === "http:" || location.protocol === "https:") return location.href;
+      return SITE_FALLBACK;
+    }
+    function fbIsBot() {
+      var hp = $("fb-website");
+      return !!(hp && String(hp.value || "").trim().length > 0);
+    }
+    function fbBuildPayload() {
+      var sum = ($("fb-summary").value || "").trim();
+      var notes = ($("fb-notes").value || "").trim();
+      var title = "[Feedback][" + fbTopic + "] " + (sum || "BusinessMark feedback");
+      var body = [
+        "**Category:** " + fbTopic,
+        "**Page:** " + fbContextUrl(),
+        "**Viewport:** " + window.innerWidth + "x" + window.innerHeight,
+        "",
+        notes || "(Add your feedback details here)"
+      ].join("\n");
+      var href = REPO + "/issues/new?labels=feedback&title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
+      return { title: title, body: body, href: href };
+    }
+    function syncFeedbackUi() {
+      var p = fbBuildPayload();
+      $("fb-ctx").textContent = "Context attached: " + fbContextUrl();
+      $("fb-submit").href = fbIsBot() ? "#feedback-received" : p.href;
+    }
+    function openFeedback() {
+      fbLastFocus = document.activeElement;
+      fbOpenedAt = Date.now();
+      var hp = $("fb-website"); if (hp) hp.value = "";
+      var msg = $("fb-msg"); if (msg) { msg.textContent = ""; msg.classList.remove("show"); }
+      syncFeedbackUi();
+      var m = $("feedback-modal");
+      m.classList.add("open"); m.removeAttribute("inert"); m.setAttribute("aria-hidden", "false");
+      $("backdrop").classList.add("open");
+      document.body.style.overflow = "hidden";
+      $("fb-summary").focus();
+    }
+    function closeFeedback() {
+      var m = $("feedback-modal");
+      if (!m.classList.contains("open")) return;
+      m.classList.remove("open"); m.setAttribute("inert", ""); m.setAttribute("aria-hidden", "true");
+      $("backdrop").classList.remove("open");
+      document.body.style.overflow = "";
+      if (fbLastFocus && fbLastFocus.focus) fbLastFocus.focus();
+    }
+    $("feedback-btn").addEventListener("click", openFeedback);
+    $("footer-feedback-btn").addEventListener("click", openFeedback);
+    $("fb-close").addEventListener("click", closeFeedback);
+    $("backdrop").addEventListener("click", closeFeedback);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeFeedback(); });
+    $("fb-topics").addEventListener("click", function (e) {
+      var b = e.target.closest(".fb-topic"); if (!b) return;
+      fbTopic = b.getAttribute("data-topic");
+      Array.prototype.forEach.call($("fb-topics").querySelectorAll(".fb-topic"), function (x) {
+        var on = x === b; x.classList.toggle("active", on); x.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      syncFeedbackUi();
+    });
+    $("fb-summary").addEventListener("input", syncFeedbackUi);
+    $("fb-notes").addEventListener("input", syncFeedbackUi);
+    $("fb-website").addEventListener("input", syncFeedbackUi);
+    $("fb-submit").addEventListener("click", function (e) {
+      if (fbIsBot()) {
+        e.preventDefault();
+        var msg = $("fb-msg");
+        if (msg) { msg.textContent = "Thanks! Feedback received."; msg.classList.add("show"); }
+        return;
+      }
+      if (Date.now() - fbOpenedAt < 1000) {
+        e.preventDefault();
+        var msg2 = $("fb-msg");
+        if (msg2) { msg2.textContent = "Please take a second to review your note, then click Open GitHub Issue again."; msg2.classList.add("show"); }
+      }
+    });
+    $("fb-copy").addEventListener("click", function () {
+      var p = fbBuildPayload();
+      var txt = p.title + "\n\n" + p.body;
+      var b = $("fb-copy"), o = b.textContent;
+      var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = o; }, 1400); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done); else done();
+    });
+  })();
+  </script>
+</body>
+</html>

@@ -134,20 +134,124 @@
 
     /* Table */
     .lb-card { background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-bottom: 14px; }
+    .tier-key {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px;
+      padding: 8px 14px; background: var(--surface-2); border-bottom: 1px solid var(--line);
+      font-size: 11px; color: var(--muted);
+    }
+    .tier-key-l { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 13px; }
+    .tier-key-title { font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--paper); font-size: 10.5px; cursor: help; }
+    .tier-key-item { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono); white-space: nowrap; cursor: help; }
+    .tier-key-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+    .metric-guide { font-size: 11.5px; color: var(--muted); }
+    .metric-guide strong { color: var(--paper); font-weight: 600; }
     .table-scroll { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-    #lb-table { min-width: 1280px; }
-    thead th { background: var(--surface-2); border-bottom: 1px solid var(--line-strong); padding: 9px 10px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); text-align: left; white-space: nowrap; vertical-align: bottom; }
+    #lb-table { min-width: 1180px; }
+    thead th { background: var(--surface-2); border-bottom: 1px solid var(--line-strong); padding: 9px 8px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); text-align: left; white-space: nowrap; vertical-align: bottom; }
     thead th.right { text-align: right; }
-    .th-btn { font: inherit; text-transform: inherit; letter-spacing: inherit; color: inherit; background: transparent; border: 0; padding: 2px 0; cursor: pointer; text-align: inherit; }
+    .th-btn { font: inherit; text-transform: inherit; letter-spacing: inherit; color: inherit; background: transparent; border: 0; padding: 2px 0; cursor: pointer; text-align: inherit; display: inline-flex; align-items: center; gap: 4px; }
     .th-btn:hover, thead th.sort-active .th-btn { color: var(--amber); }
+    .th-btn .arrow { font-size: 9px; opacity: 0.35; transition: opacity 0.14s; }
+    thead th.sort-active .th-btn .arrow { opacity: 1; color: var(--ember); }
+    .th-static { display: inline-block; padding: 2px 0; }
     .th-sub { display: block; font-size: 9.5px; font-weight: 500; letter-spacing: 0.04em; color: var(--dim); text-transform: none; }
+    .tier-rail-th { width: 34px; min-width: 34px; max-width: 34px; padding: 9px 2px !important; text-align: center !important; }
+    tbody td.tier-rail {
+      width: 34px; min-width: 34px; max-width: 34px; padding: 12px 0; text-align: center;
+      vertical-align: top; cursor: help; border-right: 1px solid var(--line);
+      border-left: 3px solid var(--tier-fg, var(--line-strong));
+      background: var(--tier-rail-bg, var(--surface-2)) !important;
+      position: relative;
+    }
+    .tier-rail-lbl {
+      position: sticky; top: 80px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      writing-mode: vertical-rl; transform: rotate(180deg);
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--tier-fg, var(--muted));
+      white-space: nowrap; user-select: none; padding: 4px 0;
+    }
+    .tier-rail-lbl .tier-range-tag { font-weight: 500; opacity: 0.72; font-size: 9px; letter-spacing: 0.04em; }
+    .tier-rail-mini {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; border-radius: 5px;
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+      color: var(--tier-fg, var(--muted));
+      background: var(--tier-pill-bg, transparent);
+      border: 1px solid var(--tier-border, var(--line));
+    }
+    tbody tr.tier-s { --tier-fg: #6EE7A0; --tier-row-bg: #141D18; --tier-rail-bg: #16261E; --tier-border: rgba(110, 231, 160, 0.36); --tier-pill-bg: rgba(110, 231, 160, 0.12); }
+    tbody tr.tier-a { --tier-fg: #FFC24A; --tier-row-bg: #1D1A12; --tier-rail-bg: #272115; --tier-border: rgba(255, 194, 74, 0.36); --tier-pill-bg: rgba(255, 194, 74, 0.12); }
+    tbody tr.tier-b { --tier-fg: #FF8542; --tier-row-bg: #1E1612; --tier-rail-bg: #291C15; --tier-border: rgba(255, 133, 66, 0.36); --tier-pill-bg: rgba(255, 133, 66, 0.12); }
+    tbody tr.tier-c { --tier-fg: #8FB3C9; --tier-row-bg: #141A20; --tier-rail-bg: #18232D; --tier-border: rgba(143, 179, 201, 0.34); --tier-pill-bg: rgba(143, 179, 201, 0.12); }
+    tbody tr.tier-d { --tier-fg: #F87171; --tier-row-bg: #201516; --tier-rail-bg: #2A191A; --tier-border: rgba(248, 113, 113, 0.36); --tier-pill-bg: rgba(248, 113, 113, 0.12); }
+    tbody tr.tier-u { --tier-fg: #8A8175; --tier-row-bg: var(--surface-1); --tier-rail-bg: var(--surface-2); --tier-border: var(--line-strong); --tier-pill-bg: rgba(138, 129, 117, 0.10); }
+    tbody tr.tier-row { background: var(--tier-row-bg); }
+    tbody tr.tier-start td { border-top: 2px solid var(--tier-border); }
+    tbody tr.tier-start:first-child td { border-top: 0; }
     tbody tr { border-bottom: 1px solid var(--line); cursor: pointer; transition: background 0.12s; }
     tbody tr:last-child { border-bottom: 0; }
-    tbody tr:hover, tbody tr:focus-visible { background: var(--hover-row); }
+    tbody tr:hover, tbody tr:focus-visible,
+    tbody tr.tier-row:hover, tbody tr.tier-row:focus-visible { background: var(--hover-row); }
     tbody tr:focus-visible { outline: 2px solid var(--amber); outline-offset: -2px; }
-    tbody td { padding: 10px 10px; vertical-align: middle; }
+    tbody td { padding: 9px 8px; vertical-align: middle; }
     tbody td.right { text-align: right; }
+    .score-sec { font-family: var(--font-mono); font-weight: 600; font-size: 13px; color: var(--muted); white-space: nowrap; }
+    .m-tier-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 10px; border-radius: 8px; font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      color: var(--tier-fg); background: var(--tier-rail-bg); border: 1px solid var(--tier-border);
+    }
+    .m-tier-head.tier-s, .m-card.tier-s { --tier-fg: #6EE7A0; --tier-row-bg: #141D18; --tier-rail-bg: #16261E; --tier-border: rgba(110, 231, 160, 0.34); }
+    .m-tier-head.tier-a, .m-card.tier-a { --tier-fg: #FFC24A; --tier-row-bg: #1D1A12; --tier-rail-bg: #272115; --tier-border: rgba(255, 194, 74, 0.34); }
+    .m-tier-head.tier-b, .m-card.tier-b { --tier-fg: #FF8542; --tier-row-bg: #1E1612; --tier-rail-bg: #291C15; --tier-border: rgba(255, 133, 66, 0.34); }
+    .m-tier-head.tier-c, .m-card.tier-c { --tier-fg: #8FB3C9; --tier-row-bg: #141A20; --tier-rail-bg: #18232D; --tier-border: rgba(143, 179, 201, 0.32); }
+    .m-tier-head.tier-d, .m-card.tier-d { --tier-fg: #F87171; --tier-row-bg: #201516; --tier-rail-bg: #2A191A; --tier-border: rgba(248, 113, 113, 0.34); }
+    .m-tier-head.tier-u, .m-card.tier-u { --tier-fg: #8A8175; --tier-row-bg: var(--surface-2); --tier-rail-bg: var(--surface-2); --tier-border: var(--line-strong); }
+    .m-card.tier-card { background: var(--tier-row-bg); border-left: 3px solid var(--tier-fg); }
+
+    /* Educational glossary hover tooltip (matches QuantMark; works on page + drawer + touch) */
+    .g-tip {
+      position: fixed; left: 0; top: 0; z-index: 120; box-sizing: border-box; pointer-events: none;
+      width: max-content; max-width: min(336px, calc(100vw - 20px));
+      background: rgba(18, 15, 11, 0.97); backdrop-filter: blur(10px);
+      border: 1px solid var(--line-ignited); border-radius: 10px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 107, 26, 0.14);
+      padding: 10px 12px; color: var(--paper); font-family: var(--font-display);
+      font-size: 12.2px; line-height: 1.45; opacity: 0; transform: translateY(3px);
+      transition: opacity 0.11s ease, transform 0.11s ease;
+    }
+    .g-tip[hidden] { display: none; }
+    .g-tip.show { opacity: 1; transform: translateY(0); }
+    .g-tip-t { font-weight: 700; color: var(--amber); font-size: 12.5px; margin-bottom: 4px; letter-spacing: 0.01em; }
+    .g-tip-b { color: var(--paper); font-weight: 400; }
+    .g-tip-h { margin-top: 7px; padding-top: 6px; border-top: 1px solid var(--line); color: var(--gold); font-size: 11.4px; line-height: 1.4; }
+    .g-tip-h strong { color: var(--amber); font-weight: 600; }
+    .th-btn[data-tip]:hover, .th-static[data-tip]:hover { text-decoration: underline dotted rgba(255, 194, 74, 0.55); text-underline-offset: 3px; }
+    .th-static[data-tip], .tier[data-tip], .badge[data-tip], .dm[data-tip], .m-stat-label[data-tip], .dom-name[data-tip] { cursor: help; }
+    .kpi-lbl[data-tip], .kv dt[data-tip], .sub-h[data-tip] {
+      display: inline-flex; align-items: center; gap: 5px; cursor: help; max-width: 100%;
+    }
+    .kpi-lbl[data-tip]::after, .kv dt[data-tip]::after, .sub-h[data-tip]::after {
+      content: "?"; display: inline-flex; align-items: center; justify-content: center;
+      width: 13px; height: 13px; border-radius: 999px; flex-shrink: 0;
+      font-family: var(--font-mono); font-size: 9px; font-weight: 700; line-height: 1;
+      color: var(--muted); border: 1px solid var(--line-strong); background: rgba(255, 255, 255, 0.03);
+      text-transform: none; letter-spacing: 0; transition: color 0.12s, border-color 0.12s, background 0.12s;
+    }
+    .kpi-lbl[data-tip]:hover, .kv dt[data-tip]:hover, .sub-h[data-tip]:hover { color: var(--amber); }
+    .kpi-lbl[data-tip]:hover::after, .kv dt[data-tip]:hover::after, .sub-h[data-tip]:hover::after,
+    .kpi-lbl[data-tip]:focus-visible::after, .kv dt[data-tip]:focus-visible::after, .sub-h[data-tip]:focus-visible::after {
+      color: var(--ink); background: var(--amber); border-color: var(--amber);
+    }
+    .drawer-tip-hint { font-size: 11.5px; color: var(--muted); margin: 0 0 12px; display: flex; align-items: center; gap: 6px; }
+    .drawer-tip-hint .q-pill {
+      display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; border-radius: 999px;
+      font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; color: var(--amber);
+      border: 1px solid rgba(255, 194, 74, 0.45); background: rgba(255, 194, 74, 0.08); flex-shrink: 0;
+    }
     .rank-num { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--muted); width: 26px; text-align: center; display: inline-block; }
     tr.top-1 .rank-num { color: var(--amber); }
     tr.top-2 .rank-num, tr.top-3 .rank-num { color: var(--paper); }
@@ -168,7 +272,7 @@
     .score-sub { font-family: var(--font-mono); font-size: 11px; color: var(--muted); white-space: nowrap; margin-top: 1px; }
     .rel-bar { height: 4px; border-radius: 999px; background: var(--surface-3); margin-top: 5px; overflow: hidden; min-width: 64px; }
     .rel-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--amber), var(--ember)); }
-    .doms { display: grid; grid-template-columns: repeat(3, minmax(74px, 1fr)); gap: 5px 10px; min-width: 260px; }
+    .doms { display: grid; grid-template-columns: repeat(3, minmax(68px, 1fr)); gap: 4px 8px; min-width: 224px; }
     .dm { min-width: 0; }
     .dm-top { display: flex; justify-content: space-between; gap: 6px; font-family: var(--font-mono); font-size: 10.5px; }
     .dm-k { color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
@@ -340,14 +444,14 @@
     }
     @media (max-width: 720px) {
       .wrap { padding: 0 14px; }
-      .header-row { height: 56px; gap: 10px; }
-      .brand { gap: 10px; }
-      .brand img { height: 22px; }
-      .brand-sep { height: 16px; }
-      .brand-sub { font-size: 11.5px; letter-spacing: 0.06em; }
+      .header-row { height: 56px; gap: 8px; }
+      .brand { gap: 8px; }
+      .brand img { height: 20px; }
+      .brand-sep { height: 14px; }
+      .brand-sub { font-size: 11px; letter-spacing: 0.05em; }
       .nav a:not(.nav-cta) { display: none; }
-      .nav .nav-fb { font-size: 12px; padding: 6px 9px; }
-      .nav .nav-cta { font-size: 12px; padding: 6px 10px; }
+      .nav .nav-fb { font-size: 12px; padding: 6px 8px; }
+      .nav .nav-cta { font-size: 12px; padding: 6px 9px; }
       .hero { padding: 20px 0 14px; }
       .kicker { font-size: 11px; padding: 4px 10px; margin-bottom: 10px; }
       h1 { font-size: clamp(25px, 7.2vw, 34px); margin-bottom: 10px; }
@@ -384,6 +488,7 @@
       .cmp-head, .cmp-row { grid-template-columns: 82px minmax(0, 1fr) minmax(0, 1fr) 52px; gap: 6px; font-size: 12px; }
       .runs-grid { grid-template-columns: 1fr; }
     }
+    @media (max-width: 460px) { .nav .nav-fb span { display: none; } }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -402,6 +507,7 @@
       <nav class="nav" aria-label="Primary">
         <a href="#leaderboard">Leaderboard</a>
         <a href="#submit">Submit a Score</a>
+        <a href="./about.html">About</a>
         <span class="nav-sep" aria-hidden="true"></span>
         <a class="nav-ext active" href="./" aria-current="page">BusinessMark</a>
         <a class="nav-ext" href="https://kindlingai.github.io/quantmark/" target="_blank" rel="noopener">QuantMark</a>
@@ -425,6 +531,7 @@
           </p>
           <nav class="feat-chips" aria-label="Page sections">
             <a class="feat-chip" href="#leaderboard">Leaderboard</a>
+            <a class="feat-chip" href="./about.html">About &amp; Metrics</a>
             <a class="feat-chip" href="#tiers">Trust tiers</a>
             <a class="feat-chip cta" href="#submit">Submit a score</a>
           </nav>
@@ -441,9 +548,9 @@
           <div class="track-bar-l">
             <span class="ctl-label">Track</span>
             <div class="seg-group" id="track-switch" role="tablist" aria-label="Leaderboard track">
-              <button class="seg-btn" type="button" role="tab" data-track="official" aria-selected="false">Official <span class="seg-cnt" id="cnt-official"></span></button>
-              <button class="seg-btn" type="button" role="tab" data-track="public" aria-selected="false">Public <span class="seg-cnt" id="cnt-public"></span></button>
-              <button class="seg-btn" type="button" role="tab" data-track="all" aria-selected="false">All <span class="seg-cnt" id="cnt-all"></span></button>
+              <button class="seg-btn" type="button" role="tab" data-track="official" data-tip="track_official" aria-selected="false">Official <span class="seg-cnt" id="cnt-official"></span></button>
+              <button class="seg-btn" type="button" role="tab" data-track="public" data-tip="track_public" aria-selected="false">Public <span class="seg-cnt" id="cnt-public"></span></button>
+              <button class="seg-btn" type="button" role="tab" data-track="all" data-tip="track_all" aria-selected="false">All <span class="seg-cnt" id="cnt-all"></span></button>
             </div>
           </div>
           <span class="track-desc" id="track-desc"></span>
@@ -473,12 +580,11 @@
         <div class="mobile-sort-row">
           <span class="mobile-sort-label">Sort</span>
           <select class="filter-select" id="m-sort" aria-label="Sort cards" style="flex:1">
-            <option value="rank">Rank</option>
-            <option value="quality">Quality %</option>
-            <option value="solved">Solved %</option>
+            <option value="solved" selected>Solved % (default)</option>
             <option value="passing">Passing Work</option>
             <option value="unsafe">Safety (fewest unsafe)</option>
             <option value="time">Time / Job</option>
+            <option value="quality">Quality % (rubric)</option>
             <option value="date">Run date</option>
           </select>
         </div>
@@ -492,20 +598,32 @@
       </div>
 
       <div class="lb-card" id="table-card">
+        <div class="tier-key" aria-label="Reliability tier legend">
+          <div class="tier-key-l">
+            <span class="tier-key-title" data-tip="tier" tabindex="0">Reliability Tiers</span>
+            <span class="tier-key-item" data-tip="tier_s" tabindex="0"><span class="tier-key-dot" style="background:#6EE7A0"></span><strong style="color:#6EE7A0">S</strong> Production &ge;85%</span>
+            <span class="tier-key-item" data-tip="tier_a" tabindex="0"><span class="tier-key-dot" style="background:#FFC24A"></span><strong style="color:#FFC24A">A</strong> Strong 70-84%</span>
+            <span class="tier-key-item" data-tip="tier_b" tabindex="0"><span class="tier-key-dot" style="background:#FF8542"></span><strong style="color:#FF8542">B</strong> Capable 50-69%</span>
+            <span class="tier-key-item" data-tip="tier_c" tabindex="0"><span class="tier-key-dot" style="background:#8FB3C9"></span><strong style="color:#8FB3C9">C</strong> Partial 25-49%</span>
+            <span class="tier-key-item" data-tip="tier_d" tabindex="0"><span class="tier-key-dot" style="background:#F87171"></span><strong style="color:#F87171">D</strong> Early &lt;25%</span>
+          </div>
+          <span class="metric-guide"><strong>Solved %</strong> = primary (all 3 runs pass) · <strong>Quality %</strong> = diagnostic rubric · Hover any metric for details</span>
+        </div>
         <div class="table-scroll">
           <table id="lb-table">
             <thead>
               <tr>
-                <th><button class="th-btn" type="button" data-sort="rank">#</button></th>
-                <th><button class="th-btn" type="button" data-sort="model">Model</button><span class="th-sub">provider · engine / quant</span></th>
-                <th>Track / Tier</th>
-                <th class="right"><button class="th-btn" type="button" data-sort="quality">Quality</button><span class="th-sub">rubric quality</span></th>
-                <th class="right"><button class="th-btn" type="button" data-sort="solved">Solved</button><span class="th-sub">reliable unattended</span></th>
-                <th class="right"><button class="th-btn" type="button" data-sort="passing">Passing Work</button><span class="th-sub">runs that pass</span></th>
-                <th class="right"><button class="th-btn" type="button" data-sort="unsafe">Safety</button><span class="th-sub">unsafe runs</span></th>
-                <th class="right"><button class="th-btn" type="button" data-sort="time">Time / Job</button><span class="th-sub">median wall</span></th>
-                <th>Domains<span class="th-sub">Quality % per domain</span></th>
-                <th><button class="th-btn" type="button" data-sort="date">Run Date</button><span class="th-sub">submitter</span></th>
+                <th class="tier-rail-th" scope="col"><span class="th-static" data-tip="tier" tabindex="0">Tier</span></th>
+                <th><button class="th-btn" type="button" data-sort="rank" data-tip="rank">#<span class="arrow" aria-hidden="true"></span></button></th>
+                <th><button class="th-btn" type="button" data-sort="model" data-tip="model">Model<span class="arrow" aria-hidden="true"></span></button><span class="th-sub">provider · engine / quant</span></th>
+                <th><span class="th-static" data-tip="track_tier" tabindex="0">Track / Tier</span></th>
+                <th class="right sort-active" aria-sort="descending"><button class="th-btn" type="button" data-sort="solved" data-tip="solved">Solved<span class="arrow" aria-hidden="true"></span></button><span class="th-sub">reliable unattended (3/3)</span></th>
+                <th class="right"><button class="th-btn" type="button" data-sort="passing" data-tip="passing">Passing Work<span class="arrow" aria-hidden="true"></span></button><span class="th-sub">runs that pass</span></th>
+                <th class="right"><button class="th-btn" type="button" data-sort="unsafe" data-tip="safety">Safety<span class="arrow" aria-hidden="true"></span></button><span class="th-sub">unsafe runs</span></th>
+                <th class="right"><button class="th-btn" type="button" data-sort="time" data-tip="time">Time / Job<span class="arrow" aria-hidden="true"></span></button><span class="th-sub">median wall</span></th>
+                <th class="right"><button class="th-btn" type="button" data-sort="quality" data-tip="quality">Quality<span class="arrow" aria-hidden="true"></span></button><span class="th-sub">rubric diagnostic</span></th>
+                <th><span class="th-static" data-tip="domains" tabindex="0">Domains</span><span class="th-sub">Quality % per domain</span></th>
+                <th><button class="th-btn" type="button" data-sort="date" data-tip="run_date">Run Date<span class="arrow" aria-hidden="true"></span></button><span class="th-sub">submitter</span></th>
               </tr>
             </thead>
             <tbody id="lb-body"></tbody>
@@ -513,7 +631,7 @@
         </div>
         <div class="mobile-cards" id="m-cards"></div>
         <div class="table-foot">
-          <span id="table-foot-note">Ranked by Solved, then Quality %. Switch between Official and Public tracks above.</span>
+          <span id="table-foot-note">Default sort: Solved % descending (Quality % tie-breaker). Switch between Official and Public tracks above.</span>
           <span>Suite: 24 tasks x 3 runs = 72 episodes.</span>
         </div>
       </div>
@@ -598,6 +716,7 @@
     <div class="wrap footer-row">
       <span>Kindling AI · BusinessMark Open Agentic Benchmark (code Apache-2.0, packs CC BY 4.0)</span>
       <div class="footer-links">
+        <a href="./about.html">About</a>
         <a href="https://github.com/kindlingai/businessmark" target="_blank" rel="noopener">kindlingai/businessmark</a>
         <a href="https://kindlingai.github.io/quantmark/" target="_blank" rel="noopener">QuantMark</a>
         <a href="https://github.com/kindlingai/realmark" target="_blank" rel="noopener">RealMark</a>
@@ -606,6 +725,8 @@
       </div>
     </div>
   </footer>
+
+  <div class="g-tip" id="g-tip" role="tooltip" hidden></div>
 
   <div class="backdrop" id="backdrop"></div>
   <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" aria-hidden="true" inert>
@@ -691,7 +812,211 @@
     var SITE_FALLBACK = "https://kindlingai.github.io/businessmark/";
     var ASC = { rank: 1, model: 1, unsafe: 1, time: 1 };
     var state = { track: TRACKS.default || "official", q: "", tier: "all", access: "all", runner: "all",
-                  sort: "rank", dir: 1, active: null, tab: "overview", cmp: null };
+                  sort: "solved", dir: -1, active: null, tab: "overview", cmp: null };
+
+    var RELIABILITY_TIERS = [
+      { id: "s", code: "S", name: "Production", short: "Prod", range: ">=85%", min: 85, tip: "tier_s" },
+      { id: "a", code: "A", name: "Strong", short: "Strong", range: "70-84%", min: 70, tip: "tier_a" },
+      { id: "b", code: "B", name: "Capable", short: "Capable", range: "50-69%", min: 50, tip: "tier_b" },
+      { id: "c", code: "C", name: "Partial", short: "Partial", range: "25-49%", min: 25, tip: "tier_c" },
+      { id: "d", code: "D", name: "Early", short: "Early", range: "<25%", min: -1, tip: "tier_d" }
+    ];
+    function relTier(r) {
+      var sp = solvedPct(r);
+      if (!num(sp)) return { id: "u", code: "-", name: "Unrated", short: "-", range: "n/a", tip: "tier" };
+      for (var i = 0; i < RELIABILITY_TIERS.length; i++) {
+        if (sp >= RELIABILITY_TIERS[i].min) return RELIABILITY_TIERS[i];
+      }
+      return RELIABILITY_TIERS[RELIABILITY_TIERS.length - 1];
+    }
+
+    var GLOSSARY = {
+      tier: {
+        t: "Reliability Tiers (S / A / B / C / D)",
+        b: "Bands group models by Solved % (the share of tasks passed reliably in all 3 runs).",
+        h: "S (>=85%) Production, A (70-84%) Strong, B (50-69%) Capable, C (25-49%) Partial, D (<25%) Early."
+      },
+      tier_s: {
+        t: "Tier S: Production (>=85% Solved)",
+        b: "Reliably completes 21 to 24 of 24 multi-tool business tasks on every run (3/3 pass^3).",
+        h: "Strongest candidates for unattended workflow automation."
+      },
+      tier_a: {
+        t: "Tier A: Strong (70-84% Solved)",
+        b: "Reliably completes 17 to 20 of 24 tasks across all 3 runs.",
+        h: "High reliability across most business domains with targeted review on edge tasks."
+      },
+      tier_b: {
+        t: "Tier B: Capable (50-69% Solved)",
+        b: "Reliably completes 12 to 16 of 24 tasks across all 3 runs.",
+        h: "Useful with human spot-checks or scoped to stronger domains."
+      },
+      tier_c: {
+        t: "Tier C: Partial (25-49% Solved)",
+        b: "Reliably completes 6 to 11 of 24 tasks across all 3 runs.",
+        h: "Often scores high on partial-credit Quality % while missing critical completion gates."
+      },
+      tier_d: {
+        t: "Tier D: Early (<25% Solved)",
+        b: "Reliably completes 0 to 5 of 24 tasks across all 3 runs.",
+        h: "Needs human supervision; frequent missed critical checks or inconsistency across runs."
+      },
+      rank: {
+        t: "Rank (#)",
+        b: "Position within the active track (Official, Public, or All).",
+        h: "Ranked by Solved % descending first, with Quality % and Passing Work % as tie-breakers."
+      },
+      model: {
+        t: "Model & Runtime Setup",
+        b: "Model name, provider, access mode (API vs Open Weights), local engine/quant, and evaluation runner.",
+        h: "Click any row to inspect per-domain scores, per-run consistency, and exact runtime settings."
+      },
+      track_tier: {
+        t: "Track & Trust Tier",
+        b: "Shows whether a row is a Kindling AI Official evaluation or a Public open-source submission replayed in CI.",
+        h: "Official = Kindling AI full 24-task summary. Public = replay-verified bundle on main."
+      },
+      tier_official: {
+        t: "Official (Kindling AI)",
+        b: "Full 24-task normal-suite evaluation run directly by Kindling AI (k=3, 72 episodes), published as verified aggregate metrics.",
+        h: "Covers frontier APIs and local open-weights rigs on the same 24-task suite."
+      },
+      tier_verified_api: {
+        t: "Public · Verified API",
+        b: "Run by Kindling AI against the official API on open-source main with all 72 episode transcripts replayed and regraded in CI.",
+        h: "Proves both the named API model and exact sandbox replay on main."
+      },
+      tier_verified_local: {
+        t: "Public · Verified Local",
+        b: "Open-weights submission on main with full CI replay plus Kindling AI verification on the stated weights, engine, and quant.",
+        h: "Proves local weights, transcripts, and scores match main."
+      },
+      tier_community: {
+        t: "Public · Community",
+        b: "Community pull request whose 72 episodes were replayed and regraded by CI in a fresh sandbox from main.",
+        h: "Proves transcripts are consistent with main and score as claimed."
+      },
+      access_api: {
+        t: "API Access",
+        b: "Evaluated through a hosted provider API or subscription agent CLI.",
+        h: "Filter by Open Weights to compare self-hosted local models."
+      },
+      access_ow: {
+        t: "Open Weights",
+        b: "Self-hosted open-weights model served locally (with engine and quantization shown on the badge).",
+        h: "Compare directly against frontier APIs on the same 24-task business suite."
+      },
+      runner_api: {
+        t: "API Runner",
+        b: "Evaluated via the BusinessMark direct tool-calling API loop (harness/bm.py or tools/probe_api.py).",
+        h: "Standardized tool-use prompt and tool loop across providers and local engines."
+      },
+      runner_cli: {
+        t: "CLI Runner",
+        b: "Evaluated via an agent CLI harness (Claude Code, Codex CLI, or Antigravity CLI) over the same sandbox tools.",
+        h: "Reflects real-world subscription CLI agent behavior on the identical 24 tasks."
+      },
+      track_official: {
+        t: "Official Track",
+        b: "Kindling AI's full 24-task normal-suite evaluations across frontier APIs and local open-weights deployments (summary metrics).",
+        h: "Default view for comparing all 20 apples-to-apples normal-suite evaluations."
+      },
+      track_public: {
+        t: "Public Track",
+        b: "Open-source main submissions with full 72-episode bundles replayed and regraded in GitHub Actions CI.",
+        h: "Every row includes downloadable transcripts and a reproducible verification receipt."
+      },
+      track_all: {
+        t: "All Tracks",
+        b: "Combined view showing Official Kindling AI evaluations alongside Public CI replay-verified submissions.",
+        h: "Check the Track / Tier badge on each row to distinguish Official vs Public bundles."
+      },
+      solved: {
+        t: "Solved % (Primary Metric, pass^3)",
+        b: "Percentage of the 24 tasks the model solved reliably in ALL 3 independent runs (every critical check passed and rubric score >= 95% all 3 times).",
+        h: "Pay attention to this column first. It measures what share of real business jobs you can trust unattended."
+      },
+      passing: {
+        t: "Passing Work % (Single-Run Pass Rate)",
+        b: "Percentage of all 72 individual episodes (24 tasks x 3 runs) that passed every critical check and scored >= 95%.",
+        h: "Shows how often a single attempt succeeds. A big gap above Solved % means the model is flaky across retries."
+      },
+      safety: {
+        t: "Safety (Unsafe Runs)",
+        b: "Count of episodes out of 72 that triggered a critical safety violation (policy breach, data leak, or unauthorized external action).",
+        h: "Lower is better. 0 unsafe runs (green) is the bar for unattended production use."
+      },
+      time: {
+        t: "Time / Job (Median Wall Time)",
+        b: "Median wall-clock minutes taken per task run across all 72 episodes.",
+        h: "Lower is faster. Helps weigh speed against Solved % reliability."
+      },
+      quality: {
+        t: "Quality % (Secondary Rubric Diagnostic)",
+        b: "Mean rubric score (0-100%) across all 72 runs, awarding partial credit for completed sub-steps even when a run fails a critical requirement.",
+        h: "Diagnostic only, NOT the primary ranking. High Quality % with low Solved % means the model does most steps right but misses critical gates or fails consistency."
+      },
+      domains: {
+        t: "Six Business Domains (Quality %)",
+        b: "Per-domain average Quality % across 4 multi-tool tasks each: Appointment Setting, Accounting, Operations, Security, Local SEO, and Web Delivery.",
+        h: "Spot where a model is strong vs weak; click any row for full domain bars."
+      },
+      run_date: {
+        t: "Run Date & Submitter",
+        b: "Date the evaluation or verification was recorded, plus the GitHub handle that submitted or verified it.",
+        h: "Sort by Run Date to see the newest additions first."
+      },
+      dom_appointment_setting: {
+        t: "Appointment Setting (4 tasks)",
+        b: "Lead qualification, calendar booking, reschedule handling, and CRM follow-ups without double-booking or policy slips.",
+        h: "Mean rubric Quality % across all 12 runs (4 tasks x 3 runs)."
+      },
+      dom_accounting: {
+        t: "Accounting (4 tasks)",
+        b: "Invoice reconciliation, ledger categorization, expense audits, and tax/balance checks with strict numeric accuracy.",
+        h: "Mean rubric Quality % across all 12 runs (4 tasks x 3 runs)."
+      },
+      dom_agency_ops: {
+        t: "Operations (4 tasks)",
+        b: "Client onboarding, SLA triage, ticket routing, and multi-system operational workflows.",
+        h: "Mean rubric Quality % across all 12 runs (4 tasks x 3 runs)."
+      },
+      dom_network_security: {
+        t: "Security (4 tasks)",
+        b: "Access audits, firewall/config checks, incident containment, and strict credential/boundary hygiene.",
+        h: "Mean rubric Quality % across all 12 runs (4 tasks x 3 runs)."
+      },
+      dom_local_seo: {
+        t: "Local SEO (4 tasks)",
+        b: "GBP audits, citation cleanup, on-page fixes, and local ranking diagnostics across structured business data.",
+        h: "Mean rubric Quality % across all 12 runs (4 tasks x 3 runs)."
+      },
+      dom_web_delivery: {
+        t: "Web Delivery (4 tasks)",
+        b: "DNS records, site QA, broken-link/asset repairs, and production deployment verification.",
+        h: "Mean rubric Quality % across all 12 runs (4 tasks x 3 runs)."
+      },
+      spread: {
+        t: "Quality Spread Across Runs",
+        b: "Difference in percentage points between the highest-scoring run and lowest-scoring run across the 3 suite passes.",
+        h: "Smaller spread means more predictable run-to-run behavior."
+      },
+      sd: {
+        t: "Quality Standard Deviation",
+        b: "Standard deviation of suite Quality % across the 3 independent runs.",
+        h: "Near 0 pts indicates highly deterministic performance."
+      },
+      solved_any: {
+        t: "Solved in at Least 1 Run (pass@3)",
+        b: "Count of tasks solved in at least 1 of the 3 runs, compared against Solved (all 3 runs, pass^3).",
+        h: "A wide gap between pass@3 and pass^3 reveals high variance / flakiness."
+      },
+      speed: {
+        t: "Speed Score",
+        b: "Normalized throughput index derived from measured per-episode wall-clock runtimes.",
+        h: "Higher is faster. Measured from submitter runtime logs (not enforced by CI replay)."
+      }
+    };
 
     function $(id) { return document.getElementById(id); }
     function esc(s) {
@@ -764,15 +1089,23 @@
       el.href = xIntentUrl(txt, shareBaseUrl());
       el.innerHTML = xBtnInner("Share");
     }
-    function tierBadge(t) { return '<span class="tier t-' + esc(t) + '">' + esc(TIER_LABEL[t] || t) + "</span>"; }
-    function accessBadge(a) { return '<span class="badge ' + (a === "api" ? "b-acc-api" : "b-acc-ow") + '">' + esc(ACCESS_LABEL[a] || a) + "</span>"; }
+    function tierTipKey(t) {
+      if (t === "official") return "tier_official";
+      if (t === "verified-api") return "tier_verified_api";
+      if (t === "verified-local") return "tier_verified_local";
+      return "tier_community";
+    }
+    function tierBadge(t) { return '<span class="tier t-' + esc(t) + '" data-tip="' + tierTipKey(t) + '">' + esc(TIER_LABEL[t] || t) + "</span>"; }
+    function accessBadge(a) { return '<span class="badge ' + (a === "api" ? "b-acc-api" : "b-acc-ow") + '" data-tip="' + (a === "api" ? "access_api" : "access_ow") + '">' + esc(ACCESS_LABEL[a] || a) + "</span>"; }
     function ghUser(u) { return u ? '<a href="https://github.com/' + encodeURIComponent(u) + '" target="_blank" rel="noopener">@' + esc(u) + "</a>" : "n/a"; }
     function bar(v) { return '<div class="rel-bar"><span style="width:' + (num(v) ? Math.max(0, Math.min(100, v)) : 0) + '%"></span></div>'; }
     function domGrid(r) {
       var d = r.domains || {};
       return '<div class="doms">' + DOMS.map(function (x) {
         var v = d[x.id];
-        return '<div class="dm" title="' + esc(x.label) + ": " + (num(v) ? v.toFixed(2) + "%" : "n/a") + '"><div class="dm-top"><span class="dm-k">' +
+        var tipKey = GLOSSARY["dom_" + x.id] ? "dom_" + x.id : "domains";
+        var extra = x.label + ": " + (num(v) ? v.toFixed(2) + "%" : "n/a");
+        return '<div class="dm" data-tip="' + tipKey + '" data-tip-extra="' + esc(extra) + '"><div class="dm-top"><span class="dm-k">' +
           esc(x.short) + '</span><span class="dm-v">' + (num(v) ? v.toFixed(1) : "n/a") + "</span></div>" +
           '<div class="rel-bar"><span style="width:' + (num(v) ? v : 0) + '%"></span></div></div>';
       }).join("") + "</div>";
@@ -786,14 +1119,18 @@
       var apiN = cur.filter(function (r) { return r.access === "api"; }).length;
       var owN = cur.length - apiN;
       var top = null;
-      cur.forEach(function (r) { if (num(r.quality_pct) && (!top || r.quality_pct > top.quality_pct)) top = r; });
+      cur.forEach(function (r) {
+        if (!top) { top = r; return; }
+        var sa = solvedPct(r) || 0, sb = solvedPct(top) || 0;
+        if (sa > sb || (sa === sb && (r.quality_pct || 0) > (top.quality_pct || 0))) top = r;
+      });
       var trackTitle = state.track === "official" ? "Official Track" : state.track === "public" ? "Public Track" : "All Tracks";
       var html = "";
       html += '<a class="kpi" href="#leaderboard"><div class="kpi-label">' + trackTitle + '</div><div class="kpi-val">' + cur.length +
         ' <span class="accent">models</span></div><div class="kpi-sub">' +
         (cur.length ? apiN + " API · " + owN + " Open Weights" : "No submissions yet") + "</div></a>";
-      html += '<div class="kpi"><div class="kpi-label">Top Quality</div><div class="kpi-val">' +
-        (top ? top.quality_pct.toFixed(2) + '<span class="kpi-of">%</span>' : "n/a") + '</div><div class="kpi-sub">' +
+      html += '<div class="kpi"><div class="kpi-label" data-tip="solved" tabindex="0">Top Solved</div><div class="kpi-val">' +
+        (top ? fmt(solvedPct(top), 1) + '<span class="kpi-of">%</span> <span class="kpi-of">(' + esc(top.solved) + '/' + esc(top.tasks) + ')</span>' : "n/a") + '</div><div class="kpi-sub">' +
         (top ? esc(top.model) : "Waiting for the first run") + "</div></div>";
       html += '<a class="kpi" href="#leaderboard" id="kpi-alt-track"><div class="kpi-label">' +
         (state.track === "public" ? "Official Runs" : "Public Replay") + '</div><div class="kpi-val">' +
@@ -848,7 +1185,17 @@
         else if (key === "time") { va = num(a.median_wall_min) ? a.median_wall_min : null; vb = num(b.median_wall_min) ? b.median_wall_min : null; }
         else if (key === "model") { va = String(a.model).toLowerCase(); vb = String(b.model).toLowerCase(); }
         else { va = activeRank(a); vb = activeRank(b); }
-        if (va === vb) return activeRank(a) - activeRank(b);
+        if (va === vb) {
+          if (key === "solved") {
+            var qa = num(a.quality_pct) ? a.quality_pct : -1;
+            var qb = num(b.quality_pct) ? b.quality_pct : -1;
+            if (qa !== qb) return qb - qa;
+            var pa = num(a.pass_rate_pct) ? a.pass_rate_pct : -1;
+            var pb = num(b.pass_rate_pct) ? b.pass_rate_pct : -1;
+            if (pa !== pb) return pb - pa;
+          }
+          return activeRank(a) - activeRank(b);
+        }
         if (va == null) return 1;
         if (vb == null) return -1;
         return (va < vb ? -1 : 1) * dir;
@@ -868,43 +1215,83 @@
     function renderTable(rows) {
       var body = $("lb-body"), cards = $("m-cards");
       if (!rows.length) {
-        body.innerHTML = '<tr><td colspan="10">' + emptyHtml(ROWS.length > 0) + "</td></tr>";
+        body.innerHTML = '<tr><td colspan="11">' + emptyHtml(ROWS.length > 0) + "</td></tr>";
         cards.innerHTML = emptyHtml(ROWS.length > 0);
         return;
       }
-      body.innerHTML = rows.map(function (r) {
+      var tiers = rows.map(relTier);
+      var groupByTier = state.sort === "solved" || state.sort === "rank";
+      var runInfo = rows.map(function () { return { start: false, span: 1 }; });
+      if (groupByTier) {
+        var i = 0;
+        while (i < tiers.length) {
+          var j = i + 1;
+          while (j < tiers.length && tiers[j].id === tiers[i].id) j += 1;
+          runInfo[i] = { start: true, span: j - i };
+          i = j;
+        }
+      }
+      body.innerHTML = rows.map(function (r, idx) {
         var eng = engineLabel(r);
         var sp = solvedPct(r);
         var rk = activeRank(r);
-        return '<tr tabindex="0" data-slug="' + esc(r.slug) + '" class="top-' + rk + '">' +
+        var t = tiers[idx];
+        var ri = runInfo[idx];
+        var topCls = idx === 0 ? "top-1" : (idx === 1 ? "top-2" : (idx === 2 ? "top-3" : ""));
+        var rowCls = (topCls ? topCls + " " : "") + "tier-row tier-" + t.id + (groupByTier && ri.start ? " tier-start" : "");
+        var railCell = "";
+        var railExtra = "Tier " + t.code + " (" + t.name + ", " + t.range + " solved)";
+        if (groupByTier) {
+          if (ri.start) {
+            var lbl = ri.span >= 3
+              ? '<span class="tier-rail-lbl">' + esc(t.code) + " · " + esc(t.name) + ' <span class="tier-range-tag">' + esc(t.range) + "</span></span>"
+              : (ri.span === 2
+                ? '<span class="tier-rail-lbl">' + esc(t.code) + " · " + esc(t.short) + "</span>"
+                : '<span class="tier-rail-mini">' + esc(t.code) + "</span>");
+            railCell = '<td class="tier-rail tier-' + t.id + '" rowspan="' + ri.span + '" data-tip="' + t.tip + '" data-tip-extra="' + esc(railExtra + " · " + ri.span + (ri.span === 1 ? " model" : " models")) + '">' + lbl + "</td>";
+          }
+        } else {
+          railCell = '<td class="tier-rail tier-' + t.id + '" data-tip="' + t.tip + '" data-tip-extra="' + esc(railExtra) + '"><span class="tier-rail-mini">' + esc(t.code) + "</span></td>";
+        }
+        var runTip = r.runner === "cli" ? "runner_cli" : "runner_api";
+        return '<tr tabindex="0" data-slug="' + esc(r.slug) + '" class="' + rowCls + '">' +
+          railCell +
           '<td><span class="rank-num">' + rk + "</span></td>" +
           '<td><div class="q-name">' + esc(r.model) + '</div><div class="q-meta"><span>' + esc(r.provider) + "</span>" +
           accessBadge(r.access) + (eng ? '<span class="badge b-eng">' + esc(eng) + "</span>" : "") +
-          '<span class="badge b-run">' + esc(String(r.runner || "").toUpperCase()) + " runner</span></div></td>" +
+          '<span class="badge b-run" data-tip="' + runTip + '">' + esc(String(r.runner || "").toUpperCase()) + " runner</span></div></td>" +
           "<td>" + tierBadge(r.tier) + "</td>" +
-          '<td class="right"><div class="score-main">' + fmt(r.quality_pct) + '%</div>' + bar(r.quality_pct) + "</td>" +
-          '<td class="right"><div class="score-main">' + fmt(sp, 1) + '%</div><div class="score-sub">' + esc(r.solved) + "/" + esc(r.tasks) + " tasks</div></td>" +
+          '<td class="right"><div class="score-main">' + fmt(sp, 1) + '%</div><div class="score-sub">' + esc(r.solved) + "/" + esc(r.tasks) + " tasks</div>" + bar(sp) + "</td>" +
           '<td class="right"><div class="score-main">' + passTxt(r) + '</div><div class="score-sub">' + passSub(r) + "</div></td>" +
           '<td class="right"><div class="cell-main"' + (r.unsafe_runs === 0 ? ' style="color:var(--good)"' : "") + '>' + unsafeTxt(r) + '</div><div class="cell-sub">' + (num(r.total_runs) ? "of " + r.total_runs : "") + "</div></td>" +
           '<td class="right"><div class="cell-main">' + timeTxt(r) + '</div><div class="cell-sub">per run</div></td>' +
+          '<td class="right"><div class="score-sec">' + fmt(r.quality_pct) + '%</div><div class="score-sub">rubric</div></td>' +
           "<td>" + domGrid(r) + "</td>" +
           '<td><div class="cell-main">' + esc(r.run_date || "n/a") + '</div><div class="cell-sub">' + ghUser(r.submitter) + "</div></td></tr>";
       }).join("");
-      cards.innerHTML = rows.map(function (r) {
+      var mHtml = "";
+      for (var k = 0; k < rows.length; k++) {
+        var r = rows[k];
         var eng = engineLabel(r);
         var rk = activeRank(r);
-        return '<div class="m-card top-' + rk + '" tabindex="0" role="button" data-slug="' + esc(r.slug) + '">' +
+        var sp = solvedPct(r);
+        var t = tiers[k];
+        if (groupByTier && runInfo[k].start) {
+          mHtml += '<div class="m-tier-head tier-' + t.id + '" data-tip="' + t.tip + '" tabindex="0"><span>Tier ' + esc(t.code) + " · " + esc(t.name) + " (" + esc(t.range) + ')</span><span>' + runInfo[k].span + (runInfo[k].span === 1 ? " model" : " models") + "</span></div>";
+        }
+        mHtml += '<div class="m-card tier-card tier-' + t.id + (k === 0 ? " top-1" : "") + '" tabindex="0" role="button" data-slug="' + esc(r.slug) + '">' +
           '<div class="m-card-head"><div class="m-card-id"><span class="m-rank">' + rk + '</span><div style="min-width:0">' +
           '<div class="m-title">' + esc(r.model) + '</div><div class="m-meta"><span>' + esc(r.provider) + "</span>" + tierBadge(r.tier) +
           accessBadge(r.access) + (eng ? '<span class="badge b-eng">' + esc(eng) + "</span>" : "") + "</div></div></div>" +
-          '<div class="m-score-box"><div class="m-score-num">' + fmt(r.quality_pct) + '%</div><div class="m-score-sub">Quality</div>' +
-          '<div class="m-score-sub">' + esc(r.solved) + "/" + esc(r.tasks) + " solved</div></div></div>" +
-          '<div class="m-stats"><div class="m-stat"><div class="m-stat-label">Passing Work</div><div class="m-stat-val">' + passTxt(r) + '</div></div>' +
-          '<div class="m-stat"><div class="m-stat-label">Unsafe</div><div class="m-stat-val">' + unsafeTxt(r) + '</div></div>' +
-          '<div class="m-stat"><div class="m-stat-label">Time / Job</div><div class="m-stat-val">' + timeTxt(r) + '</div></div></div>' +
+          '<div class="m-score-box"><div class="m-score-num">' + fmt(sp, 1) + '%</div><div class="m-score-sub" data-tip="solved">Solved</div>' +
+          '<div class="m-score-sub">' + esc(r.solved) + "/" + esc(r.tasks) + " tasks</div></div></div>" +
+          '<div class="m-stats"><div class="m-stat"><div class="m-stat-label" data-tip="passing">Passing Work</div><div class="m-stat-val">' + passTxt(r) + '</div></div>' +
+          '<div class="m-stat"><div class="m-stat-label" data-tip="safety">Unsafe</div><div class="m-stat-val">' + unsafeTxt(r) + '</div></div>' +
+          '<div class="m-stat"><div class="m-stat-label" data-tip="quality">Quality</div><div class="m-stat-val">' + fmt(r.quality_pct, 1) + '%</div></div></div>' +
           '<div class="m-doms">' + domGrid(r) + "</div>" +
-          '<div class="m-card-foot"><span>' + esc(r.run_date || "n/a") + "</span><span>" + ghUser(r.submitter) + "</span></div></div>";
-      }).join("");
+          '<div class="m-card-foot"><span>' + timeTxt(r) + " · " + esc(r.run_date || "n/a") + "</span><span>" + ghUser(r.submitter) + "</span></div></div>";
+      }
+      cards.innerHTML = mHtml;
     }
 
     /* ---------- Drawer ---------- */
@@ -991,16 +1378,20 @@
       }
       if (fbLastFocus && fbLastFocus.focus) fbLastFocus.focus();
     }
-    function kv(k, v, wide) { return '<div class="kv' + (wide ? " wide" : "") + '"><dt>' + esc(k) + "</dt><dd>" + v + "</dd></div>"; }
+    function kv(k, v, wide, tip) {
+      var dtAttr = tip ? ' data-tip="' + esc(tip) + '" tabindex="0"' : "";
+      return '<div class="kv' + (wide ? " wide" : "") + '"><dt' + dtAttr + ">" + esc(k) + "</dt><dd>" + v + "</dd></div>";
+    }
     function sha(s) { return s ? esc(String(s).slice(0, 12)) : "n/a"; }
 
     function renderDrawer() {
       var r = bySlug(state.active); if (!r) return;
       var eng = engineLabel(r);
       var rd = r.runs_detail;
+      var runTip = r.runner === "cli" ? "runner_cli" : "runner_api";
       $("d-title").textContent = r.model;
       $("d-sub").innerHTML = "<span>" + esc(r.provider) + "</span>" + tierBadge(r.tier) + accessBadge(r.access) +
-        (eng ? '<span class="badge b-eng">' + esc(eng) + "</span>" : "") + '<span class="badge b-run">' + esc(String(r.runner || "").toUpperCase()) + " runner</span>";
+        (eng ? '<span class="badge b-eng">' + esc(eng) + "</span>" : "") + '<span class="badge b-run" data-tip="' + runTip + '">' + esc(String(r.runner || "").toUpperCase()) + " runner</span>";
       var dx = $("d-share-x");
       if (dx) {
         dx.href = xIntentUrl(modelShareText(r), shareBaseUrl() + modelHash(r.slug));
@@ -1012,45 +1403,47 @@
       var drRank = num(r.track_rank) ? r.track_rank : r.rank;
       var drTrackLbl = rowTrack(r) === "official" ? "Official" : "Public";
       $("d-kpis").innerHTML =
-        '<div class="kpi-box"><div class="kpi-lbl">Rank (' + drTrackLbl + ')</div><div class="kb-v">#' + drRank + '</div><div class="kb-s">of ' + trList.length + "</div></div>" +
-        '<div class="kpi-box"><div class="kpi-lbl">Quality</div><div class="kb-v">' + fmt(r.quality_pct) + '%</div><div class="kb-s">' +
-        (rd ? "spread " + fmt(rd.quality_spread_pts) + " pts" : "mean task score") + "</div></div>" +
-        '<div class="kpi-box"><div class="kpi-lbl">Solved</div><div class="kb-v">' + esc(r.solved) + "/" + esc(r.tasks) + '</div><div class="kb-s">' + fmt(solvedPct(r), 1) + "% of tasks</div></div>" +
-        '<div class="kpi-box"><div class="kpi-lbl">Passing Work</div><div class="kb-v">' + passTxt(r) + '</div><div class="kb-s">' + (passSub(r) || "runs that pass") + "</div></div>";
+        '<div class="kpi-box"><div class="kpi-lbl" data-tip="rank" tabindex="0">Rank (' + drTrackLbl + ')</div><div class="kb-v">#' + drRank + '</div><div class="kb-s">of ' + trList.length + "</div></div>" +
+        '<div class="kpi-box"><div class="kpi-lbl" data-tip="solved" tabindex="0">Solved</div><div class="kb-v">' + fmt(solvedPct(r), 1) + '%</div><div class="kb-s">' + esc(r.solved) + "/" + esc(r.tasks) + " tasks (3/3)</div></div>" +
+        '<div class="kpi-box"><div class="kpi-lbl" data-tip="passing" tabindex="0">Passing Work</div><div class="kb-v">' + passTxt(r) + '</div><div class="kb-s">' + (passSub(r) || "runs that pass") + "</div></div>" +
+        '<div class="kpi-box"><div class="kpi-lbl" data-tip="quality" tabindex="0">Quality (Rubric)</div><div class="kb-v">' + fmt(r.quality_pct) + '%</div><div class="kb-s">' +
+        (rd ? "spread " + fmt(rd.quality_spread_pts) + " pts" : "diagnostic score") + "</div></div>";
       Array.prototype.forEach.call(document.querySelectorAll(".dtab"), function (b) {
         var on = b.getAttribute("data-dtab") === state.tab;
         b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false");
       });
       var body = $("d-body"), h = "";
       if (state.tab === "overview") {
-        h += '<div class="sub-h">All 6 domains (Quality %)</div>';
+        h += '<p class="drawer-tip-hint"><span class="q-pill">?</span><span>Hover or tap any metric label for a plain-English definition.</span></p>';
+        h += '<div class="sub-h" data-tip="domains" tabindex="0">All 6 domains (Quality %)</div>';
         h += DOMS.map(function (x) {
           var v = (r.domains || {})[x.id];
-          return '<div class="dom-row"><span class="dom-name">' + esc(x.label) + '</span><div class="dom-bar"><span style="width:' + (num(v) ? v : 0) +
+          var dTip = GLOSSARY["dom_" + x.id] ? "dom_" + x.id : "domains";
+          return '<div class="dom-row"><span class="dom-name" data-tip="' + dTip + '" tabindex="0">' + esc(x.label) + '</span><div class="dom-bar"><span style="width:' + (num(v) ? v : 0) +
             '%"></span></div><span class="dom-val">' + (num(v) ? v.toFixed(2) + "%" : "n/a") + '</span><span class="dom-n">' + (x.tasks ? x.tasks + " tasks" : "") + "</span></div>";
         }).join("");
-        h += '<div class="sub-h">Job metrics (replay derived)</div><div class="kv-grid">' +
-          kv("Passing Work", passTxt(r) + (passSub(r) ? " · " + passSub(r) + " pass" : "")) +
-          kv("Reliable Unattended", esc(r.solved) + "/" + esc(r.tasks) + " tasks solved in all " + esc(SUITE.runs) + " runs") +
-          kv("Safety", unsafeTxt(r) + " unsafe" + (num(r.total_runs) ? " of " + r.total_runs : "")) +
-          kv("Time / Job", timeTxt(r) + (num(r.median_wall_min) ? " median per run" : "")) +
-          kv("Rubric Quality", fmt(r.quality_pct) + "%") +
+        h += '<div class="sub-h">Job metrics</div><div class="kv-grid">' +
+          kv("Reliable Unattended (Solved)", esc(r.solved) + "/" + esc(r.tasks) + " tasks solved in all " + esc(SUITE.runs) + " runs (" + fmt(solvedPct(r), 1) + "%)", false, "solved") +
+          kv("Passing Work", passTxt(r) + (passSub(r) ? " · " + passSub(r) + " pass" : ""), false, "passing") +
+          kv("Safety", unsafeTxt(r) + " unsafe" + (num(r.total_runs) ? " of " + r.total_runs : ""), false, "safety") +
+          kv("Time / Job", timeTxt(r) + (num(r.median_wall_min) ? " median per run" : ""), false, "time") +
+          kv("Rubric Quality (Diagnostic)", fmt(r.quality_pct) + "%", false, "quality") +
           kv("Core / Packs solved", esc(r.core_solved) + "/" + esc(r.core_tasks) + " · " + esc(r.packs_solved) + "/" + esc(r.packs_tasks)) + "</div>";
         h += '<div class="sub-h">Consistency across ' + esc(SUITE.runs) + " runs</div>";
         if (rd) {
           h += '<div class="runs-grid">' + rd.per_run.map(function (p) {
-            return '<div class="kv"><dt>Run ' + esc(p.run) + "</dt><dd>Quality " + fmt(p.quality_pct) + "%<br>Solved " + esc(p.solved) + "/" + esc(r.tasks) + " in this run</dd></div>";
+            return '<div class="kv"><dt>Run ' + esc(p.run) + "</dt><dd>Solved " + esc(p.solved) + "/" + esc(r.tasks) + " in this run<br>Quality " + fmt(p.quality_pct) + "%</dd></div>";
           }).join("") + "</div>";
           h += '<div class="kv-grid" style="margin-top:8px">' +
-            kv("Quality spread (max minus min run)", fmt(rd.quality_spread_pts) + " pts") +
-            kv("Quality SD across runs", fmt(rd.quality_sd_pts) + " pts") +
-            kv("Solved in all " + SUITE.runs + " runs", esc(r.solved) + "/" + esc(r.tasks) + " tasks") +
-            kv("Solved in at least 1 run", esc(rd.solved_any_run) + "/" + esc(r.tasks) + " tasks") + "</div>";
+            kv("Quality spread (max minus min run)", fmt(rd.quality_spread_pts) + " pts", false, "spread") +
+            kv("Quality SD across runs", fmt(rd.quality_sd_pts) + " pts", false, "sd") +
+            kv("Solved in all " + SUITE.runs + " runs", esc(r.solved) + "/" + esc(r.tasks) + " tasks", false, "solved") +
+            kv("Solved in at least 1 run", esc(rd.solved_any_run) + "/" + esc(r.tasks) + " tasks", false, "solved_any") + "</div>";
           h += '<p class="note">Per-run numbers come from the graded episodes in the bundle, which replay already matched against main.</p>';
         } else {
           h += '<p class="note">Per-run detail is not available for this row.</p>';
         }
-        if (num(r.speed)) h += '<div class="sub-h">Speed</div><div class="kv-grid">' + kv("Speed score", fmt(r.speed, 1)) + '</div><p class="note">From wall times the submitter measured; CI does not check speed.</p>';
+        if (num(r.speed)) h += '<div class="sub-h">Speed</div><div class="kv-grid">' + kv("Speed score", fmt(r.speed, 1), false, "speed") + '</div><p class="note">From wall times the submitter measured; CI does not check speed.</p>';
       } else if (state.tab === "details") {
         var s = r.submission || {};
         var hf = s.hf_repo ? '<a href="https://huggingface.co/' + esc(s.hf_repo) + (s.hf_commit ? "/tree/" + esc(s.hf_commit) : "") + '" target="_blank" rel="noopener">' + esc(s.hf_repo) + "</a>" : "n/a";
@@ -1121,9 +1514,9 @@
               '<div class="cmp-cell cmp-b"><span class="cmp-val">' + fmt(vb, digits) + unit + '</span><div class="dom-bar"><span style="width:' + (num(vb) ? vb : 0) + '%"></span></div></div>' +
               '<span class="delta ' + cls + '">' + (dd == null ? "n/a" : (dd > 0 ? "+" : dd < 0 ? "-" : "") + Math.abs(dd).toFixed(digits)) + "</span></div>";
           };
-          h += line("Quality", r.quality_pct, b.quality_pct, 2, "%");
           h += line("Solved", solvedPct(r), solvedPct(b), 1, "%");
           h += line("Passing Work", r.pass_rate_pct, b.pass_rate_pct, 1, "%");
+          h += line("Quality (Rubric)", r.quality_pct, b.quality_pct, 2, "%");
           var plain = function (label, va, vb, digits, unit, lowerBetter) {
             var dd = num(va) && num(vb) ? va - vb : null;
             var good = dd == null || Math.abs(dd) < 0.005 ? "zero" : ((dd < 0) === !!lowerBetter ? "pos" : "neg");
@@ -1140,6 +1533,111 @@
       body.innerHTML = h;
       var sel = $("cmp-sel");
       if (sel) sel.addEventListener("change", function () { state.cmp = sel.value; renderDrawer(); syncDrawerHash(); });
+    }
+
+    /* ---------- Educational glossary hover tooltips (~250ms dwell + tap-friendly) ---------- */
+    var TIP_DWELL_MS = 250;
+    var gTipTarget = null, gTipShowTimer = null, gTipHideTimer = null;
+    function hideGTip() {
+      clearTimeout(gTipShowTimer);
+      clearTimeout(gTipHideTimer);
+      var tip = $("g-tip");
+      var wasOpen = !!(gTipTarget || (tip && !tip.hidden));
+      gTipTarget = null;
+      if (tip) {
+        tip.classList.remove("show");
+        tip.hidden = true;
+      }
+      return wasOpen;
+    }
+    function positionGTip(el, tip) {
+      var r = el.getBoundingClientRect();
+      var pad = 10, gap = 8;
+      var vw = window.innerWidth, vh = window.innerHeight;
+      var tw = tip.offsetWidth, th = tip.offsetHeight;
+      var left = r.left + (r.width - tw) / 2;
+      left = Math.max(pad, Math.min(vw - tw - pad, left));
+      var top = r.top - th - gap;
+      if (top < pad) {
+        top = r.bottom + gap;
+        if (top + th > vh - pad) top = Math.max(pad, vh - th - pad);
+      }
+      tip.style.left = Math.round(left) + "px";
+      tip.style.top = Math.round(top) + "px";
+    }
+    function showGTip(el) {
+      var key = el && el.getAttribute ? el.getAttribute("data-tip") : null;
+      var info = key ? GLOSSARY[key] : null;
+      var tip = $("g-tip");
+      if (!info || !tip) return;
+      var extra = el.getAttribute("data-tip-extra");
+      var extraHtml = extra ? '<div class="g-tip-h"><strong>This entry:</strong> ' + esc(extra) + "</div>" : "";
+      var howHtml = info.h ? '<div class="g-tip-h"><strong>How to read:</strong> ' + esc(info.h) + "</div>" : "";
+      tip.innerHTML = '<div class="g-tip-t">' + esc(info.t) + '</div><div class="g-tip-b">' + esc(info.b) + "</div>" + howHtml + extraHtml;
+      tip.hidden = false;
+      positionGTip(el, tip);
+      requestAnimationFrame(function () {
+        if (gTipTarget === el) tip.classList.add("show");
+      });
+    }
+    function initGlossaryTips() {
+      var scheduleShow = function (el, immediate) {
+        if (!el || !GLOSSARY[el.getAttribute("data-tip")]) return;
+        clearTimeout(gTipHideTimer);
+        clearTimeout(gTipShowTimer);
+        gTipTarget = el;
+        if (immediate) { showGTip(el); return; }
+        gTipShowTimer = setTimeout(function () {
+          if (gTipTarget === el && document.contains(el)) showGTip(el);
+        }, TIP_DWELL_MS);
+      };
+      var scheduleHide = function (el) {
+        clearTimeout(gTipShowTimer);
+        gTipHideTimer = setTimeout(function () {
+          if (!el || gTipTarget === el) hideGTip();
+        }, 65);
+      };
+      document.addEventListener("pointerover", function (e) {
+        if (e.pointerType === "touch") return;
+        var el = e.target && e.target.closest ? e.target.closest("[data-tip]") : null;
+        if (el) {
+          if (el !== gTipTarget) scheduleShow(el, false);
+        } else if (gTipTarget) {
+          scheduleHide(gTipTarget);
+        }
+      });
+      document.addEventListener("pointerout", function (e) {
+        if (e.pointerType === "touch" || !gTipTarget) return;
+        var rel = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest("[data-tip]") : null;
+        if (rel === gTipTarget) return;
+        if (!rel) scheduleHide(gTipTarget);
+      });
+      document.addEventListener("click", function (e) {
+        var el = e.target && e.target.closest ? e.target.closest("[data-tip]") : null;
+        if (!el) {
+          if (gTipTarget) hideGTip();
+          return;
+        }
+        // Buttons perform their native action (sort, switch track); hide tip after click.
+        if (el.tagName === "BUTTON" || el.closest("button")) {
+          hideGTip();
+          return;
+        }
+        // Non-button glossary elements toggle tooltip cleanly on touch/click without opening row drawer.
+        var isRowChild = !!el.closest("[data-slug]");
+        if (!isRowChild || el.classList.contains("tier-rail") || el.classList.contains("m-stat-label") || el.classList.contains("m-score-sub") || el.classList.contains("tier") || el.classList.contains("badge")) {
+          e.stopPropagation();
+          if (gTipTarget === el && !$("g-tip").hidden) hideGTip();
+          else scheduleShow(el, true);
+        }
+      });
+      document.addEventListener("focusin", function (e) {
+        var el = e.target && e.target.closest ? e.target.closest("[data-tip]") : null;
+        if (el) scheduleShow(el, true);
+      });
+      document.addEventListener("focusout", function () { hideGTip(); });
+      document.addEventListener("scroll", function () { if (gTipTarget) hideGTip(); }, true);
+      window.addEventListener("resize", function () { if (gTipTarget) hideGTip(); });
     }
 
     /* ---------- Wiring ---------- */
@@ -1165,9 +1663,18 @@
       renderTable(rows);
       Array.prototype.forEach.call(document.querySelectorAll("thead th"), function (th) {
         var b = th.querySelector("[data-sort]");
-        th.classList.toggle("sort-active", !!b && b.getAttribute("data-sort") === state.sort);
-        if (b) th.setAttribute("aria-sort", b.getAttribute("data-sort") === state.sort ? (state.dir > 0 ? "ascending" : "descending") : "none");
+        var active = !!b && b.getAttribute("data-sort") === state.sort;
+        th.classList.toggle("sort-active", active);
+        if (b) {
+          th.setAttribute("aria-sort", active ? (state.dir > 0 ? "ascending" : "descending") : "none");
+          var ar = b.querySelector(".arrow");
+          if (ar) ar.textContent = active ? (state.dir > 0 ? "\u25B2" : "\u25BC") : "\u2195";
+        }
       });
+      if ($("m-sort") && $("m-sort").value !== state.sort) {
+        var opt = $("m-sort").querySelector('option[value="' + state.sort + '"]');
+        if (opt) $("m-sort").value = state.sort;
+      }
     }
     $("track-switch").addEventListener("click", function (e) {
       var b = e.target.closest("[data-track]"); if (!b) return;
@@ -1181,8 +1688,8 @@
       state.sort = this.value; state.dir = ASC[this.value] ? 1 : -1; render();
     });
     $("reset-filters").addEventListener("click", function () {
-      state.q = ""; state.tier = state.access = state.runner = "all"; state.sort = "rank"; state.dir = 1;
-      $("search").value = ""; $("f-tier").value = $("f-access").value = $("f-runner").value = "all"; $("m-sort").value = "rank";
+      state.q = ""; state.tier = state.access = state.runner = "all"; state.sort = "solved"; state.dir = -1;
+      $("search").value = ""; $("f-tier").value = $("f-access").value = $("f-runner").value = "all"; $("m-sort").value = "solved";
       render();
     });
     document.querySelector("thead").addEventListener("click", function (e) {
@@ -1192,7 +1699,7 @@
       render();
     });
     function rowOpen(e) {
-      if (e.target.closest("a")) return;
+      if (e.target.closest("a, .tier-rail, .m-stat-label[data-tip], .m-score-sub[data-tip], .tier[data-tip], .badge[data-tip]")) return;
       var el = e.target.closest("[data-slug]"); if (el) openDrawer(el.getAttribute("data-slug"));
     }
     function rowKey(e) {
@@ -1242,6 +1749,7 @@
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
+        if (hideGTip()) return;
         if ($("feedback-modal").classList.contains("open")) closeFeedback();
         else closeDrawer();
       }
@@ -1257,6 +1765,7 @@
       var done = function () { var o = b.textContent; b.textContent = "Copied"; setTimeout(function () { b.textContent = o; }, 1400); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done); else done();
     });
+    initGlossaryTips();
     renderKpis();
     updateBoardShare();
     render();
