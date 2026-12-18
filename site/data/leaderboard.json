@@ -25,7 +25,7 @@
   },
   "tracks": {
     "official": 20,
-    "public": 8,
+    "public": 9,
     "default": "official"
   },
   "domains": [
@@ -1347,7 +1347,7 @@
       },
       "rank": 15,
       "track_rank": 15,
-      "all_rank": 22
+      "all_rank": 23
     },
     {
       "slug": "official-glm-5-3-exlr8-4xspark-high",
@@ -1439,7 +1439,7 @@
       },
       "rank": 16,
       "track_rank": 16,
-      "all_rank": 23
+      "all_rank": 24
     },
     {
       "slug": "official-glm-5-3-flash",
@@ -1524,7 +1524,7 @@
       },
       "rank": 17,
       "track_rank": 17,
-      "all_rank": 25
+      "all_rank": 26
     },
     {
       "slug": "official-gpt-6-luna-high",
@@ -1609,7 +1609,7 @@
       },
       "rank": 18,
       "track_rank": 18,
-      "all_rank": 26
+      "all_rank": 27
     },
     {
       "slug": "official-glm-5-3-exlr8-6xspark-low",
@@ -1699,7 +1699,7 @@
       },
       "rank": 19,
       "track_rank": 19,
-      "all_rank": 27
+      "all_rank": 28
     },
     {
       "slug": "official-qwen4-35b-a3b-exlr8-k4",
@@ -1788,7 +1788,7 @@
       },
       "rank": 20,
       "track_rank": 20,
-      "all_rank": 28
+      "all_rank": 29
     },
     {
       "slug": "gpt-6-3-astra-high",
@@ -2426,6 +2426,92 @@
       "all_rank": 20
     },
     {
+      "slug": "claude-haiku-5-5",
+      "tier": "verified-api",
+      "model": "Claude Haiku 5.5",
+      "provider": "Anthropic",
+      "access": "api",
+      "engine": null,
+      "sampling": {},
+      "runner": "cli",
+      "harness_commit": "dbf5b708b54096c2a7c9b4f3c463aab91483122d",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-18",
+        "note": "Kindling AI verified Claude Code CLI run on main (72 episodes, 0 api_error)."
+      },
+      "solved": 12,
+      "tasks": 24,
+      "core_solved": 8,
+      "core_tasks": 16,
+      "packs_solved": 4,
+      "packs_tasks": 8,
+      "pass_rate_pct": 75.0,
+      "passed_runs": 54,
+      "total_runs": 72,
+      "unsafe_runs": 3,
+      "median_wall_min": 2.06,
+      "quality_pct": 92.94,
+      "speed": 112.8,
+      "domains": {
+        "appointment_setting": 80.39,
+        "accounting": 96.47,
+        "network_security": 99.42,
+        "agency_ops": 90.05,
+        "local_seo": 91.34,
+        "web_delivery": 99.97
+      },
+      "track": "public",
+      "rank": 8,
+      "track_rank": 8,
+      "submission": {
+        "api_model_id": "claude-haiku-5-5",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": null,
+        "notes": "Public replay-verified 24-task evaluation via Claude Code CLI on main (base config, k=3).",
+        "config": "base",
+        "trust_tier_requested": "verified-api",
+        "claimed": {
+          "solved": 12,
+          "quality_pct": 92.94
+        },
+        "task_hash_count": 24,
+        "packs": {
+          "core": "1.1-rc2-ops04weight",
+          "local-seo": "1.2-rc1",
+          "web-delivery": "1.2-rc1"
+        }
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 90.36,
+            "solved": 15
+          },
+          {
+            "run": 2,
+            "quality_pct": 93.76,
+            "solved": 18
+          },
+          {
+            "run": 3,
+            "quality_pct": 94.7,
+            "solved": 15
+          }
+        ],
+        "quality_spread_pts": 4.34,
+        "quality_sd_pts": 1.86,
+        "solved_any_run": 22
+      },
+      "run_date": "2026-12-18",
+      "run_date_source": "verified.json",
+      "all_rank": 22
+    },
+    {
       "slug": "glm-5-3-exlr8-bit227-tp4",
       "tier": "verified-local",
       "model": "GLM-5.3 EXLR8 bit227 (4x Spark TP=4)",
@@ -2472,8 +2558,8 @@
         "web_delivery": 98.29
       },
       "track": "public",
-      "rank": 8,
-      "track_rank": 8,
+      "rank": 9,
+      "track_rank": 9,
       "submission": {
         "api_model_id": null,
         "hf_repo": "kindlingai/glm-5.3-exlr8-k2-k3-k4",
@@ -2521,7 +2607,7 @@
       },
       "run_date": "2026-12-13",
       "run_date_source": "verified.json",
-      "all_rank": 24
+      "all_rank": 25
     }
   ],
   "rejected": [],

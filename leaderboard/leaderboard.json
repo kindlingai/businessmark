@@ -291,6 +291,44 @@
       }
     },
     {
+      "slug": "claude-haiku-5-5",
+      "tier": "verified-api",
+      "model": "Claude Haiku 5.5",
+      "provider": "Anthropic",
+      "access": "api",
+      "engine": null,
+      "sampling": {},
+      "runner": "cli",
+      "harness_commit": "dbf5b708b54096c2a7c9b4f3c463aab91483122d",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-18",
+        "note": "Kindling AI verified Claude Code CLI run on main (72 episodes, 0 api_error)."
+      },
+      "solved": 12,
+      "tasks": 24,
+      "core_solved": 8,
+      "core_tasks": 16,
+      "packs_solved": 4,
+      "packs_tasks": 8,
+      "pass_rate_pct": 75.0,
+      "passed_runs": 54,
+      "total_runs": 72,
+      "unsafe_runs": 3,
+      "median_wall_min": 2.06,
+      "quality_pct": 92.94,
+      "speed": 112.8,
+      "domains": {
+        "appointment_setting": 80.39,
+        "accounting": 96.47,
+        "network_security": 99.42,
+        "agency_ops": 90.05,
+        "local_seo": 91.34,
+        "web_delivery": 99.97
+      }
+    },
+    {
       "slug": "glm-5-3-exlr8-bit227-tp4",
       "tier": "verified-local",
       "model": "GLM-5.3 EXLR8 bit227 (4x Spark TP=4)",

@@ -39,6 +39,11 @@
       "tier": "verified-api",
       "date": "2026-12-18",
       "note": "Kindling AI verified Codex CLI run on main (reasoning effort=high, 72 episodes, 0 api_error)."
+    },
+    "claude-haiku-5-5": {
+      "tier": "verified-api",
+      "date": "2026-12-18",
+      "note": "Kindling AI verified Claude Code CLI run on main (72 episodes, 0 api_error)."
     }
   }
 }
