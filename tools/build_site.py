@@ -507,10 +507,17 @@ PAGE_TEMPLATE = r"""<!doctype html>
     .drawer { position: fixed; top: 0; right: 0; height: 100vh; height: 100dvh; width: min(800px, 100vw); background: var(--surface-1); border-left: 1px solid var(--line-strong); box-shadow: 0 32px 80px rgba(0, 0, 0, 0.78); z-index: 70; transform: translateX(100%); transition: transform 0.2s ease; display: flex; flex-direction: column; visibility: hidden; }
     .drawer.open { transform: translateX(0); visibility: visible; }
     .drawer-head { padding: 16px 20px; background: var(--surface-2); border-bottom: 1px solid var(--line); display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .drawer-head-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .drawer-title { font-size: 17px; font-weight: 700; color: var(--white-hot); margin: 0 0 4px; overflow-wrap: anywhere; }
     .drawer-sub { font-size: 12.5px; color: var(--muted); display: flex; gap: 6px 8px; flex-wrap: wrap; align-items: center; }
     .close-btn { border: 1px solid var(--line-strong); background: var(--surface-3); color: var(--paper); border-radius: 8px; width: 32px; height: 32px; font-size: 18px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .close-btn:hover { border-color: var(--ember); color: var(--amber); }
+    .x-share { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 9px; border-radius: 7px; border: 1px solid var(--line); background: transparent; color: var(--muted); font-family: var(--font-display); font-size: 11.5px; font-weight: 500; line-height: 1; text-decoration: none; cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: color 0.14s ease, border-color 0.14s ease, background 0.14s ease; }
+    .x-share svg { width: 12px; height: 12px; fill: currentColor; flex-shrink: 0; }
+    .x-share:hover, .x-share:focus-visible { color: var(--paper); border-color: var(--line-ignited); background: rgba(255, 107, 26, 0.08); text-decoration: none; }
+    .x-share.x-quiet { height: 28px; padding: 0 8px; font-size: 11px; }
+    .drawer-head-actions .x-share { height: 32px; }
+    @media (max-width: 560px) { .drawer-head-actions .x-share .x-lbl { display: none; } .drawer-head-actions .x-share { width: 32px; padding: 0; justify-content: center; } }
     .drawer-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 10px 20px; background: var(--surface-0); border-bottom: 1px solid var(--line); }
     @media (max-width: 560px) { .drawer-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .kpi-box { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; min-width: 0; }
@@ -548,6 +555,7 @@ PAGE_TEMPLATE = r"""<!doctype html>
     .check-list li.na::before { content: "\00B7"; color: var(--dim); }
     .check-list .sm { color: var(--muted); font-size: 12px; display: block; }
     .cmp-pick { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+    .cmp-pick .x-share { margin-left: auto; }
     .cmp-head { display: grid; grid-template-columns: 130px minmax(0, 1fr) minmax(0, 1fr) 70px; gap: 10px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-bottom: 6px; border-bottom: 1px solid var(--line-strong); }
     .cmp-row { display: grid; grid-template-columns: 130px minmax(0, 1fr) minmax(0, 1fr) 70px; gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
     .cmp-cell { min-width: 0; }
@@ -719,6 +727,7 @@ PAGE_TEMPLATE = r"""<!doctype html>
               <button class="seg-btn active" type="button" data-color="tier" aria-pressed="true">Trust Tier</button>
               <button class="seg-btn" type="button" data-color="access" aria-pressed="false">Access</button>
             </div>
+            <a class="x-share x-quiet" id="lb-share-x" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer" title="Share BusinessMark leaderboard on X" aria-label="Share BusinessMark leaderboard on X"></a>
           </div>
         </div>
         <div class="chart-wrap" id="chart-wrap">
@@ -845,7 +854,10 @@ PAGE_TEMPLATE = r"""<!doctype html>
         <h2 class="drawer-title" id="d-title"></h2>
         <div class="drawer-sub" id="d-sub"></div>
       </div>
-      <button class="close-btn" type="button" id="drawer-close" aria-label="Close details">&times;</button>
+      <div class="drawer-head-actions">
+        <a class="x-share" id="d-share-x" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer" title="Share scorecard on X" aria-label="Share scorecard on X"></a>
+        <button class="close-btn" type="button" id="drawer-close" aria-label="Close details">&times;</button>
+      </div>
     </div>
     <div class="drawer-kpis" id="d-kpis"></div>
     <div class="drawer-tabs" role="tablist" aria-label="Model detail views">
@@ -870,6 +882,8 @@ PAGE_TEMPLATE = r"""<!doctype html>
     var TIER_COLOR = { "verified-api": "#FF6B1A", "verified-local": "#FFC24A", "community": "#8FB3C9" };
     var ACCESS_LABEL = { "api": "API", "open-weights": "Open Weights" };
     var ACCESS_COLOR = { "api": "#5B8FA8", "open-weights": "#FF6B1A" };
+    var X_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
+    var SITE_FALLBACK = "https://kindlingai.github.io/businessmark/";
     var TIP_DWELL_MS = 1500;
     var ASC = { rank: 1, model: 1, unsafe: 1, time: 1 };
     var state = { q: "", tier: "all", access: "all", runner: "all", view: "both", color: "tier",
@@ -894,6 +908,46 @@ PAGE_TEMPLATE = r"""<!doctype html>
       return [e.name, e.version, e.quant].filter(Boolean).join(" ");
     }
     function bySlug(s) { for (var i = 0; i < ROWS.length; i++) if (ROWS[i].slug === s) return ROWS[i]; return null; }
+    function shareBaseUrl() {
+      if (location.protocol === "http:" || location.protocol === "https:") return location.origin + location.pathname;
+      return SITE_FALLBACK;
+    }
+    function xIntentUrl(text, url) {
+      return "https://x.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url);
+    }
+    function xBtnInner(label) { return X_SVG + '<span class="x-lbl">' + esc(label) + "</span>"; }
+    function modelHash(slug, cmpSlug) {
+      var h = "#model=" + encodeURIComponent(slug);
+      if (cmpSlug) h += "&compare=" + encodeURIComponent(cmpSlug);
+      return h;
+    }
+    function syncDrawerHash() {
+      if (!state.active) return;
+      var next = state.tab === "compare" && state.cmp ? modelHash(state.active, state.cmp) : modelHash(state.active);
+      if (location.hash !== next) history.replaceState(null, "", next);
+    }
+    function modelShareText(r) {
+      var parts = [fmt(r.quality_pct) + "% Quality", r.solved + "/" + r.tasks + " solved (" + fmt(solvedPct(r), 1) + "%)"];
+      if (num(r.pass_rate_pct)) parts.push(passTxt(r) + " passing");
+      if (num(r.unsafe_runs)) parts.push(r.unsafe_runs + " unsafe");
+      return r.model + " on BusinessMark (#" + r.rank + "): " + parts.join(" · ") + ".";
+    }
+    function compareShareText(a, b) {
+      var dq = num(a.quality_pct) && num(b.quality_pct) ? (a.quality_pct - b.quality_pct) : null;
+      var dTxt = dq == null ? "" : " (" + (dq > 0 ? "+" : "") + dq.toFixed(2) + " pts Quality)";
+      return "BusinessMark: " + a.model + " (" + fmt(a.quality_pct) + "%, " + a.solved + "/" + a.tasks + " solved) vs " +
+        b.model + " (" + fmt(b.quality_pct) + "%, " + b.solved + "/" + b.tasks + ")" + dTxt + ".";
+    }
+    function updateBoardShare() {
+      var el = $("lb-share-x"); if (!el) return;
+      var top = null;
+      ROWS.forEach(function (r) { if (num(r.quality_pct) && (!top || r.quality_pct > top.quality_pct)) top = r; });
+      var txt = top
+        ? "BusinessMark open agentic benchmark (" + SUITE.tasks + " real business tasks x " + SUITE.runs + " runs): " + ROWS.length + " models ranked, led by " + top.model + " at " + fmt(top.quality_pct) + "% Quality (" + top.solved + "/" + top.tasks + " solved)."
+        : "BusinessMark: open replay-verified agentic benchmark across " + SUITE.tasks + " real business tasks.";
+      el.href = xIntentUrl(txt, shareBaseUrl());
+      el.innerHTML = xBtnInner("Share");
+    }
     function tierBadge(t) { return '<span class="tier t-' + esc(t) + '">' + esc(TIER_LABEL[t] || t) + "</span>"; }
     function accessBadge(a) { return '<span class="badge ' + (a === "api" ? "b-acc-api" : "b-acc-ow") + '">' + esc(ACCESS_LABEL[a] || a) + "</span>"; }
     function ghUser(u) { return u ? '<a href="https://github.com/' + encodeURIComponent(u) + '" target="_blank" rel="noopener">@' + esc(u) + "</a>" : "n/a"; }
@@ -1180,12 +1234,15 @@ PAGE_TEMPLATE = r"""<!doctype html>
 
     /* ---------- Drawer ---------- */
     var lastFocus = null;
-    function openDrawer(slug) {
+    function openDrawer(slug, tab, cmpSlug) {
       var r = bySlug(slug); if (!r) return;
       hideTip(true);
       if (!state.active) lastFocus = document.activeElement;
       state.active = slug;
-      if (!state.cmp || state.cmp === slug || !bySlug(state.cmp)) {
+      if (tab) state.tab = tab;
+      if (cmpSlug && cmpSlug !== slug && bySlug(cmpSlug)) {
+        state.cmp = cmpSlug;
+      } else if (!state.cmp || state.cmp === slug || !bySlug(state.cmp)) {
         var other = ROWS.filter(function (x) { return x.slug !== slug; })[0];
         state.cmp = other ? other.slug : null;
       }
@@ -1194,7 +1251,7 @@ PAGE_TEMPLATE = r"""<!doctype html>
       $("backdrop").classList.add("open");
       document.body.style.overflow = "hidden";
       renderDrawer();
-      if (location.hash !== "#model=" + encodeURIComponent(slug)) history.replaceState(null, "", "#model=" + encodeURIComponent(slug));
+      syncDrawerHash();
       $("drawer-close").focus();
     }
     function closeDrawer() {
@@ -1217,6 +1274,13 @@ PAGE_TEMPLATE = r"""<!doctype html>
       $("d-title").textContent = r.model;
       $("d-sub").innerHTML = "<span>" + esc(r.provider) + "</span>" + tierBadge(r.tier) + accessBadge(r.access) +
         (eng ? '<span class="badge b-eng">' + esc(eng) + "</span>" : "") + '<span class="badge b-run">' + esc(String(r.runner || "").toUpperCase()) + " runner</span>";
+      var dx = $("d-share-x");
+      if (dx) {
+        dx.href = xIntentUrl(modelShareText(r), shareBaseUrl() + modelHash(r.slug));
+        dx.innerHTML = xBtnInner("Share");
+        dx.title = "Share " + r.model + " scorecard on X";
+        dx.setAttribute("aria-label", "Share " + r.model + " scorecard on X");
+      }
       $("d-kpis").innerHTML =
         '<div class="kpi-box"><div class="kpi-lbl">Rank</div><div class="kb-v">#' + r.rank + '</div><div class="kb-s">of ' + ROWS.length + "</div></div>" +
         '<div class="kpi-box"><div class="kpi-lbl">Quality</div><div class="kb-v">' + fmt(r.quality_pct) + '%</div><div class="kb-s">' +
@@ -1297,8 +1361,12 @@ PAGE_TEMPLATE = r"""<!doctype html>
           h += '<p class="note">Compare needs at least two rows on the leaderboard.</p>';
         } else {
           var b = bySlug(state.cmp) || others[0];
+          state.cmp = b.slug;
+          var cmpHref = xIntentUrl(compareShareText(r, b), shareBaseUrl() + modelHash(r.slug, b.slug));
           h += '<div class="cmp-pick"><label class="ctl-label" for="cmp-sel">Compare with</label><select class="filter-select" id="cmp-sel">' +
-            others.map(function (x) { return '<option value="' + esc(x.slug) + '"' + (x.slug === b.slug ? " selected" : "") + ">#" + x.rank + " " + esc(x.model) + "</option>"; }).join("") + "</select></div>";
+            others.map(function (x) { return '<option value="' + esc(x.slug) + '"' + (x.slug === b.slug ? " selected" : "") + ">#" + x.rank + " " + esc(x.model) + "</option>"; }).join("") +
+            '</select><a class="x-share x-quiet" href="' + esc(cmpHref) + '" target="_blank" rel="noopener noreferrer" title="Share this comparison on X" aria-label="Share this comparison on X">' +
+            xBtnInner("Share comparison") + "</a></div>";
           h += '<div class="cmp-head"><span>Metric</span><span class="cmp-name">' + esc(r.model) + '</span><span class="cmp-name">' + esc(b.model) + '</span><span style="text-align:right">Delta</span></div>';
           var line = function (label, va, vb, digits, unit) {
             var dd = num(va) && num(vb) ? va - vb : null;
@@ -1326,7 +1394,7 @@ PAGE_TEMPLATE = r"""<!doctype html>
       }
       body.innerHTML = h;
       var sel = $("cmp-sel");
-      if (sel) sel.addEventListener("change", function () { state.cmp = sel.value; renderDrawer(); });
+      if (sel) sel.addEventListener("change", function () { state.cmp = sel.value; renderDrawer(); syncDrawerHash(); });
     }
 
     /* ---------- Wiring ---------- */
@@ -1391,7 +1459,7 @@ PAGE_TEMPLATE = r"""<!doctype html>
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeDrawer(); hideTip(true); } });
     document.querySelector(".drawer-tabs").addEventListener("click", function (e) {
       var b = e.target.closest(".dtab"); if (!b) return;
-      state.tab = b.getAttribute("data-dtab"); renderDrawer();
+      state.tab = b.getAttribute("data-dtab"); renderDrawer(); syncDrawerHash();
     });
     document.addEventListener("click", function (e) {
       var b = e.target.closest(".copy-btn"); if (!b) return;
@@ -1404,9 +1472,14 @@ PAGE_TEMPLATE = r"""<!doctype html>
     window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (state.view !== "table") renderChart(filtered()); }, 120); });
     wireChart();
     renderKpis();
+    updateBoardShare();
     render();
-    var m = /^#model=(.+)$/.exec(location.hash);
-    if (m && bySlug(decodeURIComponent(m[1]))) openDrawer(decodeURIComponent(m[1]));
+    var hm = /^#model=([^&]+)(?:&compare=([^&]+))?$/.exec(location.hash);
+    if (hm) {
+      var mSlug = decodeURIComponent(hm[1]);
+      var cSlug = hm[2] ? decodeURIComponent(hm[2]) : null;
+      if (bySlug(mSlug)) openDrawer(mSlug, cSlug ? "compare" : null, cSlug);
+    }
   })();
   </script>
 </body>
