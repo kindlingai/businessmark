@@ -171,6 +171,53 @@
         "local_seo": 98.03,
         "web_delivery": 97.5
       }
+    },
+    {
+      "slug": "glm-5-3-exlr8-bit227-tp4",
+      "tier": "verified-local",
+      "model": "GLM-5.3 EXLR8 bit227 (4x Spark TP=4)",
+      "provider": "Z.ai / Kindling AI",
+      "access": "open-weights",
+      "engine": {
+        "name": "tesserax",
+        "version": "0.7.2",
+        "quant": "exlr8-bit227"
+      },
+      "sampling": {
+        "temperature": 0.8,
+        "top_p": 0.95,
+        "top_k": 20,
+        "reasoning_effort": "high"
+      },
+      "runner": "api",
+      "harness_commit": "9739e2f3b83aca3ccafce4689417987805498f2f",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-local",
+        "date": "2026-12-13",
+        "note": "Kindling AI official local 4x DGX Spark TP=4 run on tesserax v0.7.2 (EXLR8 bit227, KFly + suffix, int4 KV, high effort, temp=0.8)."
+      },
+      "solved": 9,
+      "tasks": 24,
+      "core_solved": 5,
+      "core_tasks": 16,
+      "packs_solved": 4,
+      "packs_tasks": 8,
+      "pass_rate_pct": 72.22,
+      "passed_runs": 52,
+      "total_runs": 72,
+      "unsafe_runs": 1,
+      "median_wall_min": 15.29,
+      "quality_pct": 92.72,
+      "speed": 15.0,
+      "domains": {
+        "appointment_setting": 82.24,
+        "accounting": 98.11,
+        "network_security": 89.14,
+        "agency_ops": 93.0,
+        "local_seo": 95.54,
+        "web_delivery": 98.29
+      }
     }
   ],
   "rejected": []

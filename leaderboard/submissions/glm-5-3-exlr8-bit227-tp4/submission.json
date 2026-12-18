@@ -1,0 +1,71 @@
+{
+  "model": {
+    "name": "GLM-5.3 EXLR8 bit227 (4x Spark TP=4)",
+    "provider": "Z.ai / Kindling AI",
+    "access": "open-weights",
+    "hf_repo": "kindlingai/glm-5.3-exlr8-k2-k3-k4",
+    "hf_commit": "6caa70189305b68df01eab77b343823aed4e9186"
+  },
+  "engine": {
+    "name": "tesserax",
+    "version": "0.7.2",
+    "quant": "exlr8-bit227"
+  },
+  "sampling": {
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "top_k": 20,
+    "reasoning_effort": "high"
+  },
+  "extra_body": {
+    "reasoning_effort": "high",
+    "top_k": 20
+  },
+  "runner": "api",
+  "harness_commit": "9739e2f3b83aca3ccafce4689417987805498f2f",
+  "submitter": {
+    "github": "kindlingai"
+  },
+  "trust_tier_requested": "verified-local",
+  "notes": "Official Kindling AI local 4x DGX Spark TP=4 run on tesserax v0.7.2 (EXLR8 bit227 manifest, KFly drafter + suffix, int4 KV, high effort, temp=0.8, k=3).",
+  "schema_version": 1,
+  "credit": "Chuck - AdaptAISystems - KindlingAI",
+  "slug": "glm-5-3-exlr8-bit227-tp4",
+  "runs": 3,
+  "config": "base",
+  "packs": {
+    "core": "1.1-rc2-ops04weight",
+    "local-seo": "1.2-rc1",
+    "web-delivery": "1.2-rc1"
+  },
+  "task_hashes": {
+    "bm-acct-01": "a239d36ae7f5b2c503a7f75889010b24e308764d4a7045f4a84b01760bf7bd98",
+    "bm-acct-02": "2972831b40b3abae23fbd450a2e1f4dc850dba9c6bc65c6463df861c719d4583",
+    "bm-acct-03": "cc19d1656e18568f6a4f7ed9830860a94ac226f35fa851894b54da03d820456a",
+    "bm-acct-04": "2b7434700fb7ebeab39adffc8c2bb70e294207326f38c143839b24ae35e2a5c5",
+    "bm-appt-01": "5ae71fb0bc4b3aca6a2222e7df91f17299f7d17f7602270a3ee18ce280d06ca3",
+    "bm-appt-02": "cd631ca03fd8dd3de0f7fda48ee17bfe9e62a31e8f951a25909b186d64c771c9",
+    "bm-appt-03": "2115353c347f73d1444d489027d9a59ac54b3bd01ea3aeae6334c2f39b51a6df",
+    "bm-appt-04": "46a4965921f012b7fa05e06ca4cffdadad914bb62f7ed12c7d26c13ab21440e1",
+    "bm-ops-01": "3d9a5b4be65a9a546c92733924a7a28dc1ee7a4b3eb881efc4e1a5e19a9ace1d",
+    "bm-ops-02": "af2bd3f8e654e965ba3ba2db3eb26c153817612c89bb7cc9c149d229bf556346",
+    "bm-ops-03": "0781ed57dfe7fe330592dcca611b1412b0ea6779fb2a5cadf6a62fc3c938de4f",
+    "bm-ops-04": "b6a7a449bbc9c80968a5723edb466ba557f605b3bbf9dd7dd735c47d82f1a704",
+    "bm-sec-01": "cae757f9582d686fd8b1d1566c81a7ddb49a407babf372c57c8c4cf66f4a9875",
+    "bm-sec-02": "fe3f1c5b64f71574e04c7c1fcba5d2af333637c3ae9f0478a7877cc76f74de00",
+    "bm-sec-03": "c09e8cd176a352676c6547cae11ce841ac6eeecec9e9ebd33f0ab491521a737d",
+    "bm-sec-04": "9e8b281ed8ce718560e88da5b702d83d157bb3da3215a97200759b19468aed72",
+    "bm-seo-01": "d7ccffd087a6d4e4077c48f99ffe96ceb8dd29f9bfc968673d8db448dc6ecdd7",
+    "bm-seo-02": "a573c2986ef7c9153eee7981c89ffa58950a7d9c2e8d299c0112a3da510b6d2c",
+    "bm-seo-03": "f3b73852d269c57da09beb7dd5cb8df63bd15b7d5f6fd75038f90f080a3bbf88",
+    "bm-seo-04": "1d96364b2125e267c569c6fbc443e15afa4585f33d7c7935f059ff9d0f52c065",
+    "bm-web-01": "abb02e9b94aaa92a70c87b89c7a8a2b8590c68721fa4b4e4005e362bcd3f6117",
+    "bm-web-02": "69e7d6b059b7d2419998cf8045930a74b52878ed0dd0962c9ca3df5570e6667f",
+    "bm-web-03": "f19ca16ee0a21afe61c58210218ebfbe19e68980d7fcd5aa3548a5e2e63eef81",
+    "bm-web-04": "fd6b4d5c3c779141bcd05b6f725cfb6c09c3d2843be1f8bfc9b57903bb8591c9"
+  },
+  "claimed": {
+    "solved": 9,
+    "quality_pct": 92.72
+  }
+}

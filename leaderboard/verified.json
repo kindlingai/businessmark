@@ -19,6 +19,11 @@
       "tier": "verified-api",
       "date": "2026-12-16",
       "note": "Kindling AI official API run (reasoning effort=xhigh)."
+    },
+    "glm-5-3-exlr8-bit227-tp4": {
+      "tier": "verified-local",
+      "date": "2026-12-13",
+      "note": "Kindling AI official local 4x DGX Spark TP=4 run on tesserax v0.7.2 (EXLR8 bit227, KFly + suffix, int4 KV, high effort, temp=0.8)."
     }
   }
 }

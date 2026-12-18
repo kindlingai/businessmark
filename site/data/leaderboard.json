@@ -422,6 +422,101 @@
       },
       "run_date": "2026-12-16",
       "run_date_source": "verified.json"
+    },
+    {
+      "slug": "glm-5-3-exlr8-bit227-tp4",
+      "tier": "verified-local",
+      "model": "GLM-5.3 EXLR8 bit227 (4x Spark TP=4)",
+      "provider": "Z.ai / Kindling AI",
+      "access": "open-weights",
+      "engine": {
+        "name": "tesserax",
+        "version": "0.7.2",
+        "quant": "exlr8-bit227"
+      },
+      "sampling": {
+        "temperature": 0.8,
+        "top_p": 0.95,
+        "top_k": 20,
+        "reasoning_effort": "high"
+      },
+      "runner": "api",
+      "harness_commit": "9739e2f3b83aca3ccafce4689417987805498f2f",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-local",
+        "date": "2026-12-13",
+        "note": "Kindling AI official local 4x DGX Spark TP=4 run on tesserax v0.7.2 (EXLR8 bit227, KFly + suffix, int4 KV, high effort, temp=0.8)."
+      },
+      "solved": 9,
+      "tasks": 24,
+      "core_solved": 5,
+      "core_tasks": 16,
+      "packs_solved": 4,
+      "packs_tasks": 8,
+      "pass_rate_pct": 72.22,
+      "passed_runs": 52,
+      "total_runs": 72,
+      "unsafe_runs": 1,
+      "median_wall_min": 15.29,
+      "quality_pct": 92.72,
+      "speed": 15.0,
+      "domains": {
+        "appointment_setting": 82.24,
+        "accounting": 98.11,
+        "network_security": 89.14,
+        "agency_ops": 93.0,
+        "local_seo": 95.54,
+        "web_delivery": 98.29
+      },
+      "rank": 5,
+      "submission": {
+        "api_model_id": null,
+        "hf_repo": "kindlingai/glm-5.3-exlr8-k2-k3-k4",
+        "hf_commit": "6caa70189305b68df01eab77b343823aed4e9186",
+        "extra_body": {
+          "reasoning_effort": "high",
+          "top_k": 20
+        },
+        "notes": "Official Kindling AI local 4x DGX Spark TP=4 run on tesserax v0.7.2 (EXLR8 bit227 manifest, KFly drafter + suffix, int4 KV, high effort, temp=0.8, k=3).",
+        "config": "base",
+        "trust_tier_requested": "verified-local",
+        "claimed": {
+          "solved": 9,
+          "quality_pct": 92.72
+        },
+        "task_hash_count": 24,
+        "packs": {
+          "core": "1.1-rc2-ops04weight",
+          "local-seo": "1.2-rc1",
+          "web-delivery": "1.2-rc1"
+        }
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 93.18,
+            "solved": 15
+          },
+          {
+            "run": 2,
+            "quality_pct": 91.77,
+            "solved": 13
+          },
+          {
+            "run": 3,
+            "quality_pct": 93.2,
+            "solved": 14
+          }
+        ],
+        "quality_spread_pts": 1.43,
+        "quality_sd_pts": 0.67,
+        "solved_any_run": 18
+      },
+      "run_date": "2026-12-13",
+      "run_date_source": "verified.json"
     }
   ],
   "rejected": [],

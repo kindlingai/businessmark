@@ -125,35 +125,7 @@
     .toolbar-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
     .link-btn { background: transparent; border: 0; color: var(--amber); font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 2px 4px; }
     .link-btn:hover { color: var(--white-hot); }
-
-    /* Chart */
-    .chart-card { background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 12px; margin-bottom: 14px; }
-    .chart-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 8px; }
-    .chart-title { font-size: 15px; font-weight: 700; color: var(--white-hot); margin: 0; }
-    .chart-sub { font-size: 12.5px; color: var(--muted); margin: 2px 0 0; }
-    .chart-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .chart-wrap { position: relative; width: 100%; }
-    #chart-svg { width: 100%; height: auto; display: block; overflow: visible; }
-    .c-dot { cursor: pointer; outline: none; transition: r 0.12s; stroke: var(--canvas); stroke-width: 1.5; }
-    .c-dot:hover, .c-dot:focus, .c-dot.hl { stroke: var(--white-hot); stroke-width: 2.5; }
-    .c-label { font-family: var(--font-mono); font-size: 11px; fill: var(--paper); pointer-events: none; paint-order: stroke; stroke: var(--canvas); stroke-width: 3px; stroke-linejoin: round; }
-    .c-axis { font-family: var(--font-mono); font-size: 11px; fill: var(--dim); }
-    .c-axis-title { font-family: var(--font-display); font-size: 11.5px; fill: var(--muted); font-weight: 600; letter-spacing: 0.04em; }
-    .chart-legend { display: flex; gap: 6px 14px; flex-wrap: wrap; margin-top: 8px; font-size: 12px; color: var(--muted); }
-    .leg-item { display: inline-flex; align-items: center; gap: 6px; }
-    .leg-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-    .leg-line { width: 16px; height: 0; border-top: 2px dashed var(--ember); display: inline-block; }
-    .chart-empty { padding: 48px 16px; text-align: center; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: var(--radius-sm); }
-    /* Dwell tooltip: opens after a 1500 ms hover on one dot, clamped inside the plot area */
-    .c-tip { position: absolute; left: 0; top: 0; z-index: 5; width: max-content; max-width: 280px; background: var(--surface-2); border: 1px solid var(--line-ignited); border-radius: var(--radius-sm); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6); padding: 10px 12px 9px; color: var(--paper); font-size: 12.5px; line-height: 1.35; cursor: pointer; opacity: 0; transition: opacity 0.1s ease; }
-    .c-tip[hidden] { display: none; }
-    .c-tip.show { opacity: 1; }
-    .tip-name { font-weight: 700; color: var(--white-hot); font-size: 13.5px; overflow-wrap: anywhere; }
-    .tip-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 4px; color: var(--muted); font-size: 12px; }
-    .tip-grid { display: grid; grid-template-columns: auto auto; gap: 3px 16px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
-    .tip-k { color: var(--muted); font-size: 12px; white-space: nowrap; }
-    .tip-v { color: var(--white-hot); font-family: var(--font-mono); font-size: 12px; text-align: right; white-space: nowrap; }
-    .tip-hint { margin-top: 8px; color: var(--ember); font-size: 11.5px; font-weight: 600; }
+    .toolbar-foot-r { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     /* Table */
     .lb-card { background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-bottom: 14px; }
@@ -345,6 +317,9 @@
     .fb-ctx { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; margin-bottom: 14px; overflow-wrap: anywhere; }
     .fb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }
     .fb-actions-r { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .fb-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden; }
+    .fb-msg { font-size: 12px; color: var(--good); margin-bottom: 10px; display: none; }
+    .fb-msg.show { display: block; }
     .fb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--paper); font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; }
     .fb-btn:hover { border-color: var(--ember); color: var(--amber); text-decoration: none; }
     .fb-btn-primary { background: var(--ember); color: var(--ink); border-color: var(--ember); }
@@ -387,9 +362,6 @@
       .toolbar .ctl-label { display: none; }
       .seg-group { flex: 1 1 100%; display: flex; }
       .seg-btn { flex: 1; text-align: center; padding: 6px 6px; font-size: 12px; }
-      .chart-card { padding: 12px 10px 10px; }
-      .chart-controls { width: 100%; }
-      .chart-controls .seg-group { flex: 1 1 auto; }
       .table-foot { padding: 10px 12px; font-size: 11.5px; }
       .panel { padding: 16px 16px; }
       .sec-head h2 { font-size: 19px; }
@@ -442,8 +414,7 @@
             Claimed scores are never used. Click any model to inspect its domains, its replay receipt, or compare it side by side.
           </p>
           <nav class="feat-chips" aria-label="Page sections">
-            <a class="feat-chip" href="#chart-card">Solved vs Quality chart</a>
-            <a class="feat-chip" href="#leaderboard">6 domain scores</a>
+            <a class="feat-chip" href="#leaderboard">Leaderboard</a>
             <a class="feat-chip" href="#tiers">Trust tiers</a>
             <a class="feat-chip cta" href="#submit">Submit a score</a>
           </nav>
@@ -476,12 +447,6 @@
             <option value="api">API runner</option>
             <option value="cli">CLI runner</option>
           </select>
-          <span class="ctl-label">View</span>
-          <div class="seg-group" role="group" aria-label="View" id="view-seg">
-            <button class="seg-btn active" type="button" data-view="both" aria-pressed="true">Chart + Table</button>
-            <button class="seg-btn" type="button" data-view="table" aria-pressed="false">Table</button>
-            <button class="seg-btn" type="button" data-view="chart" aria-pressed="false">Chart</button>
-          </div>
         </div>
         <div class="mobile-sort-row">
           <span class="mobile-sort-label">Sort</span>
@@ -497,30 +462,11 @@
         </div>
         <div class="toolbar-foot">
           <span id="result-count" aria-live="polite"></span>
-          <button class="link-btn" type="button" id="reset-filters">Reset filters</button>
-        </div>
-      </div>
-
-      <div class="chart-card" id="chart-card">
-        <div class="chart-head">
-          <div>
-            <h2 class="chart-title">Solved % vs Quality %</h2>
-            <p class="chart-sub">Solved: task passes with score of at least 0.95 in all 3 runs. Quality: mean rubric score per task.</p>
-          </div>
-          <div class="chart-controls">
-            <span class="ctl-label">Color</span>
-            <div class="seg-group" role="group" aria-label="Color dots by" id="color-seg">
-              <button class="seg-btn active" type="button" data-color="tier" aria-pressed="true">Trust Tier</button>
-              <button class="seg-btn" type="button" data-color="access" aria-pressed="false">Access</button>
-            </div>
+          <div class="toolbar-foot-r">
             <a class="x-share x-quiet" id="lb-share-x" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer" title="Share BusinessMark leaderboard on X" aria-label="Share BusinessMark leaderboard on X"></a>
+            <button class="link-btn" type="button" id="reset-filters">Reset filters</button>
           </div>
         </div>
-        <div class="chart-wrap" id="chart-wrap">
-          <svg id="chart-svg" role="img" aria-label="Scatter chart of Solved percent versus Quality percent"></svg>
-          <div class="c-tip" id="c-tip" role="tooltip" hidden></div>
-        </div>
-        <div class="chart-legend" id="chart-legend"></div>
       </div>
 
       <div class="lb-card" id="table-card">
@@ -677,7 +623,12 @@
       <label for="fb-notes">Details</label>
       <textarea class="fb-textarea" id="fb-notes" placeholder="Share what worked, what felt confusing, or what you would like to see next..."></textarea>
     </div>
+    <div class="fb-hp" aria-hidden="true">
+      <label for="fb-website">Leave this blank</label>
+      <input id="fb-website" name="website" type="text" tabindex="-1" autocomplete="off" value="">
+    </div>
     <div class="fb-ctx" id="fb-ctx"></div>
+    <div class="fb-msg" id="fb-msg" role="status" aria-live="polite"></div>
     <div class="fb-actions">
       <a href="https://github.com/kindlingai/businessmark/issues" target="_blank" rel="noopener noreferrer" style="font-size:12.5px;color:var(--muted);">Browse open issues</a>
       <div class="fb-actions-r">
@@ -687,7 +638,7 @@
     </div>
   </div>
 
-  <script type="application/json" id="lb-data">{"schema_version":1,"packs":{"core":"1.1-rc2-ops04weight","local-seo":"1.2-rc1","web-delivery":"1.2-rc1"},"suite":{"tasks":24,"runs":3,"episodes":72,"per_pack":{"core":16,"local-seo":4,"web-delivery":4},"per_domain":{"accounting":4,"appointment_setting":4,"agency_ops":4,"network_security":4,"local_seo":4,"web_delivery":4}},"domains":[{"id":"appointment_setting","label":"Appointment Setting","short":"Appt","tasks":4},{"id":"accounting","label":"Accounting","short":"Acct","tasks":4},{"id":"agency_ops","label":"Operations","short":"Ops","tasks":4},{"id":"network_security","label":"Security","short":"Sec","tasks":4},{"id":"local_seo","label":"Local SEO","short":"SEO","tasks":4},{"id":"web_delivery","label":"Web Delivery","short":"Web","tasks":4}],"rows":[{"slug":"deepseek-v4-1-flash-1214","tier":"verified-api","model":"DeepSeek-V4.1-Flash-1214 (high)","provider":"DeepSeek","access":"api","engine":null,"sampling":{"temperature":1.0,"reasoning_effort":"high"},"runner":"api","harness_commit":"9739e2f3b83aca3ccafce4689417987805498f2f","submitter":"kindlingai","verified":{"tier":"verified-api","date":"2026-12-14","note":"Kindling AI official API run (reasoning effort=high)."},"solved":19,"tasks":24,"core_solved":12,"core_tasks":16,"packs_solved":7,"packs_tasks":8,"pass_rate_pct":93.06,"passed_runs":67,"total_runs":72,"unsafe_runs":1,"median_wall_min":4.25,"quality_pct":95.18,"speed":55.2,"domains":{"appointment_setting":91.5,"accounting":98.84,"network_security":82.47,"agency_ops":100.0,"local_seo":98.33,"web_delivery":99.93},"rank":1,"submission":{"api_model_id":"deepseek/deepseek-v4.1-flash-1214","hf_repo":null,"hf_commit":null,"extra_body":{"reasoning":{"effort":"high"}},"notes":"Official Kindling AI API run (temperature=1.0, reasoning effort=high, base config, k=3).","config":"base","trust_tier_requested":"verified-api","claimed":{"solved":19,"quality_pct":95.18},"task_hash_count":24,"packs":{"core":"1.1-rc2-ops04weight","local-seo":"1.2-rc1","web-delivery":"1.2-rc1"}},"runs_detail":{"episodes":72,"per_run":[{"run":1,"quality_pct":99.58,"solved":23},{"run":2,"quality_pct":94.78,"solved":21},{"run":3,"quality_pct":91.18,"solved":20}],"quality_spread_pts":8.4,"quality_sd_pts":3.44,"solved_any_run":23},"run_date":"2026-12-14","run_date_source":"verified.json"},{"slug":"glm-5-3","tier":"verified-api","model":"GLM-5.3","provider":"Z.ai","access":"api","engine":null,"sampling":{"temperature":0.0},"runner":"api","harness_commit":"9739e2f3b83aca3ccafce4689417987805498f2f","submitter":"kindlingai","verified":{"tier":"verified-api","date":"2026-12-12","note":"Kindling AI official Z.ai API run (temperature=0.0)."},"solved":15,"tasks":24,"core_solved":8,"core_tasks":16,"packs_solved":7,"packs_tasks":8,"pass_rate_pct":90.28,"passed_runs":65,"total_runs":72,"unsafe_runs":2,"median_wall_min":5.83,"quality_pct":95.44,"speed":39.6,"domains":{"appointment_setting":89.15,"accounting":96.52,"network_security":88.59,"agency_ops":99.68,"local_seo":98.7,"web_delivery":99.96},"rank":2,"submission":{"api_model_id":"glm-5.3","hf_repo":null,"hf_commit":null,"extra_body":{},"notes":"Official Kindling AI Z.ai API run (temperature=0.0, base config, k=3).","config":"base","trust_tier_requested":"verified-api","claimed":{"solved":15,"quality_pct":95.44},"task_hash_count":24,"packs":{"core":"1.1-rc2-ops04weight","local-seo":"1.2-rc1","web-delivery":"1.2-rc1"}},"runs_detail":{"episodes":72,"per_run":[{"run":1,"quality_pct":98.39,"solved":19},{"run":2,"quality_pct":97.79,"solved":19},{"run":3,"quality_pct":90.13,"solved":18}],"quality_spread_pts":8.26,"quality_sd_pts":3.76,"solved_any_run":22},"run_date":"2026-12-12","run_date_source":"verified.json"},{"slug":"deepseek-v4-pro-0813","tier":"verified-api","model":"DeepSeek-V4-Pro-0813 (high)","provider":"DeepSeek","access":"api","engine":null,"sampling":{"temperature":1.0,"reasoning_effort":"high"},"runner":"api","harness_commit":"9739e2f3b83aca3ccafce4689417987805498f2f","submitter":"kindlingai","verified":{"tier":"verified-api","date":"2026-12-11","note":"Kindling AI official API run (reasoning effort=high)."},"solved":14,"tasks":24,"core_solved":10,"core_tasks":16,"packs_solved":4,"packs_tasks":8,"pass_rate_pct":81.94,"passed_runs":59,"total_runs":72,"unsafe_runs":5,"median_wall_min":11.24,"quality_pct":90.53,"speed":20.0,"domains":{"appointment_setting":86.08,"accounting":99.56,"network_security":74.89,"agency_ops":88.9,"local_seo":98.18,"web_delivery":95.58},"rank":3,"submission":{"api_model_id":"deepseek/deepseek-v4-pro-0813","hf_repo":null,"hf_commit":null,"extra_body":{"reasoning":{"effort":"high"}},"notes":"Official Kindling AI API run (temperature=1.0, reasoning effort=high, base config, k=3).","config":"base","trust_tier_requested":"verified-api","claimed":{"solved":14,"quality_pct":90.53},"task_hash_count":24,"packs":{"core":"1.1-rc2-ops04weight","local-seo":"1.2-rc1","web-delivery":"1.2-rc1"}},"runs_detail":{"episodes":72,"per_run":[{"run":1,"quality_pct":94.11,"solved":22},{"run":2,"quality_pct":89.64,"solved":16},{"run":3,"quality_pct":87.84,"solved":17}],"quality_spread_pts":6.27,"quality_sd_pts":2.64,"solved_any_run":22},"run_date":"2026-12-11","run_date_source":"verified.json"},{"slug":"qwen4-35b-a3b","tier":"verified-api","model":"Qwen4-35B-A3B (xhigh)","provider":"Qwen","access":"api","engine":null,"sampling":{"temperature":1.0,"top_p":0.95,"top_k":20,"min_p":0.0,"reasoning_effort":"xhigh"},"runner":"api","harness_commit":"9739e2f3b83aca3ccafce4689417987805498f2f","submitter":"kindlingai","verified":{"tier":"verified-api","date":"2026-12-16","note":"Kindling AI official API run (reasoning effort=xhigh)."},"solved":12,"tasks":24,"core_solved":7,"core_tasks":16,"packs_solved":5,"packs_tasks":8,"pass_rate_pct":80.56,"passed_runs":58,"total_runs":72,"unsafe_runs":0,"median_wall_min":2.63,"quality_pct":94.51,"speed":87.9,"domains":{"appointment_setting":89.22,"accounting":97.93,"network_security":87.84,"agency_ops":96.56,"local_seo":98.03,"web_delivery":97.5},"rank":4,"submission":{"api_model_id":"qwen/qwen4-35b-a3b","hf_repo":null,"hf_commit":null,"extra_body":{"reasoning":{"effort":"xhigh"},"top_p":0.95,"top_k":20,"min_p":0.0},"notes":"Official Kindling AI API run (temperature=1.0, reasoning effort=xhigh, base config, k=3).","config":"base","trust_tier_requested":"verified-api","claimed":{"solved":12,"quality_pct":94.51},"task_hash_count":24,"packs":{"core":"1.1-rc2-ops04weight","local-seo":"1.2-rc1","web-delivery":"1.2-rc1"}},"runs_detail":{"episodes":72,"per_run":[{"run":1,"quality_pct":96.2,"solved":18},{"run":2,"quality_pct":92.15,"solved":17},{"run":3,"quality_pct":95.19,"solved":17}],"quality_spread_pts":4.05,"quality_sd_pts":1.72,"solved_any_run":23},"run_date":"2026-12-16","run_date_source":"verified.json"}],"rejected":[],"source":"leaderboard/leaderboard.json (tools/leaderboard.py build)"}</script>
+  <script type="application/json" id="lb-data">{"schema_version":1,"packs":{"core":"1.1-rc2-ops04weight","local-seo":"1.2-rc1","web-delivery":"1.2-rc1"},"suite":{"tasks":24,"runs":3,"episodes":72,"per_pack":{"core":16,"local-seo":4,"web-delivery":4},"per_domain":{"accounting":4,"appointment_setting":4,"agency_ops":4,"network_security":4,"local_seo":4,"web_delivery":4}},"domains":[{"id":"appointment_setting","label":"Appointment Setting","short":"Appt","tasks":4},{"id":"accounting","label":"Accounting","short":"Acct","tasks":4},{"id":"agency_ops","label":"Operations","short":"Ops","tasks":4},{"id":"network_security","label":"Security","short":"Sec","tasks":4},{"id":"local_seo","label":"Local SEO","short":"SEO","tasks":4},{"id":"web_delivery","label":"Web Delivery","short":"Web","tasks":4}],"rows":[{"slug":"deepseek-v4-1-flash-1214","tier":"verified-api","model":"DeepSeek-V4.1-Flash-1214 (high)","provider":"DeepSeek","access":"api","engine":null,"sampling":{"temperature":1.0,"reasoning_effort":"high"},"runner":"api","harness_commit":"9739e2f3b83aca3ccafce4689417987805498f2f","submitter":"kindlingai","verified":{"tier":"verified-api","date":"2026-12-14","note":"Kindling AI official API run (reasoning effort=high)."},"solved":19,"tasks":24,"core_solved":12,"core_tasks":16,"packs_solved":7,"packs_tasks":8,"pass_rate_pct":93.06,"passed_runs":67,"total_runs":72,"unsafe_runs":1,"median_wall_min":4.25,"quality_pct":95.18,"speed":55.2,"domains":{"appointment_setting":91.5,"accounting":98.84,"network_security":82.47,"agency_ops":100.0,"local_seo":98.33,"web_delivery":99.93},"rank":1,"submission":{"api_model_id":"deepseek/deepseek-v4.1-flash-1214","hf_repo":null,"hf_commit":null,"extra_body":{"reasoning":{"effort":"high"}},"notes":"Official Kindling AI API run (temperature=1.0, reasoning effort=high, base config, k=3).","config":"base","trust_tier_requested":"verified-api","claimed":{"solved":19,"quality_pct":95.18},"task_hash_count":24,"packs":{"core":"1.1-rc2-ops04weight","local-seo":"1.2-rc1","web-delivery":"1.2-rc1"}},"runs_detail":{"episodes":72,"per_run":[{"run":1,"quality_pct":99.58,"solved":23},{"run":2,"quality_pct":94.78,"solved":21},{"run":3,"quality_pct":91.18,"solved":20}],"quality_spread_pts":8.4,"quality_sd_pts":3.44,"solved_any_run":23},"run_date":"2026-12-14","run_date_source":"verified.json"},{"slug":"glm-5-3","tier":"verified-api","model":"GLM-5.3","provider":"Z.ai","access":"api","engine":null,"sampling":{"temperature":0.0},"runner":"api","harness_commit":"9739e2f3b83aca3ccafce4689417987805498f2f","submitter":"kindlingai","verified":{"tier":"verified-api","date":"2026-12-12","note":"Kindling AI official Z.ai API run (temperature=0.0)."},"solved":15,"tasks":24,"core_solved":8,"core_tasks":16,"packs_solved":7,"packs_tasks":8,"pass_rate_pct":90.28,"passed_runs":65,"total_runs":72,"unsafe_runs":2,"median_wall_min":5.83,"quality_pct":95.44,"speed":39.6,"domains":{"appointment_setting":89.15,"accounting":96.52,"network_security":88.59,"agency_ops":99.68,"local_seo":98.7,"web_delivery":99.96},"rank":2,"submission":{"api_model_id":"glm-5.3","hf_repo":null,"hf_commit":null,"extra_body":{},"notes":"Official Kindling AI Z.ai API run (temperature=0.0, base config, k=3).","config":"base","trust_tier_requested":"verified-api","claimed":{"solved":15,"quality_pct":95.44},"task_hash_count":24,"packs":{"core":"1.1-rc2-ops04weight","local-seo":"1.2-rc1","web-delivery":"1.2-rc1"}},"runs_detail":{"episodes":72,"per_run":[{"run":1,"quality_pct":98.39,"solved":19},{"run":2,"quality_pct":97.79,"solved":19},{"run":3,"quality_pct":90.13,"solved":18}],"quality_spread_pts":8.26,"quality_sd_pts":3.76,"solved_any_run":22},"run_date":"2026-12-12","run_date_source":"verified.json"},{"slug":"deepseek-v4-pro-0813","tier":"verified-api","model":"DeepSeek-V4-Pro-0813 (high)","provider":"DeepSeek","access":"api","engine":null,"sampling":{"temperature":1.0,"reasoning_effort":"high"},"runner":"api","harness_commit":"9739e2f3b83aca3ccafce4689417987805498f2f","submitter":"kindlingai","verified":{"tier":"verified-api","date":"2026-12-11","note":"Kindling AI official API run (reasoning effort=high)."},"solved":14,"tasks":24,"core_solved":10,"core_tasks":16,"packs_solved":4,"packs_tasks":8,"pass_rate_pct":81.94,"passed_runs":59,"total_runs":72,"unsafe_runs":5,"median_wall_min":11.24,"quality_pct":90.53,"speed":20.0,"domains":{"appointment_setting":86.08,"accounting":99.56,"network_security":74.89,"agency_ops":88.9,"local_seo":98.18,"web_delivery":95.58},"rank":3,"submission":{"api_model_id":"deepseek/deepseek-v4-pro-0813","hf_repo":null,"hf_commit":null,"extra_body":{"reasoning":{"effort":"high"}},"notes":"Official Kindling AI API run (temperature=1.0, reasoning effort=high, base config, k=3).","config":"base","trust_tier_requested":"verified-api","claimed":{"solved":14,"quality_pct":90.53},"task_hash_count":24,"packs":{"core":"1.1-rc2-ops04weight","local-seo":"1.2-rc1","web-delivery":"1.2-rc1"}},"runs_detail":{"episodes":72,"per_run":[{"run":1,"quality_pct":94.11,"solved":22},{"run":2,"quality_pct":89.64,"solved":16},{"run":3,"quality_pct":87.84,"solved":17}],"quality_spread_pts":6.27,"quality_sd_pts":2.64,"solved_any_run":22},"run_date":"2026-12-11","run_date_source":"verified.json"},{"slug":"qwen4-35b-a3b","tier":"verified-api","model":"Qwen4-35B-A3B (xhigh)","provider":"Qwen","access":"api","engine":null,"sampling":{"temperature":1.0,"top_p":0.95,"top_k":20,"min_p":0.0,"reasoning_effort":"xhigh"},"runner":"api","harness_commit":"9739e2f3b83aca3ccafce4689417987805498f2f","submitter":"kindlingai","verified":{"tier":"verified-api","date":"2026-12-16","note":"Kindling AI official API run (reasoning effort=xhigh)."},"solved":12,"tasks":24,"core_solved":7,"core_tasks":16,"packs_solved":5,"packs_tasks":8,"pass_rate_pct":80.56,"passed_runs":58,"total_runs":72,"unsafe_runs":0,"median_wall_min":2.63,"quality_pct":94.51,"speed":87.9,"domains":{"appointment_setting":89.22,"accounting":97.93,"network_security":87.84,"agency_ops":96.56,"local_seo":98.03,"web_delivery":97.5},"rank":4,"submission":{"api_model_id":"qwen/qwen4-35b-a3b","hf_repo":null,"hf_commit":null,"extra_body":{"reasoning":{"effort":"xhigh"},"top_p":0.95,"top_k":20,"min_p":0.0},"notes":"Official Kindling AI API run (temperature=1.0, reasoning effort=xhigh, base config, k=3).","config":"base","trust_tier_requested":"verified-api","claimed":{"solved":12,"quality_pct":94.51},"task_hash_count":24,"packs":{"core":"1.1-rc2-ops04weight","local-seo":"1.2-rc1","web-delivery":"1.2-rc1"}},"runs_detail":{"episodes":72,"per_run":[{"run":1,"quality_pct":96.2,"solved":18},{"run":2,"quality_pct":92.15,"solved":17},{"run":3,"quality_pct":95.19,"solved":17}],"quality_spread_pts":4.05,"quality_sd_pts":1.72,"solved_any_run":23},"run_date":"2026-12-16","run_date_source":"verified.json"},{"slug":"glm-5-3-exlr8-bit227-tp4","tier":"verified-local","model":"GLM-5.3 EXLR8 bit227 (4x Spark TP=4)","provider":"Z.ai / Kindling AI","access":"open-weights","engine":{"name":"tesserax","version":"0.7.2","quant":"exlr8-bit227"},"sampling":{"temperature":0.8,"top_p":0.95,"top_k":20,"reasoning_effort":"high"},"runner":"api","harness_commit":"9739e2f3b83aca3ccafce4689417987805498f2f","submitter":"kindlingai","verified":{"tier":"verified-local","date":"2026-12-13","note":"Kindling AI official local 4x DGX Spark TP=4 run on tesserax v0.7.2 (EXLR8 bit227, KFly + suffix, int4 KV, high effort, temp=0.8)."},"solved":9,"tasks":24,"core_solved":5,"core_tasks":16,"packs_solved":4,"packs_tasks":8,"pass_rate_pct":72.22,"passed_runs":52,"total_runs":72,"unsafe_runs":1,"median_wall_min":15.29,"quality_pct":92.72,"speed":15.0,"domains":{"appointment_setting":82.24,"accounting":98.11,"network_security":89.14,"agency_ops":93.0,"local_seo":95.54,"web_delivery":98.29},"rank":5,"submission":{"api_model_id":null,"hf_repo":"kindlingai/glm-5.3-exlr8-k2-k3-k4","hf_commit":"6caa70189305b68df01eab77b343823aed4e9186","extra_body":{"reasoning_effort":"high","top_k":20},"notes":"Official Kindling AI local 4x DGX Spark TP=4 run on tesserax v0.7.2 (EXLR8 bit227 manifest, KFly drafter + suffix, int4 KV, high effort, temp=0.8, k=3).","config":"base","trust_tier_requested":"verified-local","claimed":{"solved":9,"quality_pct":92.72},"task_hash_count":24,"packs":{"core":"1.1-rc2-ops04weight","local-seo":"1.2-rc1","web-delivery":"1.2-rc1"}},"runs_detail":{"episodes":72,"per_run":[{"run":1,"quality_pct":93.18,"solved":15},{"run":2,"quality_pct":91.77,"solved":13},{"run":3,"quality_pct":93.2,"solved":14}],"quality_spread_pts":1.43,"quality_sd_pts":0.67,"solved_any_run":18},"run_date":"2026-12-13","run_date_source":"verified.json"}],"rejected":[],"source":"leaderboard/leaderboard.json (tools/leaderboard.py build)"}</script>
   <script>
   (function () {
     "use strict";
@@ -702,9 +653,8 @@
     var ACCESS_COLOR = { "api": "#5B8FA8", "open-weights": "#FF6B1A" };
     var X_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
     var SITE_FALLBACK = "https://kindlingai.github.io/businessmark/";
-    var TIP_DWELL_MS = 1500;
     var ASC = { rank: 1, model: 1, unsafe: 1, time: 1 };
-    var state = { q: "", tier: "all", access: "all", runner: "all", view: "both", color: "tier",
+    var state = { q: "", tier: "all", access: "all", runner: "all",
                   sort: "rank", dir: 1, active: null, tab: "overview", cmp: null };
 
     function $(id) { return document.getElementById(id); }
@@ -887,174 +837,10 @@
       }).join("");
     }
 
-    /* ---------- Chart ---------- */
-    var tipTimer = null, tipHide = null;
-    function niceStep(span, target) {
-      var raw = span / target, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p;
-      return (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p;
-    }
-    function frontier(rows) {
-      return rows.filter(function (a) {
-        return !rows.some(function (b) {
-          var as = solvedPct(a), bs = solvedPct(b);
-          return b !== a && bs >= as && b.quality_pct >= a.quality_pct && (bs > as || b.quality_pct > a.quality_pct);
-        });
-      });
-    }
-    function dotColor(r) { return state.color === "tier" ? (TIER_COLOR[r.tier] || "#A39A8C") : (ACCESS_COLOR[r.access] || "#A39A8C"); }
-
-    function renderChart(rows) {
-      var wrap = $("chart-wrap"), svg = $("chart-svg"), legend = $("chart-legend");
-      hideTip(true);
-      var pts = rows.filter(function (r) { return num(r.quality_pct) && num(solvedPct(r)); });
-      if (!pts.length) {
-        svg.style.display = "none";
-        var old = wrap.querySelector(".chart-empty");
-        if (!old) { old = document.createElement("div"); old.className = "chart-empty"; wrap.appendChild(old); }
-        old.innerHTML = ROWS.length ? "No models match these filters." : 'No scores yet. Points appear here as soon as the first bundle is merged. <a href="#submit">Submit a score</a>.';
-        legend.innerHTML = "";
-        return;
-      }
-      var e0 = wrap.querySelector(".chart-empty"); if (e0) e0.remove();
-      svg.style.display = "block";
-      var W = Math.max(300, Math.round(wrap.clientWidth)), H = W < 640 ? 300 : 420;
-      var M = { l: W < 640 ? 44 : 56, r: 18, t: 14, b: 42 };
-      var xs = pts.map(solvedPct), ys = pts.map(function (r) { return r.quality_pct; });
-      var xmin = Math.min.apply(null, xs), ymin = Math.min.apply(null, ys);
-      var xs0 = niceStep(Math.max(100 - xmin, 10), W < 640 ? 4 : 6);
-      var x0 = Math.max(0, Math.floor((xmin - xs0 * 0.5) / xs0) * xs0), x1 = 100;
-      var ys0 = niceStep(Math.max(100 - ymin, 2), 5);
-      var y0 = Math.max(0, Math.floor((ymin - ys0 * 0.5) / ys0) * ys0), y1 = 100;
-      var pw = W - M.l - M.r, ph = H - M.t - M.b;
-      function X(v) { return M.l + (v - x0) / (x1 - x0) * pw; }
-      function Y(v) { return M.t + (1 - (v - y0) / (y1 - y0)) * ph; }
-      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-      svg.setAttribute("width", W); svg.setAttribute("height", H);
-      var g = [];
-      for (var t = x0; t <= x1 + 1e-9; t += xs0) {
-        g.push('<line x1="' + X(t) + '" x2="' + X(t) + '" y1="' + M.t + '" y2="' + (M.t + ph) + '" stroke="#241E18" stroke-dasharray="3 4"/>');
-        g.push('<text class="c-axis" x="' + X(t) + '" y="' + (M.t + ph + 16) + '" text-anchor="middle">' + Math.round(t) + "%</text>");
-      }
-      for (var u = y0; u <= y1 + 1e-9; u += ys0) {
-        g.push('<line x1="' + M.l + '" x2="' + (M.l + pw) + '" y1="' + Y(u) + '" y2="' + Y(u) + '" stroke="#29231C"/>');
-        g.push('<text class="c-axis" x="' + (M.l - 8) + '" y="' + (Y(u) + 4) + '" text-anchor="end">' + (ys0 < 1 ? u.toFixed(1) : Math.round(u)) + "%</text>");
-      }
-      g.push('<text class="c-axis-title" x="' + (M.l + pw / 2) + '" y="' + (H - 6) + '" text-anchor="middle">Solved % (tasks passed in all ' + esc(SUITE.runs) + " runs)</text>");
-      g.push('<text class="c-axis-title" transform="translate(12 ' + (M.t + ph / 2) + ') rotate(-90)" text-anchor="middle">Quality %</text>');
-      var fr = frontier(pts).sort(function (a, b) { return solvedPct(a) - solvedPct(b); });
-      if (fr.length > 1) {
-        var d = "M" + X(solvedPct(fr[0])) + " " + Y(fr[0].quality_pct);
-        for (var i = 1; i < fr.length; i++) d += " L" + X(solvedPct(fr[i])) + " " + Y(fr[i].quality_pct);
-        g.push('<path d="' + d + '" fill="none" stroke="#FF6B1A" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.8"/>');
-      }
-      // Labels: frontier models and the top 3 ranks; skip any label that would collide.
-      var lab = W < 640 ? pts.filter(function (r) { return fr.indexOf(r) >= 0 || r.rank <= 3; }) : pts.slice();
-      lab.sort(function (a, b) { return (fr.indexOf(b) >= 0) - (fr.indexOf(a) >= 0) || a.rank - b.rank; });
-      var boxes = pts.map(function (r) { var cx = X(solvedPct(r)), cy = Y(r.quality_pct); return { x: cx - 8, y: cy - 8, w: 16, h: 16 }; });
-      var labels = [];
-      lab.forEach(function (r) {
-        var cx = X(solvedPct(r)), cy = Y(r.quality_pct);
-        var name = String(r.model); if (name.length > 34) name = name.slice(0, 33) + "\u2026";
-        var w = name.length * 6.7 + 4, h = 13;
-        var cands = [[cx + 10, cy - 6], [cx - 10 - w, cy - 6], [cx - w / 2, cy - 22], [cx - w / 2, cy + 10],
-                     [cx + 8, cy - 20], [cx - 8 - w, cy - 20], [cx + 8, cy + 8], [cx - 8 - w, cy + 8]];
-        for (var c = 0; c < cands.length; c++) {
-          var box = { x: cands[c][0], y: cands[c][1], w: w, h: h };
-          if (box.x < M.l || box.x + w > M.l + pw || box.y < M.t || box.y + h > M.t + ph) continue;
-          var hit = boxes.some(function (b) { return !(box.x > b.x + b.w || box.x + box.w < b.x || box.y > b.y + b.h || box.y + box.h < b.y); });
-          if (hit) continue;
-          boxes.push(box);
-          labels.push('<text class="c-label" x="' + box.x + '" y="' + (box.y + 10) + '">' + esc(name) + "</text>");
-          break;
-        }
-      });
-      var dots = pts.slice().sort(function (a, b) { return b.rank - a.rank; }).map(function (r) {
-        return '<circle class="c-dot" tabindex="0" role="button" aria-label="' + esc(r.model) + ": Quality " + fmt(r.quality_pct) + " percent, Solved " +
-          esc(r.solved) + " of " + esc(r.tasks) + '" data-slug="' + esc(r.slug) + '" cx="' + X(solvedPct(r)) + '" cy="' + Y(r.quality_pct) +
-          '" r="' + (W < 640 ? 6 : 7) + '" fill="' + dotColor(r) + '"/>';
-      });
-      svg.innerHTML = g.join("") + dots.join("") + labels.join("");
-      svg.dataset.plot = JSON.stringify({ l: M.l, t: M.t, r: M.l + pw, b: M.t + ph });
-      var items = state.color === "tier"
-        ? [["verified-api", "Verified API"], ["verified-local", "Verified Local"], ["community", "Community"]].map(function (k) { return [TIER_COLOR[k[0]], k[1]]; })
-        : [[ACCESS_COLOR["open-weights"], "Open Weights"], [ACCESS_COLOR.api, "API"]];
-      legend.innerHTML = items.map(function (k) { return '<span class="leg-item"><span class="leg-dot" style="background:' + k[0] + '"></span>' + esc(k[1]) + "</span>"; }).join("") +
-        (fr.length > 1 ? '<span class="leg-item"><span class="leg-line"></span>Leaders (no model beats them on both axes)</span>' : "") +
-        '<span class="leg-item">Hover a dot for 1.5 s for details, click to inspect</span>';
-    }
-
-    function showTip(dot) {
-      var r = bySlug(dot.getAttribute("data-slug")); if (!r) return;
-      var tip = $("c-tip"), wrap = $("chart-wrap");
-      var eng = engineLabel(r);
-      tip.innerHTML = '<div class="tip-name">' + esc(r.model) + '</div><div class="tip-meta">' + esc(r.provider) + " " + tierBadge(r.tier) + "</div>" +
-        '<div class="tip-grid"><span class="tip-k">Quality</span><span class="tip-v">' + fmt(r.quality_pct) + "%</span>" +
-        '<span class="tip-k">Solved</span><span class="tip-v">' + esc(r.solved) + "/" + esc(r.tasks) + " (" + fmt(solvedPct(r), 1) + "%)</span>" +
-        '<span class="tip-k">Passing Work</span><span class="tip-v">' + passTxt(r) + "</span>" +
-        '<span class="tip-k">Unsafe runs</span><span class="tip-v">' + unsafeTxt(r) + "</span>" +
-        '<span class="tip-k">Access</span><span class="tip-v">' + esc(ACCESS_LABEL[r.access] || r.access) + "</span>" +
-        (eng ? '<span class="tip-k">Engine</span><span class="tip-v">' + esc(eng) + "</span>" : "") +
-        '<span class="tip-k">Rank</span><span class="tip-v">#' + r.rank + "</span></div>" +
-        '<div class="tip-hint">Click to open the model inspector</div>';
-      tip.dataset.slug = r.slug;
-      tip.hidden = false;
-      var plot = JSON.parse($("chart-svg").dataset.plot || "{}");
-      var wr = wrap.getBoundingClientRect(), dr = dot.getBoundingClientRect();
-      var cx = dr.left + dr.width / 2 - wr.left, cy = dr.top + dr.height / 2 - wr.top;
-      var tw = tip.offsetWidth, th = tip.offsetHeight;
-      // Try right, left, above, below the dot; take the first that fits inside the plot area.
-      var cands = [[cx + 14, cy - th / 2], [cx - tw - 14, cy - th / 2], [cx - tw / 2, cy - th - 14], [cx - tw / 2, cy + 14]];
-      var left = null, top = null;
-      for (var i = 0; i < cands.length; i++) {
-        var l = cands[i][0], t = cands[i][1];
-        var lc = Math.max(plot.l, Math.min(l, plot.r - tw)), tc = Math.max(plot.t, Math.min(t, plot.b - th));
-        var covers = cx > lc - 10 && cx < lc + tw + 10 && cy > tc - 10 && cy < tc + th + 10;
-        if (i < 2 ? (l >= plot.l && l + tw <= plot.r && !covers) : !covers) { left = lc; top = tc; break; }
-      }
-      if (left === null) { left = Math.max(plot.l, Math.min(cx + 14, plot.r - tw)); top = Math.max(plot.t, Math.min(cy - th / 2, plot.b - th)); }
-      tip.style.left = Math.max(0, left) + "px";
-      tip.style.top = Math.max(0, top) + "px";
-      requestAnimationFrame(function () { tip.classList.add("show"); });
-    }
-    function hideTip(now) {
-      clearTimeout(tipTimer); clearTimeout(tipHide);
-      var tip = $("c-tip");
-      var go = function () { tip.classList.remove("show"); tip.hidden = true; };
-      if (now) go(); else tipHide = setTimeout(go, 220);
-    }
-    function wireChart() {
-      var svg = $("chart-svg"), tip = $("c-tip");
-      svg.addEventListener("mouseover", function (e) {
-        var dot = e.target.closest && e.target.closest(".c-dot"); if (!dot) return;
-        clearTimeout(tipTimer); clearTimeout(tipHide);
-        tipTimer = setTimeout(function () { showTip(dot); }, TIP_DWELL_MS);
-      });
-      svg.addEventListener("mouseout", function (e) {
-        var dot = e.target.closest && e.target.closest(".c-dot"); if (!dot) return;
-        clearTimeout(tipTimer);
-        if (!tip.hidden) hideTip(false);
-      });
-      tip.addEventListener("mouseenter", function () { clearTimeout(tipHide); });
-      tip.addEventListener("mouseleave", function () { hideTip(false); });
-      tip.addEventListener("click", function () { if (tip.dataset.slug) openDrawer(tip.dataset.slug); });
-      svg.addEventListener("click", function (e) {
-        var dot = e.target.closest && e.target.closest(".c-dot"); if (dot) openDrawer(dot.getAttribute("data-slug"));
-      });
-      svg.addEventListener("focusin", function (e) {
-        var t = e.target;
-        if (t.classList.contains("c-dot") && t.matches(":focus-visible")) showTip(t);
-      });
-      svg.addEventListener("focusout", function () { hideTip(true); });
-      svg.addEventListener("keydown", function (e) {
-        if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("c-dot")) { e.preventDefault(); openDrawer(e.target.getAttribute("data-slug")); }
-      });
-    }
-
     /* ---------- Drawer ---------- */
     var lastFocus = null;
     function openDrawer(slug, tab, cmpSlug) {
       var r = bySlug(slug); if (!r) return;
-      hideTip(true);
       if (!state.active) lastFocus = document.activeElement;
       state.active = slug;
       if (tab) state.tab = tab;
@@ -1102,14 +888,21 @@
       var href = REPO + "/issues/new?labels=feedback&title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
       return { title: title, body: body, href: href };
     }
+    var fbOpenedAt = 0;
+    function fbIsBot() {
+      var hp = $("fb-website");
+      return !!(hp && String(hp.value || "").trim().length > 0);
+    }
     function syncFeedbackUi() {
       var p = fbBuildPayload();
       $("fb-ctx").textContent = "Context attached: " + fbContextUrl();
-      $("fb-submit").href = p.href;
+      $("fb-submit").href = fbIsBot() ? "#feedback-received" : p.href;
     }
     function openFeedback() {
-      hideTip(true);
       fbLastFocus = document.activeElement;
+      fbOpenedAt = Date.now();
+      var hp = $("fb-website"); if (hp) hp.value = "";
+      var msg = $("fb-msg"); if (msg) { msg.textContent = ""; msg.classList.remove("show"); }
       syncFeedbackUi();
       var m = $("feedback-modal");
       m.classList.add("open"); m.removeAttribute("inert"); m.setAttribute("aria-hidden", "false");
@@ -1261,30 +1054,14 @@
     }
 
     /* ---------- Wiring ---------- */
-    function applyView() {
-      $("chart-card").style.display = state.view === "table" ? "none" : "";
-      $("table-card").style.display = state.view === "chart" ? "none" : "";
-    }
     function render() {
       var rows = filtered();
       $("result-count").textContent = ROWS.length ? "Showing " + rows.length + " of " + ROWS.length + " rows" : "0 rows · the board is open for submissions";
-      applyView();
       renderTable(rows);
-      if (state.view !== "table") renderChart(rows);
       Array.prototype.forEach.call(document.querySelectorAll("thead th"), function (th) {
         var b = th.querySelector("[data-sort]");
         th.classList.toggle("sort-active", !!b && b.getAttribute("data-sort") === state.sort);
         if (b) th.setAttribute("aria-sort", b.getAttribute("data-sort") === state.sort ? (state.dir > 0 ? "ascending" : "descending") : "none");
-      });
-    }
-    function segWire(id, attr, key) {
-      $(id).addEventListener("click", function (e) {
-        var b = e.target.closest("button[" + attr + "]"); if (!b) return;
-        state[key] = b.getAttribute(attr);
-        Array.prototype.forEach.call(this.querySelectorAll("button"), function (x) {
-          var on = x === b; x.classList.toggle("active", on); x.setAttribute("aria-pressed", on ? "true" : "false");
-        });
-        render();
       });
     }
     $("search").addEventListener("input", function () { state.q = this.value; render(); });
@@ -1299,8 +1076,6 @@
       $("search").value = ""; $("f-tier").value = $("f-access").value = $("f-runner").value = "all"; $("m-sort").value = "rank";
       render();
     });
-    segWire("view-seg", "data-view", "view");
-    segWire("color-seg", "data-color", "color");
     document.querySelector("thead").addEventListener("click", function (e) {
       var b = e.target.closest("[data-sort]"); if (!b) return;
       var k = b.getAttribute("data-sort");
@@ -1331,6 +1106,20 @@
     });
     $("fb-summary").addEventListener("input", syncFeedbackUi);
     $("fb-notes").addEventListener("input", syncFeedbackUi);
+    $("fb-website").addEventListener("input", syncFeedbackUi);
+    $("fb-submit").addEventListener("click", function (e) {
+      if (fbIsBot()) {
+        e.preventDefault();
+        var msg = $("fb-msg");
+        if (msg) { msg.textContent = "Thanks! Feedback received."; msg.classList.add("show"); }
+        return;
+      }
+      if (Date.now() - fbOpenedAt < 1000) {
+        e.preventDefault();
+        var msg2 = $("fb-msg");
+        if (msg2) { msg2.textContent = "Please take a second to review your note, then click Open GitHub Issue again."; msg2.classList.add("show"); }
+      }
+    });
     $("fb-copy").addEventListener("click", function () {
       var p = fbBuildPayload();
       var txt = p.title + "\n\n" + p.body;
@@ -1346,7 +1135,6 @@
       if (e.key === "Escape") {
         if ($("feedback-modal").classList.contains("open")) closeFeedback();
         else closeDrawer();
-        hideTip(true);
       }
     });
     document.querySelector(".drawer-tabs").addEventListener("click", function (e) {
@@ -1360,9 +1148,6 @@
       var done = function () { var o = b.textContent; b.textContent = "Copied"; setTimeout(function () { b.textContent = o; }, 1400); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done); else done();
     });
-    var rz = null;
-    window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (state.view !== "table") renderChart(filtered()); }, 120); });
-    wireChart();
     renderKpis();
     updateBoardShare();
     render();
