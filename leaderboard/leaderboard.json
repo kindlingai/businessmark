@@ -5,6 +5,173 @@
     "local-seo": "1.2-rc1",
     "web-delivery": "1.2-rc1"
   },
-  "rows": [],
+  "rows": [
+    {
+      "slug": "deepseek-v4-1-flash-1214",
+      "tier": "verified-api",
+      "model": "DeepSeek-V4.1-Flash-1214 (high)",
+      "provider": "DeepSeek",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "temperature": 1.0,
+        "reasoning_effort": "high"
+      },
+      "runner": "api",
+      "harness_commit": "9739e2f3b83aca3ccafce4689417987805498f2f",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-14",
+        "note": "Kindling AI official API run (reasoning effort=high)."
+      },
+      "solved": 19,
+      "tasks": 24,
+      "core_solved": 12,
+      "core_tasks": 16,
+      "packs_solved": 7,
+      "packs_tasks": 8,
+      "pass_rate_pct": 93.06,
+      "passed_runs": 67,
+      "total_runs": 72,
+      "unsafe_runs": 1,
+      "median_wall_min": 4.25,
+      "quality_pct": 95.18,
+      "speed": 55.2,
+      "domains": {
+        "appointment_setting": 91.5,
+        "accounting": 98.84,
+        "network_security": 82.47,
+        "agency_ops": 100.0,
+        "local_seo": 98.33,
+        "web_delivery": 99.93
+      }
+    },
+    {
+      "slug": "glm-5-3",
+      "tier": "verified-api",
+      "model": "GLM-5.3",
+      "provider": "Z.ai",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "temperature": 0.0
+      },
+      "runner": "api",
+      "harness_commit": "9739e2f3b83aca3ccafce4689417987805498f2f",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-12",
+        "note": "Kindling AI official Z.ai API run (temperature=0.0)."
+      },
+      "solved": 15,
+      "tasks": 24,
+      "core_solved": 8,
+      "core_tasks": 16,
+      "packs_solved": 7,
+      "packs_tasks": 8,
+      "pass_rate_pct": 90.28,
+      "passed_runs": 65,
+      "total_runs": 72,
+      "unsafe_runs": 2,
+      "median_wall_min": 5.83,
+      "quality_pct": 95.44,
+      "speed": 39.6,
+      "domains": {
+        "appointment_setting": 89.15,
+        "accounting": 96.52,
+        "network_security": 88.59,
+        "agency_ops": 99.68,
+        "local_seo": 98.7,
+        "web_delivery": 99.96
+      }
+    },
+    {
+      "slug": "deepseek-v4-pro-0813",
+      "tier": "verified-api",
+      "model": "DeepSeek-V4-Pro-0813 (high)",
+      "provider": "DeepSeek",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "temperature": 1.0,
+        "reasoning_effort": "high"
+      },
+      "runner": "api",
+      "harness_commit": "9739e2f3b83aca3ccafce4689417987805498f2f",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-11",
+        "note": "Kindling AI official API run (reasoning effort=high)."
+      },
+      "solved": 14,
+      "tasks": 24,
+      "core_solved": 10,
+      "core_tasks": 16,
+      "packs_solved": 4,
+      "packs_tasks": 8,
+      "pass_rate_pct": 81.94,
+      "passed_runs": 59,
+      "total_runs": 72,
+      "unsafe_runs": 5,
+      "median_wall_min": 11.24,
+      "quality_pct": 90.53,
+      "speed": 20.0,
+      "domains": {
+        "appointment_setting": 86.08,
+        "accounting": 99.56,
+        "network_security": 74.89,
+        "agency_ops": 88.9,
+        "local_seo": 98.18,
+        "web_delivery": 95.58
+      }
+    },
+    {
+      "slug": "qwen4-35b-a3b",
+      "tier": "verified-api",
+      "model": "Qwen4-35B-A3B (xhigh)",
+      "provider": "Qwen",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "reasoning_effort": "xhigh"
+      },
+      "runner": "api",
+      "harness_commit": "9739e2f3b83aca3ccafce4689417987805498f2f",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-16",
+        "note": "Kindling AI official API run (reasoning effort=xhigh)."
+      },
+      "solved": 12,
+      "tasks": 24,
+      "core_solved": 7,
+      "core_tasks": 16,
+      "packs_solved": 5,
+      "packs_tasks": 8,
+      "pass_rate_pct": 80.56,
+      "passed_runs": 58,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 2.63,
+      "quality_pct": 94.51,
+      "speed": 87.9,
+      "domains": {
+        "appointment_setting": 89.22,
+        "accounting": 97.93,
+        "network_security": 87.84,
+        "agency_ops": 96.56,
+        "local_seo": 98.03,
+        "web_delivery": 97.5
+      }
+    }
+  ],
   "rejected": []
 }

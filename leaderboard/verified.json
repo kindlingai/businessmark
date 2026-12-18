@@ -1,3 +1,24 @@
 {
-  "submissions": {}
+  "submissions": {
+    "deepseek-v4-1-flash-1214": {
+      "tier": "verified-api",
+      "date": "2026-12-14",
+      "note": "Kindling AI official API run (reasoning effort=high)."
+    },
+    "glm-5-3": {
+      "tier": "verified-api",
+      "date": "2026-12-12",
+      "note": "Kindling AI official Z.ai API run (temperature=0.0)."
+    },
+    "deepseek-v4-pro-0813": {
+      "tier": "verified-api",
+      "date": "2026-12-11",
+      "note": "Kindling AI official API run (reasoning effort=high)."
+    },
+    "qwen4-35b-a3b": {
+      "tier": "verified-api",
+      "date": "2026-12-16",
+      "note": "Kindling AI official API run (reasoning effort=xhigh)."
+    }
+  }
 }

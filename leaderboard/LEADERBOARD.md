@@ -8,7 +8,12 @@ Every row was replayed through main's sandbox and grader; claimed scores are nev
 
 ## Verified
 
-_None yet._
+| # | Model | Tier | Solved | Core | Packs | Quality | Run by |
+|---|---|---|---|---|---|---|---|
+| 1 | DeepSeek-V4.1-Flash-1214 (high) <br><sub>DeepSeek</sub> | Verified API | 19/24 | 12/16 | 7/8 | 95.18% | @kindlingai |
+| 2 | GLM-5.3 <br><sub>Z.ai</sub> | Verified API | 15/24 | 8/16 | 7/8 | 95.44% | @kindlingai |
+| 3 | DeepSeek-V4-Pro-0813 (high) <br><sub>DeepSeek</sub> | Verified API | 14/24 | 10/16 | 4/8 | 90.53% | @kindlingai |
+| 4 | Qwen4-35B-A3B (xhigh) <br><sub>Qwen</sub> | Verified API | 12/24 | 7/16 | 5/8 | 94.51% | @kindlingai |
 
 ## Community
 

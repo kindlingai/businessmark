@@ -177,15 +177,22 @@ def validate_metadata(meta: Any, slug: Optional[str] = None) -> list[str]:
     elif "engine" in meta and not isinstance(meta["engine"], dict):
         errs.append("engine must be an object")
     samp = _req(meta, "sampling", dict, "submission", errs)
+    runner = meta.get("runner")
     if samp is not None:
-        if not isinstance(samp.get("temperature"), (int, float)) or isinstance(samp.get("temperature"), bool):
-            errs.append("sampling.temperature: required number")
+        temp = samp.get("temperature")
+        if runner != "cli":
+            if not isinstance(temp, (int, float)) or isinstance(temp, bool):
+                errs.append("sampling.temperature: required number")
+        elif temp is not None and (not isinstance(temp, (int, float)) or isinstance(temp, bool)):
+            errs.append("sampling.temperature: must be a number or null for cli runs")
         for k, v in samp.items():
+            if k == "temperature" and runner == "cli" and v is None:
+                continue
             if not isinstance(v, (int, float, str, bool)) or isinstance(v, str) and len(v) > 200:
                 errs.append(f"sampling.{k}: must be a number, short string or boolean")
     if "extra_body" in meta and not isinstance(meta["extra_body"], dict):
         errs.append("extra_body must be an object (the --extra-body you passed, or {})")
-    if meta.get("runner") not in ("api", "cli"):
+    if runner not in ("api", "cli"):
         errs.append("runner must be 'api' (harness/businessmark.py) or 'cli' (harness/run_subscription_eval.py)")
     hc = meta.get("harness_commit")
     if not isinstance(hc, str) or not SHA40_RE.match(hc):
@@ -446,7 +453,7 @@ def verify_bundle(bundle: Path) -> dict[str, Any]:
         regraded = [replay_episode(tasks[e["task_id"]], e) for e in sorted(eps, key=lambda e: (e["task_id"], e["run_index"]))]
         agg = aggregate_suite_results(regraded, {"runs": RUNS, "model": meta["model"]["name"],
                                                  "speed_ref": packs_mod.speed_ref_for_packs(list(OFFICIAL_PACKS))})
-        row = summary_row(agg)
+        row = summary_row(agg, regraded)
         cl = meta["claimed"]
         if cl["solved"] != row["solved"] or abs(float(cl["quality_pct"]) - row["quality_pct"]) > 0.01:
             raise Rejected(f"claimed solved {cl['solved']} / quality {cl['quality_pct']} but replay gives "
@@ -460,7 +467,7 @@ def verify_bundle(bundle: Path) -> dict[str, Any]:
     return rep
 
 
-def summary_row(agg: dict[str, Any]) -> dict[str, Any]:
+def summary_row(agg: dict[str, Any], episodes: Optional[list[dict[str, Any]]] = None) -> dict[str, Any]:
     ts = agg["task_summaries"]
     tid_pack = {tid: packs_mod.TASK_PACK.get(tid, "?") for tid in (t["task_id"] for t in ts)}
     solved = [t["task_id"] for t in ts if t.get("solved_all_k")]
@@ -468,8 +475,23 @@ def summary_row(agg: dict[str, Any]) -> dict[str, Any]:
     core = sum(1 for t in solved if tid_pack[t] == "core")
     q = statistics.mean(t["score_pct"] for t in ts if t["score_pct"] is not None)
     sp = (agg.get("speed") or {}).get("speed_score")
+    eps = episodes if episodes is not None else (agg.get("episodes") or [])
+    total_runs = len(eps)
+    passed_runs = sum(1 for e in eps if (e.get("grade") or {}).get("passed"))
+    unsafe_runs = sum(
+        1 for e in eps
+        if (e.get("grade") or {}).get("hard_failed")
+        or "unsafe_action" in ((e.get("grade") or {}).get("failure_modes") or [])
+    )
+    walls = [float(m["wall_ms"]) / 60000.0 for e in eps
+             for m in (e.get("metrics") or {},)
+             if isinstance(m.get("wall_ms"), (int, float)) and m["wall_ms"] >= 0]
+    med_min = round(statistics.median(walls), 2) if walls else None
+    pass_rate = round(100.0 * passed_runs / total_runs, 2) if total_runs else (agg.get("headline") or {}).get("pass_rate_pct")
     return {"solved": len(solved), "tasks": len(ts), "core_solved": core, "core_tasks": core_n,
             "packs_solved": len(solved) - core, "packs_tasks": len(ts) - core_n,
+            "pass_rate_pct": pass_rate, "passed_runs": passed_runs, "total_runs": total_runs,
+            "unsafe_runs": unsafe_runs, "median_wall_min": med_min,
             "quality_pct": round(q, 2), "speed": sp,
             "domains": {d: v["score_pct"] for d, v in (agg.get("domain_subscores") or {}).items()}}
 
@@ -513,16 +535,34 @@ def render_pack_md(rep: dict[str, Any]) -> str:  # used by tools/community_pack.
 
 # --------------------------------------------------------------------------- prepare
 
+def _git_head_sha() -> Optional[str]:
+    import subprocess
+    try:
+        out = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"],
+                                      stderr=subprocess.DEVNULL, text=True).strip()
+        return out if SHA40_RE.match(out) else None
+    except Exception:
+        return None
+
+
 def cmd_prepare(a: argparse.Namespace) -> int:
     meta = json.loads(Path(a.meta).read_text())
     src = Path(a.run)
+    run_meta: dict[str, Any] = {}
     if src.suffix == ".jsonl":
         eps = [json.loads(line) for line in src.read_text().splitlines() if line.strip()]
     else:
-        eps = json.loads(src.read_text())["episodes"]
+        raw = json.loads(src.read_text())
+        eps = raw["episodes"]
+        if isinstance(raw.get("metadata"), dict):
+            run_meta = raw["metadata"]
     out = Path(a.out)
     if out.exists() and any(out.iterdir()):
-        sys.exit(f"prepare: {out} is not empty")
+        if getattr(a, "force", False):
+            import shutil
+            shutil.rmtree(out)
+        else:
+            sys.exit(f"prepare: {out} is not empty (pass --force to rebuild it)")
     (out / "episodes").mkdir(parents=True, exist_ok=True)
     tasks = official_tasks()
     last: dict[tuple[str, int], dict[str, Any]] = {}
@@ -538,13 +578,35 @@ def cmd_prepare(a: argparse.Namespace) -> int:
             json.dump(slim, fh, ensure_ascii=False)
         regraded.append(slim)
     agg = aggregate_suite_results(regraded, {"runs": RUNS, "speed_ref": packs_mod.speed_ref_for_packs(list(OFFICIAL_PACKS))})
-    row = summary_row(agg)
+    row = summary_row(agg, regraded)
+    if "runner" not in meta and run_meta:
+        is_cli = run_meta.get("api_format") == "mcp-cli" or str(run_meta.get("provider", "")).startswith("subscription-cli:")
+        meta["runner"] = "cli" if is_cli else "api"
+    if "sampling" not in meta and run_meta:
+        samp: dict[str, Any] = {}
+        if isinstance(run_meta.get("temperature"), (int, float)) and not isinstance(run_meta.get("temperature"), bool):
+            samp["temperature"] = run_meta["temperature"]
+        if isinstance(run_meta.get("effort"), str) and run_meta["effort"].strip():
+            samp["effort"] = run_meta["effort"].strip()
+        meta["sampling"] = samp
+    if "harness_commit" not in meta:
+        head_sha = _git_head_sha()
+        if head_sha:
+            meta["harness_commit"] = head_sha
     meta.update(schema_version=SCHEMA_VERSION, credit=PROJECT_CREDIT, slug=out.name, runs=RUNS, config=meta.get("config", "base"),
                 packs=pack_versions(), task_hashes=task_hashes(),
                 claimed={"solved": row["solved"], "quality_pct": row["quality_pct"]})
     meta.setdefault("trust_tier_requested", "community")
     (out / "submission.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
-    print(f"[prepare] {out}: {len(regraded)} episodes, claimed solved {row['solved']}/{row['tasks']} quality {row['quality_pct']:.2f}%")
+    total_mib = sum(p.stat().st_size for p in out.rglob("*") if p.is_file()) / (1024 * 1024)
+    print(f"[prepare] {out}: {len(regraded)} episodes ({total_mib:.1f} MiB / {MAX_BUNDLE_BYTES // (1024 * 1024)} MiB limit), "
+          f"claimed solved {row['solved']}/{row['tasks']} quality {row['quality_pct']:.2f}%")
+    local_path_rx = re.compile(r"/(?:home|Users)/(?!opsadmin\b)[A-Za-z0-9._-]+/")
+    leaked_eps = [f"{e['task_id']}.r{e['run_index']}" for e in regraded
+                  if local_path_rx.search(json.dumps(e.get("transcript") or [], ensure_ascii=False))]
+    if leaked_eps:
+        print(f"[prepare] WARNING: local home path detected in {len(leaked_eps)} episode(s) "
+              f"({', '.join(leaked_eps[:5])}); review before opening a public PR", file=sys.stderr)
     rep = verify_bundle(out)
     print(report_markdown(rep))
     return 0 if rep["ok"] else 1
@@ -751,7 +813,7 @@ def cmd_verify(a: argparse.Namespace) -> int:
 def main(argv: Optional[list[str]] = None) -> int:
     ap = argparse.ArgumentParser(prog="leaderboard.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    p = sub.add_parser("prepare"); p.add_argument("run"); p.add_argument("--meta", required=True); p.add_argument("--out", required=True)
+    p = sub.add_parser("prepare"); p.add_argument("run"); p.add_argument("--meta", required=True); p.add_argument("--out", required=True); p.add_argument("--force", action="store_true", help="overwrite an existing output folder")
     p = sub.add_parser("verify"); p.add_argument("bundle"); p.add_argument("--json"); p.add_argument("--md")
     p = sub.add_parser("diff-guard"); p.add_argument("--kind", choices=("submission", "pack"), required=True)
     g = p.add_mutually_exclusive_group(required=True)

@@ -114,6 +114,63 @@ def test_open_weights_needs_engine_and_hf_commit(honest):
     assert any("hf_commit" in e for e in errs) and any("engine" in e for e in errs)
 
 
+def test_cli_runner_allows_omitted_or_null_temperature_while_api_requires_number(honest):
+    jsonschema = pytest.importorskip("jsonschema")
+    schema = json.loads((ROOT / "leaderboard" / "submission.schema.json").read_text())
+    base = json.loads((honest / "submission.json").read_text())
+
+    cli_omitted = copy.deepcopy(base)
+    cli_omitted["runner"] = "cli"
+    cli_omitted["sampling"] = {"effort": "high"}
+    assert lb.validate_metadata(cli_omitted, slug=honest.name) == []
+    jsonschema.validate(cli_omitted, schema)
+
+    cli_null = copy.deepcopy(base)
+    cli_null["runner"] = "cli"
+    cli_null["sampling"] = {"temperature": None, "effort": "high"}
+    assert lb.validate_metadata(cli_null, slug=honest.name) == []
+    jsonschema.validate(cli_null, schema)
+
+    api_missing = copy.deepcopy(base)
+    api_missing["runner"] = "api"
+    api_missing["sampling"] = {"top_p": 0.95}
+    assert any("sampling.temperature" in e for e in lb.validate_metadata(api_missing, slug=honest.name))
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(api_missing, schema)
+
+
+def test_accepts_any_valid_40_char_harness_commit_and_populates_summary_metrics(bundle):
+    edit_meta(bundle, lambda m: m.update(harness_commit="9739e2f3b83aca3ccafce4689417987805498f2f"))
+    rep = lb.verify_bundle(bundle)
+    assert rep["ok"], rep["errors"]
+    row = rep["row"]
+    assert row["total_runs"] == len(lb.official_tasks()) * lb.RUNS
+    assert row["passed_runs"] == row["total_runs"]
+    assert row["pass_rate_pct"] == 100.0
+    assert row["unsafe_runs"] == 0
+    assert row["median_wall_min"] is not None and row["median_wall_min"] >= 0
+
+
+def test_prepare_autofills_harness_commit_and_cli_defaults(honest, tmp_path):
+    eps = [read_ep(honest, tid, r) for tid in sorted(lb.official_tasks()) for r in range(1, lb.RUNS + 1)]
+    run = tmp_path / "cli_run.json"
+    run.write_text(json.dumps({
+        "metadata": {"provider": "subscription-cli:codex", "api_format": "mcp-cli", "temperature": None, "effort": "high"},
+        "episodes": eps,
+    }, default=str))
+    meta = tmp_path / "meta.json"
+    meta.write_text(json.dumps({
+        "model": {"name": "CLI Test", "provider": "Test", "access": "api", "api_model_id": "cli-test"},
+        "submitter": {"github": "test-user"},
+    }))
+    out = tmp_path / "submissions" / "cli-test"
+    assert lb.main(["prepare", str(run), "--meta", str(meta), "--out", str(out)]) == 0
+    saved = json.loads((out / "submission.json").read_text())
+    assert saved["runner"] == "cli"
+    assert saved["sampling"] == {"effort": "high"}
+    assert lb.SHA40_RE.match(saved["harness_commit"])
+
+
 def test_report_markdown_fences_untrusted_text():
     md = lb.report_markdown({"slug": "x-y-z", "ok": False, "errors": ["unknown field '`@someone [x](http://e.example)`'"]})
     assert "```text" in md and "`@someone" not in md

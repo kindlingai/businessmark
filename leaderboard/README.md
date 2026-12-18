@@ -17,19 +17,23 @@ Only full runs count: all 24 tasks of the official packs (`core`, `local-seo`, `
 3 runs each, base config, on the current `main`. Episodes that ended in `api_error` are not
 accepted; rerun those episodes first (the API harness can do this with `--checkpoint` and `--resume`).
 
-## How to submit
+## How to submit (3 steps)
 
-1. Run the full benchmark on a clean checkout of `main` (see the main README):
+> **Already ran on `main`?** Any full 24x3 run measured on `kindlingai/businessmark` `main` (commit `9739e2f` or newer — same official pack hashes) can skip Step 1 and go straight to Step 2. `harness_commit` accepts any valid 40-character commit SHA from `main` as long as `task_hashes` and strict replay match `main`.
+
+1. **Run the full benchmark** on a clean checkout of `main` (skip if you already have `runs/MODEL.json` or `runs/MODEL.episodes.jsonl`):
 
    ```bash
    python3 harness/bm.py run --packs all -- \
-     --endpoint URL --api-format openai --model MODEL --runs 3 --out runs/MODEL.json \
-     --checkpoint runs/MODEL.episodes.jsonl
+     --endpoint URL --api-format openai --model MODEL --runs 3 \
+     --out runs/MODEL.json --checkpoint runs/MODEL.episodes.jsonl --resume
    ```
 
-   Agent CLIs: `harness/run_subscription_eval.py --cli ... --tasks packs --runs 3` (set `runner` to `cli`).
+   Agent CLIs: `python3 harness/run_subscription_eval.py --cli codex|claude|agy --model MODEL --effort high --tasks packs --runs 3 --out runs/MODEL.json` (set `"runner": "cli"`; `sampling.temperature` is optional for CLI runs).
 
-2. Write a metadata file, for example `meta.json`:
+2. **Write a small `meta.json`** describing your run:
+
+   *API model example:*
 
    ```json
    {
@@ -38,28 +42,39 @@ accepted; rerun those episodes first (the API harness can do this with `--checkp
      "sampling": {"temperature": 0.6, "top_p": 0.95},
      "extra_body": {},
      "runner": "api",
-     "harness_commit": "<full 40-character commit of main you ran>",
+     "harness_commit": "<40-char commit from git rev-parse HEAD, or omit to auto-fill>",
      "submitter": {"github": "your-github-handle"},
      "trust_tier_requested": "community",
      "notes": "optional, max 2000 characters"
    }
    ```
 
-   Open-weights models use `"access": "open-weights"` with `hf_repo` (`org/name`) and
-   `hf_commit` (40 characters) instead of `api_model_id`, and an `engine` object:
-   `{"name": "vllm", "version": "0.x.y", "quant": "fp8"}`.
+   *Open-weights / local model example* (get the 40-char `hf_commit` with `git ls-remote https://huggingface.co/<org>/<repo> HEAD | cut -f1`):
 
-3. Build the bundle. `prepare` fills in the slug, packs, task hashes, credit and claimed score,
-   then runs the same check as CI:
+   ```json
+   {
+     "model": {"name": "Example-70B-Instruct", "provider": "Example Org", "access": "open-weights",
+               "hf_repo": "example-org/example-70b-instruct",
+               "hf_commit": "0123456789abcdef0123456789abcdef01234567"},
+     "engine": {"name": "vllm", "version": "0.8.x", "quant": "fp8"},
+     "sampling": {"temperature": 0.7, "top_p": 0.95},
+     "extra_body": {},
+     "runner": "api",
+     "submitter": {"github": "your-github-handle"},
+     "trust_tier_requested": "verified-local",
+     "notes": "optional hardware/server notes, max 2000 characters"
+   }
+   ```
+
+3. **Build, verify, and open a PR.** `prepare` gzips all 72 episodes (typically 3-8 MB total, well under the 95 MB bundle limit), fills in `slug`, `packs`, `task_hashes`, `credit`, `claimed` (and auto-fills `harness_commit` / `runner` / `sampling` if omitted), then runs the exact same strict replay check as CI:
 
    ```bash
    python3 tools/leaderboard.py prepare runs/MODEL.json --meta meta.json \
      --out leaderboard/submissions/<slug>
+   python3 tools/leaderboard.py verify leaderboard/submissions/<slug>
    ```
 
-4. Open a pull request that adds only that folder. CI replays every episode and comments PASS or
-   FAIL on the PR. A maintainer merges it. Submissions are immutable: to change one, add a new
-   slug (for example `<slug>-v2`).
+   Open a pull request (from either a fork or a branch on `kindlingai/businessmark`) that adds **only** `leaderboard/submissions/<slug>/` (do not edit `leaderboard.json` or `LEADERBOARD.md` — CI rebuilds them on merge). CI replays every episode and comments PASS or FAIL on the PR. Submissions are immutable: to upload an updated run, use a new slug (for example `<slug>-v2`).
 
 ## What CI checks
 

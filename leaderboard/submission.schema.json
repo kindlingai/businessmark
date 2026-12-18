@@ -39,8 +39,7 @@
     },
     "sampling": {
       "type": "object",
-      "required": ["temperature"],
-      "properties": {"temperature": {"type": "number"}},
+      "properties": {"temperature": {"type": ["number", "null"]}},
       "additionalProperties": {"type": ["number", "string", "boolean"], "maxLength": 200}
     },
     "extra_body": {"type": "object", "description": "The --extra-body you passed, or {}."},
@@ -75,6 +74,7 @@
     "notes": {"type": "string", "maxLength": 2000}
   },
   "allOf": [
-    {"if": {"properties": {"model": {"properties": {"access": {"const": "open-weights"}}}}}, "then": {"required": ["engine"]}}
+    {"if": {"properties": {"model": {"properties": {"access": {"const": "open-weights"}}}}}, "then": {"required": ["engine"]}},
+    {"if": {"properties": {"runner": {"const": "api"}}}, "then": {"properties": {"sampling": {"required": ["temperature"], "properties": {"temperature": {"type": "number"}}}}}}
   ]
 }
