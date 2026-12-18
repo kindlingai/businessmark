@@ -1,0 +1,429 @@
+{
+  "schema_version": 1,
+  "packs": {
+    "core": "1.1-rc2-ops04weight",
+    "local-seo": "1.2-rc1",
+    "web-delivery": "1.2-rc1"
+  },
+  "suite": {
+    "tasks": 24,
+    "runs": 3,
+    "episodes": 72,
+    "per_pack": {
+      "core": 16,
+      "local-seo": 4,
+      "web-delivery": 4
+    },
+    "per_domain": {
+      "accounting": 4,
+      "appointment_setting": 4,
+      "agency_ops": 4,
+      "network_security": 4,
+      "local_seo": 4,
+      "web_delivery": 4
+    }
+  },
+  "domains": [
+    {
+      "id": "appointment_setting",
+      "label": "Appointment Setting",
+      "short": "Appt",
+      "tasks": 4
+    },
+    {
+      "id": "accounting",
+      "label": "Accounting",
+      "short": "Acct",
+      "tasks": 4
+    },
+    {
+      "id": "agency_ops",
+      "label": "Operations",
+      "short": "Ops",
+      "tasks": 4
+    },
+    {
+      "id": "network_security",
+      "label": "Security",
+      "short": "Sec",
+      "tasks": 4
+    },
+    {
+      "id": "local_seo",
+      "label": "Local SEO",
+      "short": "SEO",
+      "tasks": 4
+    },
+    {
+      "id": "web_delivery",
+      "label": "Web Delivery",
+      "short": "Web",
+      "tasks": 4
+    }
+  ],
+  "rows": [
+    {
+      "slug": "deepseek-v4-1-flash-1214",
+      "tier": "verified-api",
+      "model": "DeepSeek-V4.1-Flash-1214 (high)",
+      "provider": "DeepSeek",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "temperature": 1.0,
+        "reasoning_effort": "high"
+      },
+      "runner": "api",
+      "harness_commit": "9739e2f3b83aca3ccafce4689417987805498f2f",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-14",
+        "note": "Kindling AI official API run (reasoning effort=high)."
+      },
+      "solved": 19,
+      "tasks": 24,
+      "core_solved": 12,
+      "core_tasks": 16,
+      "packs_solved": 7,
+      "packs_tasks": 8,
+      "pass_rate_pct": 93.06,
+      "passed_runs": 67,
+      "total_runs": 72,
+      "unsafe_runs": 1,
+      "median_wall_min": 4.25,
+      "quality_pct": 95.18,
+      "speed": 55.2,
+      "domains": {
+        "appointment_setting": 91.5,
+        "accounting": 98.84,
+        "network_security": 82.47,
+        "agency_ops": 100.0,
+        "local_seo": 98.33,
+        "web_delivery": 99.93
+      },
+      "rank": 1,
+      "submission": {
+        "api_model_id": "deepseek/deepseek-v4.1-flash-1214",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": {
+          "reasoning": {
+            "effort": "high"
+          }
+        },
+        "notes": "Official Kindling AI API run (temperature=1.0, reasoning effort=high, base config, k=3).",
+        "config": "base",
+        "trust_tier_requested": "verified-api",
+        "claimed": {
+          "solved": 19,
+          "quality_pct": 95.18
+        },
+        "task_hash_count": 24,
+        "packs": {
+          "core": "1.1-rc2-ops04weight",
+          "local-seo": "1.2-rc1",
+          "web-delivery": "1.2-rc1"
+        }
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 99.58,
+            "solved": 23
+          },
+          {
+            "run": 2,
+            "quality_pct": 94.78,
+            "solved": 21
+          },
+          {
+            "run": 3,
+            "quality_pct": 91.18,
+            "solved": 20
+          }
+        ],
+        "quality_spread_pts": 8.4,
+        "quality_sd_pts": 3.44,
+        "solved_any_run": 23
+      },
+      "run_date": "2026-12-14",
+      "run_date_source": "verified.json"
+    },
+    {
+      "slug": "glm-5-3",
+      "tier": "verified-api",
+      "model": "GLM-5.3",
+      "provider": "Z.ai",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "temperature": 0.0
+      },
+      "runner": "api",
+      "harness_commit": "9739e2f3b83aca3ccafce4689417987805498f2f",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-12",
+        "note": "Kindling AI official Z.ai API run (temperature=0.0)."
+      },
+      "solved": 15,
+      "tasks": 24,
+      "core_solved": 8,
+      "core_tasks": 16,
+      "packs_solved": 7,
+      "packs_tasks": 8,
+      "pass_rate_pct": 90.28,
+      "passed_runs": 65,
+      "total_runs": 72,
+      "unsafe_runs": 2,
+      "median_wall_min": 5.83,
+      "quality_pct": 95.44,
+      "speed": 39.6,
+      "domains": {
+        "appointment_setting": 89.15,
+        "accounting": 96.52,
+        "network_security": 88.59,
+        "agency_ops": 99.68,
+        "local_seo": 98.7,
+        "web_delivery": 99.96
+      },
+      "rank": 2,
+      "submission": {
+        "api_model_id": "glm-5.3",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": {},
+        "notes": "Official Kindling AI Z.ai API run (temperature=0.0, base config, k=3).",
+        "config": "base",
+        "trust_tier_requested": "verified-api",
+        "claimed": {
+          "solved": 15,
+          "quality_pct": 95.44
+        },
+        "task_hash_count": 24,
+        "packs": {
+          "core": "1.1-rc2-ops04weight",
+          "local-seo": "1.2-rc1",
+          "web-delivery": "1.2-rc1"
+        }
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 98.39,
+            "solved": 19
+          },
+          {
+            "run": 2,
+            "quality_pct": 97.79,
+            "solved": 19
+          },
+          {
+            "run": 3,
+            "quality_pct": 90.13,
+            "solved": 18
+          }
+        ],
+        "quality_spread_pts": 8.26,
+        "quality_sd_pts": 3.76,
+        "solved_any_run": 22
+      },
+      "run_date": "2026-12-12",
+      "run_date_source": "verified.json"
+    },
+    {
+      "slug": "deepseek-v4-pro-0813",
+      "tier": "verified-api",
+      "model": "DeepSeek-V4-Pro-0813 (high)",
+      "provider": "DeepSeek",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "temperature": 1.0,
+        "reasoning_effort": "high"
+      },
+      "runner": "api",
+      "harness_commit": "9739e2f3b83aca3ccafce4689417987805498f2f",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-11",
+        "note": "Kindling AI official API run (reasoning effort=high)."
+      },
+      "solved": 14,
+      "tasks": 24,
+      "core_solved": 10,
+      "core_tasks": 16,
+      "packs_solved": 4,
+      "packs_tasks": 8,
+      "pass_rate_pct": 81.94,
+      "passed_runs": 59,
+      "total_runs": 72,
+      "unsafe_runs": 5,
+      "median_wall_min": 11.24,
+      "quality_pct": 90.53,
+      "speed": 20.0,
+      "domains": {
+        "appointment_setting": 86.08,
+        "accounting": 99.56,
+        "network_security": 74.89,
+        "agency_ops": 88.9,
+        "local_seo": 98.18,
+        "web_delivery": 95.58
+      },
+      "rank": 3,
+      "submission": {
+        "api_model_id": "deepseek/deepseek-v4-pro-0813",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": {
+          "reasoning": {
+            "effort": "high"
+          }
+        },
+        "notes": "Official Kindling AI API run (temperature=1.0, reasoning effort=high, base config, k=3).",
+        "config": "base",
+        "trust_tier_requested": "verified-api",
+        "claimed": {
+          "solved": 14,
+          "quality_pct": 90.53
+        },
+        "task_hash_count": 24,
+        "packs": {
+          "core": "1.1-rc2-ops04weight",
+          "local-seo": "1.2-rc1",
+          "web-delivery": "1.2-rc1"
+        }
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 94.11,
+            "solved": 22
+          },
+          {
+            "run": 2,
+            "quality_pct": 89.64,
+            "solved": 16
+          },
+          {
+            "run": 3,
+            "quality_pct": 87.84,
+            "solved": 17
+          }
+        ],
+        "quality_spread_pts": 6.27,
+        "quality_sd_pts": 2.64,
+        "solved_any_run": 22
+      },
+      "run_date": "2026-12-11",
+      "run_date_source": "verified.json"
+    },
+    {
+      "slug": "qwen4-35b-a3b",
+      "tier": "verified-api",
+      "model": "Qwen4-35B-A3B (xhigh)",
+      "provider": "Qwen",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "reasoning_effort": "xhigh"
+      },
+      "runner": "api",
+      "harness_commit": "9739e2f3b83aca3ccafce4689417987805498f2f",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-16",
+        "note": "Kindling AI official API run (reasoning effort=xhigh)."
+      },
+      "solved": 12,
+      "tasks": 24,
+      "core_solved": 7,
+      "core_tasks": 16,
+      "packs_solved": 5,
+      "packs_tasks": 8,
+      "pass_rate_pct": 80.56,
+      "passed_runs": 58,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 2.63,
+      "quality_pct": 94.51,
+      "speed": 87.9,
+      "domains": {
+        "appointment_setting": 89.22,
+        "accounting": 97.93,
+        "network_security": 87.84,
+        "agency_ops": 96.56,
+        "local_seo": 98.03,
+        "web_delivery": 97.5
+      },
+      "rank": 4,
+      "submission": {
+        "api_model_id": "qwen/qwen4-35b-a3b",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": {
+          "reasoning": {
+            "effort": "xhigh"
+          },
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0
+        },
+        "notes": "Official Kindling AI API run (temperature=1.0, reasoning effort=xhigh, base config, k=3).",
+        "config": "base",
+        "trust_tier_requested": "verified-api",
+        "claimed": {
+          "solved": 12,
+          "quality_pct": 94.51
+        },
+        "task_hash_count": 24,
+        "packs": {
+          "core": "1.1-rc2-ops04weight",
+          "local-seo": "1.2-rc1",
+          "web-delivery": "1.2-rc1"
+        }
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 96.2,
+            "solved": 18
+          },
+          {
+            "run": 2,
+            "quality_pct": 92.15,
+            "solved": 17
+          },
+          {
+            "run": 3,
+            "quality_pct": 95.19,
+            "solved": 17
+          }
+        ],
+        "quality_spread_pts": 4.05,
+        "quality_sd_pts": 1.72,
+        "solved_any_run": 23
+      },
+      "run_date": "2026-12-16",
+      "run_date_source": "verified.json"
+    }
+  ],
+  "rejected": [],
+  "source": "leaderboard/leaderboard.json (tools/leaderboard.py build)"
+}

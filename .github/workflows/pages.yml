@@ -1,0 +1,62 @@
+# Builds site/ from leaderboard/leaderboard.json and deploys it to GitHub Pages
+# (https://kindlingai.github.io/businessmark/). Settings > Pages > Source must be "GitHub Actions".
+#
+# Runs on pushes to main that touch the site inputs, and after every "Leaderboard build" run
+# (a merged submission goes through Leaderboard build first, so its replayed row is what gets deployed).
+# The leaderboard-build bot commit uses GITHUB_TOKEN, which does not trigger push workflows,
+# so the workflow_run trigger is what publishes a newly merged submission.
+name: Deploy BusinessMark Leaderboard to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "leaderboard/leaderboard.json"
+      - "leaderboard/verified.json"
+      - "tools/build_site.py"
+      - "assets/**"
+      - "site/**"
+      - ".github/workflows/pages.yml"
+  workflow_run:
+    workflows: ["Leaderboard build"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main            # workflow_run: pick up the bot's "leaderboard: rebuild" commit
+          fetch-depth: 0       # run dates of Community rows come from git history
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build site
+        run: python3 tools/build_site.py
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "site"
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
