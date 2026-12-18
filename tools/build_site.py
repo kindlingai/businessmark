@@ -321,6 +321,11 @@ PAGE_TEMPLATE = r"""<!doctype html>
     .nav a.active { color: var(--white-hot); background: var(--surface-2); box-shadow: inset 0 -2px 0 var(--ember); }
     .nav .nav-cta { background: rgba(255, 107, 26, 0.14); color: var(--amber); border: 1px solid var(--line-ignited); font-weight: 600; }
     .nav .nav-cta:hover { background: var(--ember); color: var(--ink); border-color: var(--ember); }
+    .nav .nav-fb { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line-strong); background: transparent; color: var(--muted); font-family: var(--font-display); font-size: 13.5px; font-weight: 500; padding: 6px 11px; border-radius: 8px; cursor: pointer; white-space: nowrap; transition: color 0.15s, border-color 0.15s, background 0.15s; }
+    .nav .nav-fb svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .nav .nav-fb:hover, .nav .nav-fb:focus-visible { color: var(--paper); border-color: var(--line-ignited); background: rgba(255, 107, 26, 0.08); }
+    .footer-fb { background: transparent; border: 0; padding: 0; color: var(--muted); font: inherit; cursor: pointer; }
+    .footer-fb:hover { color: var(--amber); }
     .nav-sep { width: 1px; height: 18px; background: var(--line-strong); margin: 0 4px; }
 
     /* Hero */
@@ -566,6 +571,29 @@ PAGE_TEMPLATE = r"""<!doctype html>
     .delta.pos { color: var(--good); } .delta.neg { color: var(--bad); } .delta.zero { color: var(--muted); }
     .cmp-name { overflow-wrap: anywhere; font-weight: 600; text-transform: none; letter-spacing: 0; font-size: 12px; }
 
+    /* Feedback Modal */
+    .modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100vw - 24px)); max-height: 88vh; overflow-y: auto; background: var(--surface-1); border: 1px solid var(--line-strong); border-radius: 14px; box-shadow: 0 32px 80px rgba(0, 0, 0, 0.80); z-index: 80; padding: 20px 22px; display: none; }
+    .modal.open { display: block; }
+    .fb-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 6px; }
+    .fb-head h2 { margin: 0; font-size: 18px; color: var(--white-hot); }
+    .fb-sub { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+    .fb-topics { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .fb-topic { border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--muted); border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.14s; }
+    .fb-topic:hover { color: var(--paper); border-color: var(--line-ignited); }
+    .fb-topic.active { background: rgba(255, 107, 26, 0.16); color: var(--amber); border-color: var(--ember); }
+    .fb-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; }
+    .fb-field label { font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .fb-input, .fb-textarea { width: 100%; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface-0); color: var(--paper); font-family: var(--font-display); font-size: 13.5px; padding: 9px 11px; }
+    .fb-textarea { min-height: 104px; resize: vertical; line-height: 1.5; }
+    .fb-input:focus, .fb-textarea:focus { outline: none; border-color: var(--ember); }
+    .fb-ctx { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; margin-bottom: 14px; overflow-wrap: anywhere; }
+    .fb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }
+    .fb-actions-r { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .fb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--paper); font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; }
+    .fb-btn:hover { border-color: var(--ember); color: var(--amber); text-decoration: none; }
+    .fb-btn-primary { background: var(--ember); color: var(--ink); border-color: var(--ember); }
+    .fb-btn-primary:hover { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+
     /* Responsive (390 / 768 / 1440 zero overflow) */
     @media (max-width: 1180px) { .nav .nav-ext, .nav .nav-sep { display: none; } }
     @media (max-width: 900px) {
@@ -581,6 +609,7 @@ PAGE_TEMPLATE = r"""<!doctype html>
       .brand-sep { height: 16px; }
       .brand-sub { font-size: 11.5px; letter-spacing: 0.06em; }
       .nav a:not(.nav-cta) { display: none; }
+      .nav .nav-fb { font-size: 12px; padding: 6px 9px; }
       .nav .nav-cta { font-size: 12px; padding: 6px 10px; }
       .hero { padding: 20px 0 14px; }
       .kicker { font-size: 11px; padding: 4px 10px; margin-bottom: 10px; }
@@ -639,6 +668,7 @@ PAGE_TEMPLATE = r"""<!doctype html>
         <a class="nav-ext active" href="./" aria-current="page">BusinessMark</a>
         <a class="nav-ext" href="__QUANTMARK__" target="_blank" rel="noopener">QuantMark</a>
         <a class="nav-ext" href="__REALMARK__" target="_blank" rel="noopener">RealMark</a>
+        <button class="nav-fb" type="button" id="feedback-btn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Feedback</span></button>
         <a class="nav-cta" href="__REPO__" target="_blank" rel="noopener">GitHub Repo</a>
       </nav>
     </div>
@@ -842,6 +872,7 @@ PAGE_TEMPLATE = r"""<!doctype html>
         <a href="__REPO__" target="_blank" rel="noopener">kindlingai/businessmark</a>
         <a href="__QUANTMARK__" target="_blank" rel="noopener">QuantMark</a>
         <a href="__REALMARK__" target="_blank" rel="noopener">RealMark</a>
+        <button class="footer-fb" type="button" id="footer-feedback-btn">Send Feedback</button>
         <a href="./data/leaderboard.json" target="_blank" rel="noopener">Raw JSON</a>
       </div>
     </div>
@@ -868,6 +899,37 @@ PAGE_TEMPLATE = r"""<!doctype html>
     </div>
     <div class="drawer-body" id="d-body" role="tabpanel" tabindex="0"></div>
   </aside>
+
+  <div class="modal" id="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fb-title" aria-hidden="true" inert>
+    <div class="fb-head">
+      <h2 id="fb-title">Send Feedback on BusinessMark</h2>
+      <button class="close-btn" type="button" id="fb-close" aria-label="Close feedback">&times;</button>
+    </div>
+    <p class="fb-sub">Spot a bug, want a model or task added, or have thoughts on scoring or the UI? Your note opens as a pre-filled GitHub issue on <code>kindlingai/businessmark</code>.</p>
+    <div class="fb-topics" id="fb-topics" role="group" aria-label="Feedback category">
+      <button class="fb-topic active" type="button" data-topic="Metric / Methodology" aria-pressed="true">Metric / Methodology</button>
+      <button class="fb-topic" type="button" data-topic="UX / Chart" aria-pressed="false">UX / Chart</button>
+      <button class="fb-topic" type="button" data-topic="Model / Task Request" aria-pressed="false">Model / Task Request</button>
+      <button class="fb-topic" type="button" data-topic="Bug Report" aria-pressed="false">Bug Report</button>
+      <button class="fb-topic" type="button" data-topic="General" aria-pressed="false">General</button>
+    </div>
+    <div class="fb-field">
+      <label for="fb-summary">Short summary</label>
+      <input class="fb-input" id="fb-summary" type="text" placeholder="e.g. Add task pack for vendor invoicing or improve domain comparison view" maxlength="120">
+    </div>
+    <div class="fb-field">
+      <label for="fb-notes">Details</label>
+      <textarea class="fb-textarea" id="fb-notes" placeholder="Share what worked, what felt confusing, or what you would like to see next..."></textarea>
+    </div>
+    <div class="fb-ctx" id="fb-ctx"></div>
+    <div class="fb-actions">
+      <a href="__REPO__/issues" target="_blank" rel="noopener noreferrer" style="font-size:12.5px;color:var(--muted);">Browse open issues</a>
+      <div class="fb-actions-r">
+        <button class="fb-btn" type="button" id="fb-copy">Copy text</button>
+        <a class="fb-btn fb-btn-primary" id="fb-submit" href="__REPO__/issues/new?labels=feedback" target="_blank" rel="noopener noreferrer">Open GitHub Issue</a>
+      </div>
+    </div>
+  </div>
 
   <script type="application/json" id="lb-data">__DATA__</script>
   <script>
@@ -1259,10 +1321,55 @@ PAGE_TEMPLATE = r"""<!doctype html>
       state.active = null;
       var dr = $("drawer");
       dr.classList.remove("open"); dr.setAttribute("inert", ""); dr.setAttribute("aria-hidden", "true");
-      $("backdrop").classList.remove("open");
-      document.body.style.overflow = "";
+      if (!$("feedback-modal").classList.contains("open")) {
+        $("backdrop").classList.remove("open");
+        document.body.style.overflow = "";
+      }
       if (/^#model=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
       if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    var fbTopic = "Metric / Methodology", fbLastFocus = null;
+    function fbContextUrl() {
+      return shareBaseUrl() + (location.hash || "");
+    }
+    function fbBuildPayload() {
+      var sum = ($("fb-summary").value || "").trim();
+      var notes = ($("fb-notes").value || "").trim();
+      var title = "[Feedback][" + fbTopic + "] " + (sum || "BusinessMark feedback");
+      var body = [
+        "**Category:** " + fbTopic,
+        "**Page:** " + fbContextUrl(),
+        "**Viewport:** " + window.innerWidth + "x" + window.innerHeight,
+        "",
+        notes || "(Add your feedback details here)"
+      ].join("\n");
+      var href = REPO + "/issues/new?labels=feedback&title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
+      return { title: title, body: body, href: href };
+    }
+    function syncFeedbackUi() {
+      var p = fbBuildPayload();
+      $("fb-ctx").textContent = "Context attached: " + fbContextUrl();
+      $("fb-submit").href = p.href;
+    }
+    function openFeedback() {
+      hideTip(true);
+      fbLastFocus = document.activeElement;
+      syncFeedbackUi();
+      var m = $("feedback-modal");
+      m.classList.add("open"); m.removeAttribute("inert"); m.setAttribute("aria-hidden", "false");
+      $("backdrop").classList.add("open");
+      document.body.style.overflow = "hidden";
+      $("fb-summary").focus();
+    }
+    function closeFeedback() {
+      var m = $("feedback-modal");
+      if (!m.classList.contains("open")) return;
+      m.classList.remove("open"); m.setAttribute("inert", ""); m.setAttribute("aria-hidden", "true");
+      if (!state.active) {
+        $("backdrop").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      if (fbLastFocus && fbLastFocus.focus) fbLastFocus.focus();
     }
     function kv(k, v, wide) { return '<div class="kv' + (wide ? " wide" : "") + '"><dt>' + esc(k) + "</dt><dd>" + v + "</dd></div>"; }
     function sha(s) { return s ? esc(String(s).slice(0, 12)) : "n/a"; }
@@ -1455,8 +1562,37 @@ PAGE_TEMPLATE = r"""<!doctype html>
     $("lb-body").addEventListener("click", rowOpen); $("lb-body").addEventListener("keydown", rowKey);
     $("m-cards").addEventListener("click", rowOpen); $("m-cards").addEventListener("keydown", rowKey);
     $("drawer-close").addEventListener("click", closeDrawer);
-    $("backdrop").addEventListener("click", closeDrawer);
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeDrawer(); hideTip(true); } });
+    $("feedback-btn").addEventListener("click", openFeedback);
+    $("footer-feedback-btn").addEventListener("click", openFeedback);
+    $("fb-close").addEventListener("click", closeFeedback);
+    $("fb-topics").addEventListener("click", function (e) {
+      var b = e.target.closest(".fb-topic"); if (!b) return;
+      fbTopic = b.getAttribute("data-topic");
+      Array.prototype.forEach.call($("fb-topics").querySelectorAll(".fb-topic"), function (x) {
+        var on = x === b; x.classList.toggle("active", on); x.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      syncFeedbackUi();
+    });
+    $("fb-summary").addEventListener("input", syncFeedbackUi);
+    $("fb-notes").addEventListener("input", syncFeedbackUi);
+    $("fb-copy").addEventListener("click", function () {
+      var p = fbBuildPayload();
+      var txt = p.title + "\n\n" + p.body;
+      var b = $("fb-copy"), o = b.textContent;
+      var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = o; }, 1400); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done); else done();
+    });
+    $("backdrop").addEventListener("click", function () {
+      if ($("feedback-modal").classList.contains("open")) closeFeedback();
+      else closeDrawer();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        if ($("feedback-modal").classList.contains("open")) closeFeedback();
+        else closeDrawer();
+        hideTip(true);
+      }
+    });
     document.querySelector(".drawer-tabs").addEventListener("click", function (e) {
       var b = e.target.closest(".dtab"); if (!b) return;
       state.tab = b.getAttribute("data-dtab"); renderDrawer(); syncDrawerHash();
