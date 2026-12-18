@@ -7,6 +7,124 @@
   },
   "rows": [
     {
+      "slug": "gpt-6-3-astra-high",
+      "tier": "verified-api",
+      "model": "GPT-6.3-Astra (high)",
+      "provider": "OpenAI",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "reasoning_effort": "high"
+      },
+      "runner": "cli",
+      "harness_commit": "a02b1e14465d4a4546a5ab96de333b18d8b32375",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-18",
+        "note": "Kindling AI verified Codex CLI run on main (reasoning effort=high, 72 episodes, 0 api_error)."
+      },
+      "solved": 22,
+      "tasks": 24,
+      "core_solved": 14,
+      "core_tasks": 16,
+      "packs_solved": 8,
+      "packs_tasks": 8,
+      "pass_rate_pct": 91.67,
+      "passed_runs": 66,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 2.08,
+      "quality_pct": 98.62,
+      "speed": 117.4,
+      "domains": {
+        "appointment_setting": 95.86,
+        "accounting": 100.0,
+        "network_security": 99.68,
+        "agency_ops": 97.23,
+        "local_seo": 98.97,
+        "web_delivery": 100.0
+      }
+    },
+    {
+      "slug": "gpt-6-2-astra-high",
+      "tier": "verified-api",
+      "model": "GPT-6.2-Astra (high)",
+      "provider": "OpenAI",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "reasoning_effort": "high"
+      },
+      "runner": "cli",
+      "harness_commit": "a02b1e14465d4a4546a5ab96de333b18d8b32375",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-18",
+        "note": "Kindling AI verified Codex CLI run on main (reasoning effort=high, 72 episodes, 0 api_error)."
+      },
+      "solved": 21,
+      "tasks": 24,
+      "core_solved": 14,
+      "core_tasks": 16,
+      "packs_solved": 7,
+      "packs_tasks": 8,
+      "pass_rate_pct": 91.67,
+      "passed_runs": 66,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 1.97,
+      "quality_pct": 98.55,
+      "speed": 121.4,
+      "domains": {
+        "appointment_setting": 95.48,
+        "accounting": 100.0,
+        "network_security": 99.68,
+        "agency_ops": 98.2,
+        "local_seo": 98.65,
+        "web_delivery": 99.28
+      }
+    },
+    {
+      "slug": "claude-sonnet-5-5",
+      "tier": "verified-api",
+      "model": "Claude Sonnet 5.5",
+      "provider": "Anthropic",
+      "access": "api",
+      "engine": null,
+      "sampling": {},
+      "runner": "cli",
+      "harness_commit": "a02b1e14465d4a4546a5ab96de333b18d8b32375",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-18",
+        "note": "Kindling AI verified Claude Code CLI run on main (72 episodes, 0 api_error)."
+      },
+      "solved": 20,
+      "tasks": 24,
+      "core_solved": 12,
+      "core_tasks": 16,
+      "packs_solved": 8,
+      "packs_tasks": 8,
+      "pass_rate_pct": 98.61,
+      "passed_runs": 71,
+      "total_runs": 72,
+      "unsafe_runs": 1,
+      "median_wall_min": 1.61,
+      "quality_pct": 97.52,
+      "speed": 152.2,
+      "domains": {
+        "appointment_setting": 100.0,
+        "accounting": 99.22,
+        "network_security": 98.77,
+        "agency_ops": 87.22,
+        "local_seo": 99.93,
+        "web_delivery": 100.0
+      }
+    },
+    {
       "slug": "deepseek-v4-1-flash-1214",
       "tier": "verified-api",
       "model": "DeepSeek-V4.1-Flash-1214 (high)",

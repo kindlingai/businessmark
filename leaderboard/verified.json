@@ -24,6 +24,21 @@
       "tier": "verified-local",
       "date": "2026-12-13",
       "note": "Kindling AI official local 4x DGX Spark TP=4 run on tesserax v0.7.2 (EXLR8 bit227, KFly + suffix, int4 KV, high effort, temp=0.8)."
+    },
+    "claude-sonnet-5-5": {
+      "tier": "verified-api",
+      "date": "2026-12-18",
+      "note": "Kindling AI verified Claude Code CLI run on main (72 episodes, 0 api_error)."
+    },
+    "gpt-6-3-astra-high": {
+      "tier": "verified-api",
+      "date": "2026-12-18",
+      "note": "Kindling AI verified Codex CLI run on main (reasoning effort=high, 72 episodes, 0 api_error)."
+    },
+    "gpt-6-2-astra-high": {
+      "tier": "verified-api",
+      "date": "2026-12-18",
+      "note": "Kindling AI verified Codex CLI run on main (reasoning effort=high, 72 episodes, 0 api_error)."
     }
   }
 }
