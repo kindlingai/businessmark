@@ -169,4 +169,41 @@ def test_cli_builds_repo_leaderboard(tmp_path):
     out = tmp_path / "site"
     assert bs.main(["--out", str(out), "--no-git"]) == 0
     lb = json.loads((ROOT / "leaderboard" / "leaderboard.json").read_text())
-    assert len(json.loads((out / "data" / "leaderboard.json").read_text())["rows"]) == len(lb["rows"])
+    off = json.loads((ROOT / "leaderboard" / "official.json").read_text())
+    built = json.loads((out / "data" / "leaderboard.json").read_text())
+    assert built["tracks"]["official"] == len(off["rows"])
+    assert built["tracks"]["public"] == len(lb["rows"])
+    assert built["tracks"]["default"] == "official"
+    assert len(built["rows"]) == len(off["rows"]) + len(lb["rows"])
+    slugs = [r["slug"] for r in built["rows"]]
+    assert len(slugs) == len(set(slugs))
+
+
+def test_official_json_integrity_and_tracks(tmp_path):
+    off_path = ROOT / "leaderboard" / "official.json"
+    off_text = off_path.read_text(encoding="utf-8")
+    for d in DASHES:
+        assert d not in off_text
+    for b in BANNED:
+        assert b.lower() not in off_text.lower(), b
+    off = json.loads(off_text)
+    rows = off["rows"]
+    assert len(rows) >= 21
+    models = {r["model"] for r in rows}
+    assert "Claude Opus 5.5" in models
+    assert "GPT-6.3-Astra (high)" in models
+    assert "Mistral 5 Nano v2 (2x DGX Spark TP=2)" in models
+    for r in rows:
+        assert r["track"] == "official"
+        assert r["tier"] == "official"
+        assert "transcript" not in r and "episodes" not in r and "tool_trace" not in r
+        assert r["tasks"] == 24 and r["total_runs"] == 72
+        assert set(r["domains"]) == {d for d, _, _ in bs.DOMAINS}
+
+    out = tmp_path / "site"
+    assert bs.main(["--out", str(out), "--no-git"]) == 0
+    html = (out / "index.html").read_text(encoding="utf-8")
+    for needle in ('id="track-switch"', 'data-track="official"', 'data-track="public"', 'data-track="all"',
+                   'id="fb-website"', "Public · Verified API", "Official"):
+        assert needle in html, needle
+    assert "scatter" not in html.lower()

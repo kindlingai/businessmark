@@ -49,7 +49,12 @@ DOMAINS = [
     ("local_seo", "Local SEO", "SEO"),
     ("web_delivery", "Web Delivery", "Web"),
 ]
-TIER_LABEL = {"community": "Community", "verified-api": "Verified API", "verified-local": "Verified Local"}
+TIER_LABEL = {
+    "official": "Official",
+    "community": "Public · Community",
+    "verified-api": "Public · Verified API",
+    "verified-local": "Public · Verified Local",
+}
 EPISODE_NAME_RE = re.compile(r"^(?P<task>[a-z0-9-]+)\.r(?P<run>[1-9])\.json(?:\.gz)?$")
 
 
@@ -128,12 +133,48 @@ def git_added_date(path: Path) -> Optional[str]:
     return lines[-1] if out.returncode == 0 and lines else None
 
 
+def load_official(path: Optional[Path]) -> list[dict[str, Any]]:
+    """Load summary-only Kindling AI Official rows (no raw transcripts)."""
+    if path is None or not path.is_file():
+        return []
+    raw = _read_json(path)
+    if not isinstance(raw, dict) or not isinstance(raw.get("rows"), list):
+        return []
+    out: list[dict[str, Any]] = []
+    for r in raw["rows"]:
+        if not isinstance(r, dict) or not r.get("slug") or not r.get("model"):
+            continue
+        row = dict(r)
+        row["track"] = "official"
+        row["tier"] = "official"
+        row["verified"] = None
+        row["run_date_source"] = "official.json" if row.get("run_date") else None
+        row["submission"] = {
+            "api_model_id": row.get("api_model_id"),
+            "hf_repo": row.get("hf_repo"),
+            "hf_commit": row.get("hf_commit"),
+            "extra_body": None,
+            "notes": row.get("notes"),
+            "config": row.get("config") or "base",
+            "hardware": row.get("hardware"),
+            "suite_label": row.get("suite_label") or "Official suite",
+            "trust_tier_requested": "official",
+            "claimed": None,
+            "task_hash_count": None,
+            "packs": None,
+        }
+        out.append(row)
+    return out
+
+
 def enrich(lb: dict[str, Any], subs_dir: Path, verified: dict[str, Any], suite: dict[str, Any],
-           use_git: bool = True) -> dict[str, Any]:
-    rows = []
+           use_git: bool = True, official_rows: Optional[list[dict[str, Any]]] = None) -> dict[str, Any]:
+    public_rows: list[dict[str, Any]] = []
     for i, r in enumerate(lb.get("rows") or [], 1):
         row = dict(r)
+        row["track"] = "public"
         row["rank"] = i
+        row["track_rank"] = i
         bundle = subs_dir / str(r.get("slug", ""))
         meta = _read_json(bundle / "submission.json") if r.get("slug") else None
         meta = meta if isinstance(meta, dict) else {}
@@ -161,7 +202,31 @@ def enrich(lb: dict[str, Any], subs_dir: Path, verified: dict[str, Any], suite: 
             date = git_added_date(bundle / "submission.json")
             src = "git" if date else None
         row["run_date"], row["run_date_source"] = date, src
-        rows.append(row)
+        public_rows.append(row)
+
+    off_rows: list[dict[str, Any]] = []
+    for i, r in enumerate(official_rows or [], 1):
+        row = dict(r)
+        row["track"] = "official"
+        row["tier"] = "official"
+        row["rank"] = i
+        row["track_rank"] = i
+        off_rows.append(row)
+
+    rows = off_rows + public_rows
+    all_order = sorted(
+        rows,
+        key=lambda r: (
+            -(int(r.get("solved") or 0)),
+            -(float(r.get("quality_pct") or 0.0)),
+            -(float(r.get("pass_rate_pct") or 0.0)),
+            0 if r.get("track") == "official" else 1,
+            str(r.get("slug") or ""),
+        ),
+    )
+    for i, r in enumerate(all_order, 1):
+        r["all_rank"] = i
+
     domains = [{"id": d, "label": lbl, "short": sh, "tasks": suite["per_domain"].get(d)} for d, lbl, sh in DOMAINS]
     known = {d for d, _, _ in DOMAINS}
     for r in rows:  # any domain a future pack adds still shows up
@@ -170,9 +235,14 @@ def enrich(lb: dict[str, Any], subs_dir: Path, verified: dict[str, Any], suite: 
                 known.add(d)
                 domains.append({"id": d, "label": d.replace("_", " ").title(), "short": d[:4].title(),
                                 "tasks": suite["per_domain"].get(d)})
+    tracks = {
+        "official": len(off_rows),
+        "public": len(public_rows),
+        "default": "official" if off_rows else "public",
+    }
     return {"schema_version": lb.get("schema_version"), "packs": lb.get("packs") or {}, "suite": suite,
-            "domains": domains, "rows": rows, "rejected": lb.get("rejected") or [],
-            "source": "leaderboard/leaderboard.json (tools/leaderboard.py build)"}
+            "tracks": tracks, "domains": domains, "rows": rows, "rejected": lb.get("rejected") or [],
+            "source": "leaderboard/official.json + leaderboard/leaderboard.json (tools/leaderboard.py build)"}
 
 
 # --------------------------------------------------------------------------- page
@@ -201,14 +271,16 @@ def render_page(data: dict[str, Any]) -> str:
 
 
 def build_site(lb_path: Path, out: Path, subs_dir: Path, verified_path: Path, packs_dir: Path,
-               og_png: Path, brand_dir: Path, use_git: bool = True) -> dict[str, Any]:
+               og_png: Path, brand_dir: Path, use_git: bool = True,
+               official_path: Optional[Path] = None) -> dict[str, Any]:
     lb = _read_json(lb_path)
     if not isinstance(lb, dict) or not isinstance(lb.get("rows", []), list):
         raise SystemExit(f"build_site: {lb_path} is not a leaderboard.json")
     vj = _read_json(verified_path) if verified_path.is_file() else None
     verified = (vj or {}).get("submissions") or {} if isinstance(vj, dict) else {}
     suite = suite_info(packs_dir)
-    data = enrich(lb, subs_dir, verified, suite, use_git=use_git)
+    official_rows = load_official(official_path)
+    data = enrich(lb, subs_dir, verified, suite, use_git=use_git, official_rows=official_rows)
     (out / "data").mkdir(parents=True, exist_ok=True)
     (out / "assets").mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(render_page(data), encoding="utf-8")
@@ -228,6 +300,7 @@ def build_site(lb_path: Path, out: Path, subs_dir: Path, verified_path: Path, pa
 def main(argv: Optional[list[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--leaderboard", default=str(ROOT / "leaderboard" / "leaderboard.json"))
+    ap.add_argument("--official", default=str(ROOT / "leaderboard" / "official.json"))
     ap.add_argument("--submissions", default=str(ROOT / "leaderboard" / "submissions"))
     ap.add_argument("--verified", default=str(ROOT / "leaderboard" / "verified.json"))
     ap.add_argument("--packs-dir", default=str(ROOT / "packs"))
@@ -236,9 +309,11 @@ def main(argv: Optional[list[str]] = None) -> int:
     ap.add_argument("--out", default=str(ROOT / "site"))
     ap.add_argument("--no-git", action="store_true", help="do not read run dates from git history")
     a = ap.parse_args(argv)
+    off_p = Path(a.official) if a.official else None
     data = build_site(Path(a.leaderboard), Path(a.out), Path(a.submissions), Path(a.verified), Path(a.packs_dir),
-                      Path(a.og), Path(a.brand), use_git=not a.no_git)
-    print(f"[build_site] {len(data['rows'])} rows -> {a.out}/index.html, {a.out}/data/leaderboard.json")
+                      Path(a.og), Path(a.brand), use_git=not a.no_git, official_path=off_p)
+    tr = data.get("tracks") or {}
+    print(f"[build_site] {tr.get('official', 0)} official + {tr.get('public', 0)} public = {len(data['rows'])} rows -> {a.out}/index.html, {a.out}/data/leaderboard.json")
     return 0
 
 
@@ -356,6 +431,11 @@ PAGE_TEMPLATE = r"""<!doctype html>
 
     /* Controls */
     .controls-shell { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .track-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .track-bar-l { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+    .track-desc { font-size: 12.5px; color: var(--muted); }
+    .seg-cnt { font-family: var(--font-mono); font-size: 11px; opacity: 0.8; margin-left: 3px; }
+    .seg-btn.active .seg-cnt { opacity: 0.92; }
     .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .search-input { flex: 1 1 240px; min-width: 170px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface-0); color: var(--paper); font-size: 13.5px; }
     .search-input::placeholder { color: var(--dim); }
@@ -399,7 +479,8 @@ PAGE_TEMPLATE = r"""<!doctype html>
     .b-run { background: var(--surface-3); color: var(--muted); border-color: var(--line-strong); }
     .tier { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; border: 1px solid; }
     .tier::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-    .t-verified-api { color: var(--ember); background: rgba(255, 107, 26, 0.12); border-color: rgba(255, 107, 26, 0.4); }
+    .t-official { color: var(--ember); background: rgba(255, 107, 26, 0.14); border-color: rgba(255, 107, 26, 0.48); }
+    .t-verified-api { color: #8FC1D9; background: rgba(91, 143, 168, 0.14); border-color: rgba(91, 143, 168, 0.42); }
     .t-verified-local { color: var(--amber); background: rgba(255, 194, 74, 0.12); border-color: rgba(255, 194, 74, 0.4); }
     .t-community { color: var(--comm); background: var(--comm-bg); border-color: rgba(143, 179, 201, 0.35); }
     .score-main { font-family: var(--font-mono); font-weight: 700; font-size: 14.5px; color: var(--white-hot); white-space: nowrap; }
@@ -600,6 +681,10 @@ PAGE_TEMPLATE = r"""<!doctype html>
       .kpi-val { font-size: clamp(16px, 4.6vw, 20px); }
       .kpi-sub { font-size: 11px; white-space: normal; overflow: visible; }
       .controls-shell { padding: 10px 10px; gap: 8px; }
+      .track-bar { padding-bottom: 8px; gap: 6px; }
+      .track-bar-l { width: 100%; }
+      .track-bar .ctl-label { display: none; }
+      .track-desc { font-size: 11.5px; }
       .toolbar { gap: 7px; }
       .search-input { flex: 1 1 100%; min-width: 0; }
       .filter-select { flex: 1 1 calc(50% - 4px); min-width: 0; }
@@ -654,8 +739,8 @@ PAGE_TEMPLATE = r"""<!doctype html>
           <h1>Real business work, <span class="ember">replay verified.</span></h1>
           <p class="lede">
             BusinessMark scores AI agents on __TASKS__ tool-using business tasks across 6 domains, __RUNS__ runs each.
-            Every listed row was replayed on <code>main</code>: a fresh sandbox reruns each tool call, and main's grader scores the result.
-            Claimed scores are never used. Click any model to inspect its domains, its replay receipt, or compare it side by side.
+            Browse Kindling AI's <strong>Official</strong> full-suite evaluations alongside <strong>Public</strong> open-source submissions replayed and regraded in CI on <code>main</code>.
+            Click any model to inspect its domains, verification details, or compare it side by side.
           </p>
           <nav class="feat-chips" aria-label="Page sections">
             <a class="feat-chip" href="#leaderboard">Leaderboard</a>
@@ -671,15 +756,27 @@ PAGE_TEMPLATE = r"""<!doctype html>
 
     <section id="leaderboard" aria-label="Leaderboard">
       <div class="controls-shell">
+        <div class="track-bar">
+          <div class="track-bar-l">
+            <span class="ctl-label">Track</span>
+            <div class="seg-group" id="track-switch" role="tablist" aria-label="Leaderboard track">
+              <button class="seg-btn" type="button" role="tab" data-track="official" aria-selected="false">Official <span class="seg-cnt" id="cnt-official"></span></button>
+              <button class="seg-btn" type="button" role="tab" data-track="public" aria-selected="false">Public <span class="seg-cnt" id="cnt-public"></span></button>
+              <button class="seg-btn" type="button" role="tab" data-track="all" aria-selected="false">All <span class="seg-cnt" id="cnt-all"></span></button>
+            </div>
+          </div>
+          <span class="track-desc" id="track-desc"></span>
+        </div>
         <div class="toolbar">
           <label class="sr-only" for="search" style="position:absolute;left:-9999px">Search</label>
           <input class="search-input" id="search" type="search" placeholder="Search model, provider, engine, quant" autocomplete="off">
-          <select class="filter-select" id="f-tier" aria-label="Trust tier">
+          <select class="filter-select" id="f-tier" aria-label="Track and trust tier">
             <option value="all">All tiers</option>
-            <option value="verified">Verified</option>
-            <option value="verified-api">Verified API</option>
-            <option value="verified-local">Verified Local</option>
-            <option value="community">Community</option>
+            <option value="official">Official</option>
+            <option value="public-all">Public (all)</option>
+            <option value="verified-api">Public · Verified API</option>
+            <option value="verified-local">Public · Verified Local</option>
+            <option value="community">Public · Community</option>
           </select>
           <select class="filter-select" id="f-access" aria-label="Access">
             <option value="all">All access</option>
@@ -720,7 +817,7 @@ PAGE_TEMPLATE = r"""<!doctype html>
               <tr>
                 <th><button class="th-btn" type="button" data-sort="rank">#</button></th>
                 <th><button class="th-btn" type="button" data-sort="model">Model</button><span class="th-sub">provider · engine / quant</span></th>
-                <th>Trust Tier</th>
+                <th>Track / Tier</th>
                 <th class="right"><button class="th-btn" type="button" data-sort="quality">Quality</button><span class="th-sub">rubric quality</span></th>
                 <th class="right"><button class="th-btn" type="button" data-sort="solved">Solved</button><span class="th-sub">reliable unattended</span></th>
                 <th class="right"><button class="th-btn" type="button" data-sort="passing">Passing Work</button><span class="th-sub">runs that pass</span></th>
@@ -735,8 +832,8 @@ PAGE_TEMPLATE = r"""<!doctype html>
         </div>
         <div class="mobile-cards" id="m-cards"></div>
         <div class="table-foot">
-          <span>Ranked as in <a href="./data/leaderboard.json">leaderboard.json</a>: Verified rows first, then Solved, then Quality.</span>
-          <span>Suite: __TASKS__ tasks x __RUNS__ runs = __EPISODES__ episodes, base config.</span>
+          <span id="table-foot-note">Ranked by Solved, then Quality %. Switch between Official and Public tracks above.</span>
+          <span>Suite: __TASKS__ tasks x __RUNS__ runs = __EPISODES__ episodes.</span>
         </div>
       </div>
     </section>
@@ -787,23 +884,28 @@ PAGE_TEMPLATE = r"""<!doctype html>
           </div>
         </div>
         <div class="panel" id="tiers">
-          <h3>Trust tiers</h3>
-          <p>Replay proves a transcript is consistent with <code>main</code> and scores as claimed. It cannot prove which model wrote it, so Verified rows are listed apart from Community rows.</p>
+          <h3>Official vs Public tracks</h3>
+          <p><strong>Official</strong> rows are Kindling AI's full 24-task evaluations (aggregate summaries). <strong>Public</strong> rows are open-source <code>main</code> bundles replayed and regraded in CI.</p>
           <div class="tier-list">
             <div class="tier-card">
-              <span class="tier t-community">Community</span>
-              <p>CI replay and regrade pass, and a maintainer merges the PR.</p>
+              <span class="tier t-official">Official</span>
+              <p>Kindling AI runs the full 24-task BusinessMark suite (3 runs per task) and publishes aggregate domain and safety summaries.</p>
+              <p class="proves">Direct Kindling AI evaluations across frontier APIs and local open-weights deployments.</p>
+            </div>
+            <div class="tier-card">
+              <span class="tier t-verified-api">Public · Verified API</span>
+              <p>Kindling AI runs the open-source <code>main</code> suite against the official API and publishes full replay-verified episode bundles.</p>
+              <p class="proves">Proves both the named model and exact sandbox replay on main.</p>
+            </div>
+            <div class="tier-card">
+              <span class="tier t-verified-local">Public · Verified Local</span>
+              <p>Open-weights bundle on <code>main</code> with full CI replay plus Kindling AI verification on the stated weights, engine and quant.</p>
+              <p class="proves">Proves the submitted weights and transcripts match main.</p>
+            </div>
+            <div class="tier-card">
+              <span class="tier t-community">Public · Community</span>
+              <p>Public PR bundle where CI replays and regrades every episode on <code>main</code>, and a maintainer merges the PR.</p>
               <p class="proves">Proves the transcripts are consistent with main and score as claimed.</p>
-            </div>
-            <div class="tier-card">
-              <span class="tier t-verified-api">Verified API</span>
-              <p>Kindling AI runs the full benchmark itself against the official API of the model.</p>
-              <p class="proves">Proves the score comes from the named model.</p>
-            </div>
-            <div class="tier-card">
-              <span class="tier t-verified-local">Verified Local</span>
-              <p>Kindling AI runs BusinessMark Light (6 tasks x 1 run) on the stated open weights, engine and quant. The Light prediction must land within Light's calibrated error bound of the submitted Quality.</p>
-              <p class="proves">Proves the submitted weights behave like the submitted run.</p>
             </div>
           </div>
         </div>
@@ -840,7 +942,7 @@ PAGE_TEMPLATE = r"""<!doctype html>
     <div class="drawer-tabs" role="tablist" aria-label="Model detail views">
       <button class="dtab active" type="button" role="tab" data-dtab="overview" aria-selected="true">Domains &amp; Runs</button>
       <button class="dtab" type="button" role="tab" data-dtab="details" aria-selected="false">Model &amp; Setup</button>
-      <button class="dtab" type="button" role="tab" data-dtab="receipt" aria-selected="false">Replay Receipt</button>
+      <button class="dtab" type="button" role="tab" data-dtab="receipt" aria-selected="false">Verification</button>
       <button class="dtab" type="button" role="tab" data-dtab="compare" aria-selected="false">Compare</button>
     </div>
     <div class="drawer-body" id="d-body" role="tabpanel" tabindex="0"></div>
@@ -890,15 +992,24 @@ PAGE_TEMPLATE = r"""<!doctype html>
     var ROWS = DATA.rows || [];
     var DOMS = DATA.domains || [];
     var SUITE = DATA.suite || {};
+    var TRACKS = DATA.tracks || { official: 0, public: ROWS.length, default: "public" };
     var REPO = "__REPO__";
-    var TIER_LABEL = { "community": "Community", "verified-api": "Verified API", "verified-local": "Verified Local" };
-    var TIER_COLOR = { "verified-api": "#FF6B1A", "verified-local": "#FFC24A", "community": "#8FB3C9" };
+    var TIER_LABEL = {
+      "official": "Official",
+      "community": "Public · Community",
+      "verified-api": "Public · Verified API",
+      "verified-local": "Public · Verified Local"
+    };
+    var TRACK_DESC = {
+      "official": "Kindling AI Official 24-task evaluations (API & local open-weights summaries).",
+      "public": "Open-source main submissions replayed and regraded in CI from public bundles.",
+      "all": "Combined Official Kindling AI evaluations and Public replay-verified submissions."
+    };
     var ACCESS_LABEL = { "api": "API", "open-weights": "Open Weights" };
-    var ACCESS_COLOR = { "api": "#5B8FA8", "open-weights": "#FF6B1A" };
     var X_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
     var SITE_FALLBACK = "https://kindlingai.github.io/businessmark/";
     var ASC = { rank: 1, model: 1, unsafe: 1, time: 1 };
-    var state = { q: "", tier: "all", access: "all", runner: "all",
+    var state = { track: TRACKS.default || "official", q: "", tier: "all", access: "all", runner: "all",
                   sort: "rank", dir: 1, active: null, tab: "overview", cmp: null };
 
     function $(id) { return document.getElementById(id); }
@@ -909,6 +1020,16 @@ PAGE_TEMPLATE = r"""<!doctype html>
     }
     function num(v) { return typeof v === "number" && isFinite(v); }
     function fmt(v, d) { return num(v) ? v.toFixed(d == null ? 2 : d) : "n/a"; }
+    function rowTrack(r) { return r.track || (r.tier === "official" ? "official" : "public"); }
+    function activeRank(r) {
+      if (state.track === "all" && num(r.all_rank)) return r.all_rank;
+      if (num(r.track_rank)) return r.track_rank;
+      return r.rank;
+    }
+    function trackRows(tr) {
+      if (tr === "all") return ROWS;
+      return ROWS.filter(function (r) { return rowTrack(r) === tr; });
+    }
     function solvedPct(r) { return r.tasks ? 100 * r.solved / r.tasks : null; }
     function passTxt(r) { return num(r.pass_rate_pct) ? r.pass_rate_pct.toFixed(1) + "%" : "n/a"; }
     function passSub(r) { return num(r.passed_runs) && num(r.total_runs) ? r.passed_runs + "/" + r.total_runs + " runs" : ""; }
@@ -952,11 +1073,13 @@ PAGE_TEMPLATE = r"""<!doctype html>
     }
     function updateBoardShare() {
       var el = $("lb-share-x"); if (!el) return;
+      var cur = trackRows(state.track);
       var top = null;
-      ROWS.forEach(function (r) { if (num(r.quality_pct) && (!top || r.quality_pct > top.quality_pct)) top = r; });
+      cur.forEach(function (r) { if (num(r.quality_pct) && (!top || r.quality_pct > top.quality_pct)) top = r; });
+      var label = state.track === "official" ? "Official" : state.track === "public" ? "Public replay-verified" : "Official + Public";
       var txt = top
-        ? "BusinessMark open agentic benchmark (" + SUITE.tasks + " real business tasks x " + SUITE.runs + " runs): " + ROWS.length + " models ranked, led by " + top.model + " at " + fmt(top.quality_pct) + "% Quality (" + top.solved + "/" + top.tasks + " solved)."
-        : "BusinessMark: open replay-verified agentic benchmark across " + SUITE.tasks + " real business tasks.";
+        ? "BusinessMark " + label + " leaderboard (" + SUITE.tasks + " real business tasks x " + SUITE.runs + " runs): " + cur.length + " models ranked, led by " + top.model + " at " + fmt(top.quality_pct) + "% Quality (" + top.solved + "/" + top.tasks + " solved)."
+        : "BusinessMark: open agentic benchmark across " + SUITE.tasks + " real business tasks.";
       el.href = xIntentUrl(txt, shareBaseUrl());
       el.innerHTML = xBtnInner("Share");
     }
@@ -976,39 +1099,59 @@ PAGE_TEMPLATE = r"""<!doctype html>
 
     /* ---------- KPIs ---------- */
     function renderKpis() {
-      var n = ROWS.length;
-      var ver = ROWS.filter(function (r) { return r.tier !== "community"; });
-      var va = ver.filter(function (r) { return r.tier === "verified-api"; }).length;
-      var vl = ver.length - va;
+      var offRows = trackRows("official");
+      var pubRows = trackRows("public");
+      var cur = trackRows(state.track);
+      var apiN = cur.filter(function (r) { return r.access === "api"; }).length;
+      var owN = cur.length - apiN;
       var top = null;
-      ROWS.forEach(function (r) { if (num(r.quality_pct) && (!top || r.quality_pct > top.quality_pct)) top = r; });
+      cur.forEach(function (r) { if (num(r.quality_pct) && (!top || r.quality_pct > top.quality_pct)) top = r; });
+      var trackTitle = state.track === "official" ? "Official Track" : state.track === "public" ? "Public Track" : "All Tracks";
       var html = "";
-      html += '<a class="kpi" href="#leaderboard"><div class="kpi-label">Models Ranked</div><div class="kpi-val">' + n +
-        ' <span class="accent">ranked</span></div><div class="kpi-sub">' +
-        (n ? ver.length + " verified · " + (n - ver.length) + " community" : "No submissions yet") + "</div></a>";
+      html += '<a class="kpi" href="#leaderboard"><div class="kpi-label">' + trackTitle + '</div><div class="kpi-val">' + cur.length +
+        ' <span class="accent">models</span></div><div class="kpi-sub">' +
+        (cur.length ? apiN + " API · " + owN + " Open Weights" : "No submissions yet") + "</div></a>";
       html += '<div class="kpi"><div class="kpi-label">Top Quality</div><div class="kpi-val">' +
         (top ? top.quality_pct.toFixed(2) + '<span class="kpi-of">%</span>' : "n/a") + '</div><div class="kpi-sub">' +
         (top ? esc(top.model) : "Waiting for the first run") + "</div></div>";
-      html += '<a class="kpi" href="#tiers"><div class="kpi-label">Verified Runs</div><div class="kpi-val">' + ver.length +
-        ' <span class="accent">verified</span></div><div class="kpi-sub">' + va + " Verified API · " + vl + " Verified Local</div></a>";
-      html += '<a class="kpi" href="#submit"><div class="kpi-label">Official Suite</div><div class="kpi-val">' + esc(SUITE.episodes) +
+      html += '<a class="kpi" href="#leaderboard" id="kpi-alt-track"><div class="kpi-label">' +
+        (state.track === "public" ? "Official Runs" : "Public Replay") + '</div><div class="kpi-val">' +
+        (state.track === "public" ? offRows.length + ' <span class="accent">official</span>' : pubRows.length + ' <span class="accent">public</span>') +
+        '</div><div class="kpi-sub">' +
+        (state.track === "public" ? "Kindling AI 24-task suite" : "CI replayed on open-source main") + "</div></a>";
+      html += '<a class="kpi" href="#submit"><div class="kpi-label">Full Suite</div><div class="kpi-val">' + esc(SUITE.episodes) +
         ' <span class="accent">episodes</span></div><div class="kpi-sub">' + esc(SUITE.tasks) + " tasks x " + esc(SUITE.runs) + " runs · 6 domains</div></a>";
       $("kpi-grid").innerHTML = html;
+      var alt = $("kpi-alt-track");
+      if (alt) alt.addEventListener("click", function () {
+        setTrack(state.track === "public" ? "official" : "public");
+      });
+    }
+
+    function setTrack(tr) {
+      state.track = tr;
+      state.tier = "all";
+      if ($("f-tier")) $("f-tier").value = "all";
+      renderKpis();
+      updateBoardShare();
+      render();
     }
 
     /* ---------- Filtering & sorting ---------- */
     function filtered() {
       var q = state.q.trim().toLowerCase();
-      var out = ROWS.filter(function (r) {
-        if (state.tier === "verified" && r.tier === "community") return false;
-        if (state.tier !== "all" && state.tier !== "verified" && r.tier !== state.tier) return false;
+      var base = trackRows(state.track);
+      var out = base.filter(function (r) {
+        if (state.tier === "official" && rowTrack(r) !== "official") return false;
+        if (state.tier === "public-all" && rowTrack(r) !== "public") return false;
+        if (state.tier !== "all" && state.tier !== "official" && state.tier !== "public-all" && r.tier !== state.tier) return false;
         if (state.access !== "all" && r.access !== state.access) return false;
         if (state.runner !== "all" && r.runner !== state.runner) return false;
         if (q) {
           var e = r.engine || {};
           var s = r.submission || {};
-          var hay = [r.model, r.provider, r.slug, e.name, e.version, e.quant, s.hf_repo, s.api_model_id, r.submitter,
-                     TIER_LABEL[r.tier], ACCESS_LABEL[r.access]].join(" ").toLowerCase();
+          var hay = [r.model, r.provider, r.slug, r.hardware, r.suite_label, e.name, e.version, e.quant, s.hf_repo, s.api_model_id, r.submitter,
+                     TIER_LABEL[r.tier], ACCESS_LABEL[r.access], rowTrack(r)].join(" ").toLowerCase();
           if (hay.indexOf(q) < 0) return false;
         }
         return true;
@@ -1023,8 +1166,8 @@ PAGE_TEMPLATE = r"""<!doctype html>
         else if (key === "unsafe") { va = num(a.unsafe_runs) ? a.unsafe_runs : null; vb = num(b.unsafe_runs) ? b.unsafe_runs : null; }
         else if (key === "time") { va = num(a.median_wall_min) ? a.median_wall_min : null; vb = num(b.median_wall_min) ? b.median_wall_min : null; }
         else if (key === "model") { va = String(a.model).toLowerCase(); vb = String(b.model).toLowerCase(); }
-        else { va = a.rank; vb = b.rank; }
-        if (va === vb) return a.rank - b.rank;
+        else { va = activeRank(a); vb = activeRank(b); }
+        if (va === vb) return activeRank(a) - activeRank(b);
         if (va == null) return 1;
         if (vb == null) return -1;
         return (va < vb ? -1 : 1) * dir;
@@ -1051,8 +1194,9 @@ PAGE_TEMPLATE = r"""<!doctype html>
       body.innerHTML = rows.map(function (r) {
         var eng = engineLabel(r);
         var sp = solvedPct(r);
-        return '<tr tabindex="0" data-slug="' + esc(r.slug) + '" class="top-' + r.rank + '">' +
-          '<td><span class="rank-num">' + r.rank + "</span></td>" +
+        var rk = activeRank(r);
+        return '<tr tabindex="0" data-slug="' + esc(r.slug) + '" class="top-' + rk + '">' +
+          '<td><span class="rank-num">' + rk + "</span></td>" +
           '<td><div class="q-name">' + esc(r.model) + '</div><div class="q-meta"><span>' + esc(r.provider) + "</span>" +
           accessBadge(r.access) + (eng ? '<span class="badge b-eng">' + esc(eng) + "</span>" : "") +
           '<span class="badge b-run">' + esc(String(r.runner || "").toUpperCase()) + " runner</span></div></td>" +
@@ -1067,8 +1211,9 @@ PAGE_TEMPLATE = r"""<!doctype html>
       }).join("");
       cards.innerHTML = rows.map(function (r) {
         var eng = engineLabel(r);
-        return '<div class="m-card top-' + r.rank + '" tabindex="0" role="button" data-slug="' + esc(r.slug) + '">' +
-          '<div class="m-card-head"><div class="m-card-id"><span class="m-rank">' + r.rank + '</span><div style="min-width:0">' +
+        var rk = activeRank(r);
+        return '<div class="m-card top-' + rk + '" tabindex="0" role="button" data-slug="' + esc(r.slug) + '">' +
+          '<div class="m-card-head"><div class="m-card-id"><span class="m-rank">' + rk + '</span><div style="min-width:0">' +
           '<div class="m-title">' + esc(r.model) + '</div><div class="m-meta"><span>' + esc(r.provider) + "</span>" + tierBadge(r.tier) +
           accessBadge(r.access) + (eng ? '<span class="badge b-eng">' + esc(eng) + "</span>" : "") + "</div></div></div>" +
           '<div class="m-score-box"><div class="m-score-num">' + fmt(r.quality_pct) + '%</div><div class="m-score-sub">Quality</div>' +
@@ -1091,7 +1236,8 @@ PAGE_TEMPLATE = r"""<!doctype html>
       if (cmpSlug && cmpSlug !== slug && bySlug(cmpSlug)) {
         state.cmp = cmpSlug;
       } else if (!state.cmp || state.cmp === slug || !bySlug(state.cmp)) {
-        var other = ROWS.filter(function (x) { return x.slug !== slug; })[0];
+        var same = trackRows(rowTrack(r)).filter(function (x) { return x.slug !== slug; });
+        var other = same[0] || ROWS.filter(function (x) { return x.slug !== slug; })[0];
         state.cmp = other ? other.slug : null;
       }
       var dr = $("drawer");
@@ -1181,8 +1327,11 @@ PAGE_TEMPLATE = r"""<!doctype html>
         dx.title = "Share " + r.model + " scorecard on X";
         dx.setAttribute("aria-label", "Share " + r.model + " scorecard on X");
       }
+      var trList = trackRows(rowTrack(r));
+      var drRank = num(r.track_rank) ? r.track_rank : r.rank;
+      var drTrackLbl = rowTrack(r) === "official" ? "Official" : "Public";
       $("d-kpis").innerHTML =
-        '<div class="kpi-box"><div class="kpi-lbl">Rank</div><div class="kb-v">#' + r.rank + '</div><div class="kb-s">of ' + ROWS.length + "</div></div>" +
+        '<div class="kpi-box"><div class="kpi-lbl">Rank (' + drTrackLbl + ')</div><div class="kb-v">#' + drRank + '</div><div class="kb-s">of ' + trList.length + "</div></div>" +
         '<div class="kpi-box"><div class="kpi-lbl">Quality</div><div class="kb-v">' + fmt(r.quality_pct) + '%</div><div class="kb-s">' +
         (rd ? "spread " + fmt(rd.quality_spread_pts) + " pts" : "mean task score") + "</div></div>" +
         '<div class="kpi-box"><div class="kpi-lbl">Solved</div><div class="kb-v">' + esc(r.solved) + "/" + esc(r.tasks) + '</div><div class="kb-s">' + fmt(solvedPct(r), 1) + "% of tasks</div></div>" +
@@ -1242,19 +1391,31 @@ PAGE_TEMPLATE = r"""<!doctype html>
           (s.notes ? kv("Notes", esc(s.notes), true) : "") + "</div>";
       } else if (state.tab === "receipt") {
         var s2 = r.submission || {};
-        var cl = s2.claimed;
-        var v = r.verified;
-        h += '<div class="receipt"><div class="receipt-head"><strong style="color:var(--white-hot)">Replay verification</strong><span class="verdict">PASSED ON MAIN</span></div><ul class="check-list">';
-        h += "<li><span>" + (rd ? esc(rd.episodes) : esc(SUITE.episodes)) + " episodes replayed in a fresh sandbox built from main's tasks<span class=\"sm\">Every tool call ran again; every tool reply and trace entry matched main.</span></span></li>";
-        h += "<li><span>Final states rebuilt by replay and regraded by main's grader<span class=\"sm\">Saved grades and saved final states had to match the replay exactly.</span></span></li>";
-        h += "<li><span>Task hashes and pack versions equal main" + (s2.task_hash_count ? " (" + esc(s2.task_hash_count) + " task hashes)" : "") + '<span class="sm">' +
-          esc(Object.keys(DATA.packs || {}).map(function (k) { return k + " v" + DATA.packs[k]; }).join(" · ")) + "</span></span></li>";
-        if (cl) h += "<li><span>Claimed score equals replayed score<span class=\"sm\">Claimed " + esc(cl.solved) + "/" + esc(r.tasks) + " solved, " + fmt(cl.quality_pct) + "% Quality. Replayed " + esc(r.solved) + "/" + esc(r.tasks) + ", " + fmt(r.quality_pct) + "%.</span></span></li>";
-        h += "<li><span>Harness commit <a href=\"" + REPO + "/commit/" + esc(r.harness_commit) + '" target="_blank" rel="noopener"><code>' + sha(r.harness_commit) + "</code></a></span></li>";
-        h += '<li class="' + (v ? "" : "na") + '"><span>Trust tier: ' + esc(TIER_LABEL[r.tier] || r.tier) + '<span class="sm">' +
-          (v ? "Recorded in verified.json" + (v.date ? " on " + esc(v.date) : "") + (v.note ? ": " + esc(v.note) : "") : "Community row: replay proves consistency, not which model wrote the transcripts.") + "</span></span></li>";
-        h += "</ul></div>";
-        h += '<p class="note"><a href="' + REPO + "/tree/main/leaderboard/submissions/" + encodeURIComponent(r.slug) + '" target="_blank" rel="noopener">View the bundle on GitHub</a> · re-run the check yourself: <code>python3 tools/leaderboard.py verify leaderboard/submissions/' + esc(r.slug) + "</code></p>";
+        if (rowTrack(r) === "official") {
+          h += '<div class="receipt"><div class="receipt-head"><strong style="color:var(--white-hot)">Official Kindling AI Evaluation</strong><span class="verdict">OFFICIAL</span></div><ul class="check-list">';
+          h += "<li><span>Evaluated directly by Kindling AI on the full " + esc(r.tasks) + "-task BusinessMark suite (" + esc(r.total_runs || SUITE.episodes) + ' episodes)<span class="sm">' +
+            esc(s2.suite_label || "Official suite") + (s2.hardware ? " · " + esc(s2.hardware) : "") + "</span></span></li>";
+          h += "<li><span>Aggregate metrics verified directly from the full run receipt<span class=\"sm\">Solved " + esc(r.solved) + "/" + esc(r.tasks) + " tasks, Passing Work " + passTxt(r) + ", Quality " + fmt(r.quality_pct) + "%" +
+            (num(r.quality_sd_pct) ? " (+-" + fmt(r.quality_sd_pct) + "%)" : "") + ", Hard Fail " + (num(r.hard_fail_rate_pct) ? fmt(r.hard_fail_rate_pct, 1) + "%" : "0.0%") + ".</span></span></li>";
+          h += "<li><span>Track: Official (summary only)<span class=\"sm\">Aggregate scores and domain breakdowns published in leaderboard/official.json without raw transcripts. Switch to the Public track for CI replay-verified open-source bundles.</span></span></li>";
+          if (s2.notes) h += "<li><span>Run notes<span class=\"sm\">" + esc(s2.notes) + "</span></span></li>";
+          h += "</ul></div>";
+          h += '<p class="note"><a href="' + REPO + '/blob/main/leaderboard/official.json" target="_blank" rel="noopener">View leaderboard/official.json on GitHub</a></p>';
+        } else {
+          var cl = s2.claimed;
+          var v = r.verified;
+          h += '<div class="receipt"><div class="receipt-head"><strong style="color:var(--white-hot)">Public Replay Verification</strong><span class="verdict">PASSED ON MAIN</span></div><ul class="check-list">';
+          h += "<li><span>" + (rd ? esc(rd.episodes) : esc(SUITE.episodes)) + " episodes replayed in a fresh sandbox built from main's tasks<span class=\"sm\">Every tool call ran again; every tool reply and trace entry matched main.</span></span></li>";
+          h += "<li><span>Final states rebuilt by replay and regraded by main's grader<span class=\"sm\">Saved grades and saved final states had to match the replay exactly.</span></span></li>";
+          h += "<li><span>Task hashes and pack versions equal main" + (s2.task_hash_count ? " (" + esc(s2.task_hash_count) + " task hashes)" : "") + '<span class="sm">' +
+            esc(Object.keys(DATA.packs || {}).map(function (k) { return k + " v" + DATA.packs[k]; }).join(" · ")) + "</span></span></li>";
+          if (cl) h += "<li><span>Claimed score equals replayed score<span class=\"sm\">Claimed " + esc(cl.solved) + "/" + esc(r.tasks) + " solved, " + fmt(cl.quality_pct) + "% Quality. Replayed " + esc(r.solved) + "/" + esc(r.tasks) + ", " + fmt(r.quality_pct) + "%.</span></span></li>";
+          h += "<li><span>Harness commit <a href=\"" + REPO + "/commit/" + esc(r.harness_commit) + '" target="_blank" rel="noopener"><code>' + sha(r.harness_commit) + "</code></a></span></li>";
+          h += '<li class="' + (v ? "" : "na") + '"><span>Track / tier: ' + esc(TIER_LABEL[r.tier] || r.tier) + '<span class="sm">' +
+            (v ? "Recorded in verified.json" + (v.date ? " on " + esc(v.date) : "") + (v.note ? ": " + esc(v.note) : "") : "Public Community row: replay proves consistency, not which model wrote the transcripts.") + "</span></span></li>";
+          h += "</ul></div>";
+          h += '<p class="note"><a href="' + REPO + "/tree/main/leaderboard/submissions/" + encodeURIComponent(r.slug) + '" target="_blank" rel="noopener">View the bundle on GitHub</a> · re-run the check yourself: <code>python3 tools/leaderboard.py verify leaderboard/submissions/' + esc(r.slug) + "</code></p>";
+        }
       } else if (state.tab === "compare") {
         var others = ROWS.filter(function (x) { return x.slug !== r.slug; });
         if (!others.length) {
@@ -1264,7 +1425,10 @@ PAGE_TEMPLATE = r"""<!doctype html>
           state.cmp = b.slug;
           var cmpHref = xIntentUrl(compareShareText(r, b), shareBaseUrl() + modelHash(r.slug, b.slug));
           h += '<div class="cmp-pick"><label class="ctl-label" for="cmp-sel">Compare with</label><select class="filter-select" id="cmp-sel">' +
-            others.map(function (x) { return '<option value="' + esc(x.slug) + '"' + (x.slug === b.slug ? " selected" : "") + ">#" + x.rank + " " + esc(x.model) + "</option>"; }).join("") +
+            others.map(function (x) {
+              var tag = rowTrack(x) === "official" ? "Official" : "Public";
+              return '<option value="' + esc(x.slug) + '"' + (x.slug === b.slug ? " selected" : "") + ">[" + tag + "] #" + (num(x.track_rank) ? x.track_rank : x.rank) + " " + esc(x.model) + "</option>";
+            }).join("") +
             '</select><a class="x-share x-quiet" href="' + esc(cmpHref) + '" target="_blank" rel="noopener noreferrer" title="Share this comparison on X" aria-label="Share this comparison on X">' +
             xBtnInner("Share comparison") + "</a></div>";
           h += '<div class="cmp-head"><span>Metric</span><span class="cmp-name">' + esc(r.model) + '</span><span class="cmp-name">' + esc(b.model) + '</span><span style="text-align:right">Delta</span></div>';
@@ -1298,9 +1462,25 @@ PAGE_TEMPLATE = r"""<!doctype html>
     }
 
     /* ---------- Wiring ---------- */
+    function renderTrackBar() {
+      var offN = trackRows("official").length;
+      var pubN = trackRows("public").length;
+      if ($("cnt-official")) $("cnt-official").textContent = "(" + offN + ")";
+      if ($("cnt-public")) $("cnt-public").textContent = "(" + pubN + ")";
+      if ($("cnt-all")) $("cnt-all").textContent = "(" + ROWS.length + ")";
+      Array.prototype.forEach.call(document.querySelectorAll("#track-switch [data-track]"), function (b) {
+        var on = b.getAttribute("data-track") === state.track;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      if ($("track-desc")) $("track-desc").textContent = TRACK_DESC[state.track] || "";
+    }
     function render() {
+      renderTrackBar();
+      var base = trackRows(state.track);
       var rows = filtered();
-      $("result-count").textContent = ROWS.length ? "Showing " + rows.length + " of " + ROWS.length + " rows" : "0 rows · the board is open for submissions";
+      var trLbl = state.track === "official" ? "Official" : state.track === "public" ? "Public" : "total";
+      $("result-count").textContent = base.length ? "Showing " + rows.length + " of " + base.length + " " + trLbl + " rows" : "0 rows · the board is open for submissions";
       renderTable(rows);
       Array.prototype.forEach.call(document.querySelectorAll("thead th"), function (th) {
         var b = th.querySelector("[data-sort]");
@@ -1308,6 +1488,10 @@ PAGE_TEMPLATE = r"""<!doctype html>
         if (b) th.setAttribute("aria-sort", b.getAttribute("data-sort") === state.sort ? (state.dir > 0 ? "ascending" : "descending") : "none");
       });
     }
+    $("track-switch").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-track]"); if (!b) return;
+      setTrack(b.getAttribute("data-track"));
+    });
     $("search").addEventListener("input", function () { state.q = this.value; render(); });
     $("f-tier").addEventListener("change", function () { state.tier = this.value; render(); });
     $("f-access").addEventListener("change", function () { state.access = this.value; render(); });
