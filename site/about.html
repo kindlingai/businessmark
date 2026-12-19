@@ -214,6 +214,19 @@
       .about-hero { padding: 28px 0 22px; }
     }
     @media (max-width: 460px) { .nav .nav-fb span { display: none; } }
+    /* Mobile / touch UX: inputs >= 16px so iOS Safari never auto-zooms, 44px tap targets on touch. */
+    .touch-only { display: none; }
+    @media (max-width: 768px), (pointer: coarse) {
+      input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea { font-size: 16px !important; }
+    }
+    @media (pointer: coarse), (max-width: 768px) {
+      .touch-only { display: inline; }
+      .mouse-only { display: none; }
+    }
+    @media (pointer: coarse) {
+      .seg-btn, .filter-select, .search-input, .link-btn, .copy-btn, .close-btn, .dtab, .fb-topic, .fb-btn, .nav-fb, .footer-fb { min-height: 44px; }
+      .close-btn { min-width: 44px; }
+    }
   </style>
 </head>
 <body>
@@ -464,6 +477,7 @@
   <script>
   (function () {
     "use strict";
+    var IS_TOUCH = window.matchMedia("(pointer: coarse)").matches || window.innerWidth <= 768;
     var REPO = "https://github.com/kindlingai/businessmark";
     var SITE_FALLBACK = "https://kindlingai.github.io/businessmark/about.html";
     var fbTopic = "Metric / Methodology", fbLastFocus = null, fbOpenedAt = 0;
@@ -505,7 +519,8 @@
       m.classList.add("open"); m.removeAttribute("inert"); m.setAttribute("aria-hidden", "false");
       $("backdrop").classList.add("open");
       document.body.style.overflow = "hidden";
-      $("fb-summary").focus();
+      /* No autofocus on touch: it pops the iOS keyboard over the modal. */
+      if (!IS_TOUCH) $("fb-summary").focus();
     }
     function closeFeedback() {
       var m = $("feedback-modal");

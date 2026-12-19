@@ -466,3 +466,80 @@ def test_light_check(honest, tmp_path):
     eps[0]["grade"]["score"] = 0.1  # a tampered Light run must not count
     light.write_text(json.dumps({"episodes": eps}, default=str))
     assert not lb.light_check(honest, light)["ok"]
+
+
+# ---------------------------------------------------------------- mobile UX (site templates in tools/build_site.py)
+
+def test_mobile_site_static_contract():
+    """Touch: no keyboard-popping autofocus, inputs >= 16px (no iOS auto-zoom), no em-dashes in public HTML."""
+    import build_site as bs
+    for tpl in (bs.PAGE_TEMPLATE, bs.ABOUT_TEMPLATE):
+        assert 'var IS_TOUCH = window.matchMedia("(pointer: coarse)").matches || window.innerWidth <= 768;' in tpl
+        assert 'select, textarea { font-size: 16px !important; }' in tpl
+        assert '\n      $("fb-summary").focus();' not in tpl, "feedback summary must not autofocus on touch"
+        assert "—" not in tpl and "&mdash;" not in tpl
+    for name in ("index.html", "about.html"):
+        p = ROOT / "site" / name
+        if p.is_file():
+            assert "—" not in p.read_text(encoding="utf-8"), f"em-dash in site/{name}"
+
+
+def test_mobile_open_states_no_overflow_and_input_font(tmp_path):
+    """Playwright touch emulation at 375/390/430: no horizontal overflow (closed, drawer, feedback), inputs >= 16px,
+    feedback modal does not focus the text field, engine badges stay inside their cards."""
+    sync_api = pytest.importorskip("playwright.sync_api")
+    import functools, http.server, socketserver, threading
+    import build_site as bs
+    out = tmp_path / "site"
+    bs.main(["--out", str(out), "--no-git"])
+
+    class _Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    srv = socketserver.TCPServer(("127.0.0.1", 0), functools.partial(_Quiet, directory=str(out)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    port = srv.server_address[1]
+    probe = """() => {
+      const bad = [];
+      document.querySelectorAll('input,select,textarea').forEach(e => {
+        if (['checkbox','radio','hidden'].includes(e.type)) return;
+        const f = parseFloat(getComputedStyle(e).fontSize); if (f < 16) bad.push(e.id + ':' + f);
+      });
+      const spill = [];
+      document.querySelectorAll('.m-card').forEach(c => {
+        const cr = c.getBoundingClientRect(); if (!cr.width) return;
+        c.querySelectorAll('.badge').forEach(b => { const r = b.getBoundingClientRect();
+          if (r.width && r.right > cr.right + 0.5) spill.push(b.textContent.slice(0, 40)); });
+      });
+      return {sw: document.documentElement.scrollWidth, iw: innerWidth,
+              active: document.activeElement ? document.activeElement.id : '', small: bad, spill};
+    }"""
+    try:
+        with sync_api.sync_playwright() as pw:
+            browser = pw.chromium.launch(headless=True)
+            try:
+                for vw, vh in ((375, 667), (390, 844), (430, 932)):
+                    ctx = browser.new_context(viewport={"width": vw, "height": vh}, is_mobile=True, has_touch=True)
+                    page = ctx.new_page()
+                    for name in ("index.html", "about.html"):
+                        page.goto(f"http://127.0.0.1:{port}/{name}", wait_until="networkidle")
+                        r = page.evaluate(probe)
+                        assert r["sw"] <= r["iw"], (name, vw, r)
+                        assert r["small"] == [], (name, vw, r)
+                        assert r["spill"] == [], (name, vw, r)
+                        page.tap("#feedback-btn")
+                        page.wait_for_timeout(150)
+                        r = page.evaluate(probe)
+                        assert r["active"] != "fb-summary", f"{name} {vw}px: feedback field auto-focused on touch"
+                        assert r["sw"] <= r["iw"], (name, vw, "feedback open", r)
+                    page.goto(f"http://127.0.0.1:{port}/index.html", wait_until="networkidle")
+                    page.locator(".m-card").first.tap()
+                    page.wait_for_timeout(200)
+                    r = page.evaluate(probe)
+                    assert r["sw"] <= r["iw"], (vw, "drawer open", r)
+                    ctx.close()
+            finally:
+                browser.close()
+    finally:
+        srv.shutdown()
+        srv.server_close()

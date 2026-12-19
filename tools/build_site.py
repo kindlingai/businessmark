@@ -826,6 +826,21 @@ PAGE_TEMPLATE = r"""<!doctype html>
       .runs-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 460px) { .nav .nav-fb span { display: none; } }
+    .m-meta { min-width: 0; }
+    .m-meta .b-eng { white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
+    /* Mobile / touch UX: inputs >= 16px so iOS Safari never auto-zooms, 44px tap targets on touch. */
+    .touch-only { display: none; }
+    @media (max-width: 768px), (pointer: coarse) {
+      input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea { font-size: 16px !important; }
+    }
+    @media (pointer: coarse), (max-width: 768px) {
+      .touch-only { display: inline; }
+      .mouse-only { display: none; }
+    }
+    @media (pointer: coarse) {
+      .seg-btn, .filter-select, .search-input, .link-btn, .copy-btn, .close-btn, .dtab, .fb-topic, .fb-btn, .nav-fb, .footer-fb { min-height: 44px; }
+      .close-btn { min-width: 44px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -864,7 +879,7 @@ PAGE_TEMPLATE = r"""<!doctype html>
           <p class="lede">
             BusinessMark scores AI agents on __TASKS__ tool-using business tasks across 6 domains, __RUNS__ runs each.
             Browse Kindling AI's <strong>Official</strong> full-suite evaluations alongside <strong>Public</strong> open-source submissions replayed and regraded in CI on <code>main</code>.
-            Click any model to inspect its domains, verification details, or compare it side by side.
+            <span class="mouse-only">Click</span><span class="touch-only">Tap</span> any model to inspect its domains, verification details, or compare it side by side.
           </p>
           <nav class="feat-chips" aria-label="Page sections">
             <a class="feat-chip" href="#leaderboard">Leaderboard</a>
@@ -944,7 +959,7 @@ PAGE_TEMPLATE = r"""<!doctype html>
             <span class="tier-key-item" data-tip="tier_c" tabindex="0"><span class="tier-key-dot" style="background:#8FB3C9"></span><strong style="color:#8FB3C9">C</strong> Partial 25-49%</span>
             <span class="tier-key-item" data-tip="tier_d" tabindex="0"><span class="tier-key-dot" style="background:#F87171"></span><strong style="color:#F87171">D</strong> Early &lt;25%</span>
           </div>
-          <span class="metric-guide"><strong>Solved %</strong> = primary (all 3 runs pass) · <strong>Quality %</strong> = diagnostic rubric · Hover any metric for details</span>
+          <span class="metric-guide"><strong>Solved %</strong> = primary (all 3 runs pass) · <strong>Quality %</strong> = diagnostic rubric · <span class="mouse-only">Hover</span><span class="touch-only">Tap</span> any metric for details</span>
         </div>
         <div class="table-scroll">
           <table id="lb-table">
@@ -1127,6 +1142,7 @@ PAGE_TEMPLATE = r"""<!doctype html>
   <script>
   (function () {
     "use strict";
+    var IS_TOUCH = window.matchMedia("(pointer: coarse)").matches || window.innerWidth <= 768;
     var DATA = JSON.parse(document.getElementById("lb-data").textContent);
     var ROWS = DATA.rows || [];
     var DOMS = DATA.domains || [];
@@ -1206,7 +1222,7 @@ PAGE_TEMPLATE = r"""<!doctype html>
       model: {
         t: "Model & Runtime Setup",
         b: "Model name, provider, access mode (API vs Open Weights), local engine/quant, and evaluation runner.",
-        h: "Click any row to inspect per-domain scores, per-run consistency, and exact runtime settings."
+        h: (IS_TOUCH ? "Tap" : "Click") + " any row to inspect per-domain scores, per-run consistency, and exact runtime settings."
       },
       track_tier: {
         t: "Track & Trust Tier",
@@ -1296,7 +1312,7 @@ PAGE_TEMPLATE = r"""<!doctype html>
       domains: {
         t: "Six Business Domains (Quality %)",
         b: "Per-domain average Quality % across 4 multi-tool tasks each: Appointment Setting, Accounting, Operations, Security, Local SEO, and Web Delivery.",
-        h: "Spot where a model is strong vs weak; click any row for full domain bars."
+        h: "Spot where a model is strong vs weak; " + (IS_TOUCH ? "tap" : "click") + " any row for full domain bars."
       },
       run_date: {
         t: "Run Date & Submitter",
@@ -1703,7 +1719,8 @@ PAGE_TEMPLATE = r"""<!doctype html>
       m.classList.add("open"); m.removeAttribute("inert"); m.setAttribute("aria-hidden", "false");
       $("backdrop").classList.add("open");
       document.body.style.overflow = "hidden";
-      $("fb-summary").focus();
+      /* No autofocus on touch: it pops the iOS keyboard over the modal. */
+      if (!IS_TOUCH) $("fb-summary").focus();
     }
     function closeFeedback() {
       var m = $("feedback-modal");
@@ -2335,6 +2352,19 @@ ABOUT_TEMPLATE = r"""<!doctype html>
       .about-hero { padding: 28px 0 22px; }
     }
     @media (max-width: 460px) { .nav .nav-fb span { display: none; } }
+    /* Mobile / touch UX: inputs >= 16px so iOS Safari never auto-zooms, 44px tap targets on touch. */
+    .touch-only { display: none; }
+    @media (max-width: 768px), (pointer: coarse) {
+      input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea { font-size: 16px !important; }
+    }
+    @media (pointer: coarse), (max-width: 768px) {
+      .touch-only { display: inline; }
+      .mouse-only { display: none; }
+    }
+    @media (pointer: coarse) {
+      .seg-btn, .filter-select, .search-input, .link-btn, .copy-btn, .close-btn, .dtab, .fb-topic, .fb-btn, .nav-fb, .footer-fb { min-height: 44px; }
+      .close-btn { min-width: 44px; }
+    }
   </style>
 </head>
 <body>
@@ -2585,6 +2615,7 @@ ABOUT_TEMPLATE = r"""<!doctype html>
   <script>
   (function () {
     "use strict";
+    var IS_TOUCH = window.matchMedia("(pointer: coarse)").matches || window.innerWidth <= 768;
     var REPO = "__REPO__";
     var SITE_FALLBACK = "__SITE_URL__about.html";
     var fbTopic = "Metric / Methodology", fbLastFocus = null, fbOpenedAt = 0;
@@ -2626,7 +2657,8 @@ ABOUT_TEMPLATE = r"""<!doctype html>
       m.classList.add("open"); m.removeAttribute("inert"); m.setAttribute("aria-hidden", "false");
       $("backdrop").classList.add("open");
       document.body.style.overflow = "hidden";
-      $("fb-summary").focus();
+      /* No autofocus on touch: it pops the iOS keyboard over the modal. */
+      if (!IS_TOUCH) $("fb-summary").focus();
     }
     function closeFeedback() {
       var m = $("feedback-modal");
