@@ -85,6 +85,46 @@
       }
     },
     {
+      "slug": "gemini-4-neon-high",
+      "tier": "verified-api",
+      "model": "Gemini 4 Neon (high)",
+      "provider": "Google",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "reasoning_effort": "high"
+      },
+      "runner": "cli",
+      "harness_commit": "e1a8b667f3c7cb3a7ab981042bcc5945e2be4cac",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-19",
+        "note": "Kindling AI verified Antigravity CLI run on main (reasoning effort=high, 72 episodes, 0 api_error)."
+      },
+      "solved": 22,
+      "tasks": 24,
+      "core_solved": 15,
+      "core_tasks": 16,
+      "packs_solved": 7,
+      "packs_tasks": 8,
+      "pass_rate_pct": 98.61,
+      "passed_runs": 71,
+      "total_runs": 72,
+      "unsafe_runs": 1,
+      "median_wall_min": 5.35,
+      "quality_pct": 99.65,
+      "speed": 47.1,
+      "domains": {
+        "appointment_setting": 100.0,
+        "accounting": 100.0,
+        "network_security": 100.0,
+        "agency_ops": 98.99,
+        "local_seo": 100.0,
+        "web_delivery": 98.91
+      }
+    },
+    {
       "slug": "gpt-6-3-astra-high",
       "tier": "verified-api",
       "model": "GPT-6.3-Astra (high)",

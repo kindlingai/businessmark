@@ -59,6 +59,11 @@
       "tier": "verified-api",
       "date": "2026-12-19",
       "note": "Kindling AI verified Z.ai API run on main (temperature=0.0, 72 episodes, 0 api_error)."
+    },
+    "gemini-4-neon-high": {
+      "tier": "verified-api",
+      "date": "2026-12-19",
+      "note": "Kindling AI verified Antigravity CLI run on main (reasoning effort=high, 72 episodes, 0 api_error)."
     }
   }
 }
