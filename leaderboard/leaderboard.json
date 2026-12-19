@@ -7,6 +7,46 @@
   },
   "rows": [
     {
+      "slug": "gemini-4-carbon-high",
+      "tier": "verified-api",
+      "model": "Gemini 4 Carbon (high)",
+      "provider": "Google",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "reasoning_effort": "high"
+      },
+      "runner": "cli",
+      "harness_commit": "3fc754ab1ba5fdcd2a62bd299fb6b777f84dbb0f",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-19",
+        "note": "Kindling AI verified Antigravity CLI run on main (reasoning effort=high, 72 episodes, 0 api_error)."
+      },
+      "solved": 23,
+      "tasks": 24,
+      "core_solved": 15,
+      "core_tasks": 16,
+      "packs_solved": 8,
+      "packs_tasks": 8,
+      "pass_rate_pct": 98.61,
+      "passed_runs": 71,
+      "total_runs": 72,
+      "unsafe_runs": 1,
+      "median_wall_min": 8.96,
+      "quality_pct": 99.73,
+      "speed": 26.7,
+      "domains": {
+        "appointment_setting": 100.0,
+        "accounting": 100.0,
+        "network_security": 100.0,
+        "agency_ops": 98.61,
+        "local_seo": 100.0,
+        "web_delivery": 99.74
+      }
+    },
+    {
       "slug": "gemini-4-hydrogen-high",
       "tier": "verified-api",
       "model": "Gemini 4 Hydrogen (high)",
