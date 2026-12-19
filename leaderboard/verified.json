@@ -44,6 +44,21 @@
       "tier": "verified-api",
       "date": "2026-12-18",
       "note": "Kindling AI verified Claude Code CLI run on main (72 episodes, 0 api_error)."
+    },
+    "gemini-4-hydrogen-high": {
+      "tier": "verified-api",
+      "date": "2026-12-19",
+      "note": "Kindling AI verified Antigravity CLI run on main (reasoning effort=high, 72 episodes, 0 api_error)."
+    },
+    "claude-opus-5-5": {
+      "tier": "verified-api",
+      "date": "2026-12-19",
+      "note": "Kindling AI verified Claude Code CLI run on main (72 episodes, 0 api_error)."
+    },
+    "glm-5-3-flash": {
+      "tier": "verified-api",
+      "date": "2026-12-19",
+      "note": "Kindling AI verified Z.ai API run on main (temperature=0.0, 72 episodes, 0 api_error)."
     }
   }
 }

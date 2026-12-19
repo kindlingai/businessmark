@@ -7,6 +7,84 @@
   },
   "rows": [
     {
+      "slug": "gemini-4-hydrogen-high",
+      "tier": "verified-api",
+      "model": "Gemini 4 Hydrogen (high)",
+      "provider": "Google",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "reasoning_effort": "high"
+      },
+      "runner": "cli",
+      "harness_commit": "d985d071c916a88d56464bf017ba585b68eb2db6",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-19",
+        "note": "Kindling AI verified Antigravity CLI run on main (reasoning effort=high, 72 episodes, 0 api_error)."
+      },
+      "solved": 23,
+      "tasks": 24,
+      "core_solved": 15,
+      "core_tasks": 16,
+      "packs_solved": 8,
+      "packs_tasks": 8,
+      "pass_rate_pct": 100.0,
+      "passed_runs": 72,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 2.47,
+      "quality_pct": 99.52,
+      "speed": 98.0,
+      "domains": {
+        "appointment_setting": 100.0,
+        "accounting": 99.29,
+        "network_security": 97.95,
+        "agency_ops": 100.0,
+        "local_seo": 100.0,
+        "web_delivery": 99.87
+      }
+    },
+    {
+      "slug": "claude-opus-5-5",
+      "tier": "verified-api",
+      "model": "Claude Opus 5.5",
+      "provider": "Anthropic",
+      "access": "api",
+      "engine": null,
+      "sampling": {},
+      "runner": "cli",
+      "harness_commit": "d985d071c916a88d56464bf017ba585b68eb2db6",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-19",
+        "note": "Kindling AI verified Claude Code CLI run on main (72 episodes, 0 api_error)."
+      },
+      "solved": 22,
+      "tasks": 24,
+      "core_solved": 15,
+      "core_tasks": 16,
+      "packs_solved": 7,
+      "packs_tasks": 8,
+      "pass_rate_pct": 94.44,
+      "passed_runs": 68,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 2.59,
+      "quality_pct": 99.66,
+      "speed": 90.9,
+      "domains": {
+        "appointment_setting": 99.81,
+        "accounting": 100.0,
+        "network_security": 99.89,
+        "agency_ops": 99.1,
+        "local_seo": 99.17,
+        "web_delivery": 100.0
+      }
+    },
+    {
       "slug": "gpt-6-3-astra-high",
       "tier": "verified-api",
       "model": "GPT-6.3-Astra (high)",
@@ -326,6 +404,46 @@
         "agency_ops": 90.05,
         "local_seo": 91.34,
         "web_delivery": 99.97
+      }
+    },
+    {
+      "slug": "glm-5-3-flash",
+      "tier": "verified-api",
+      "model": "GLM-5.3-Flash",
+      "provider": "Z.ai",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "temperature": 0.0
+      },
+      "runner": "api",
+      "harness_commit": "d985d071c916a88d56464bf017ba585b68eb2db6",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-19",
+        "note": "Kindling AI verified Z.ai API run on main (temperature=0.0, 72 episodes, 0 api_error)."
+      },
+      "solved": 11,
+      "tasks": 24,
+      "core_solved": 6,
+      "core_tasks": 16,
+      "packs_solved": 5,
+      "packs_tasks": 8,
+      "pass_rate_pct": 79.17,
+      "passed_runs": 57,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 4.24,
+      "quality_pct": 92.81,
+      "speed": 59.1,
+      "domains": {
+        "appointment_setting": 84.31,
+        "accounting": 96.6,
+        "network_security": 88.99,
+        "agency_ops": 90.59,
+        "local_seo": 97.24,
+        "web_delivery": 99.11
       }
     },
     {
