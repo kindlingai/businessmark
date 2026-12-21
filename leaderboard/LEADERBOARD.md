@@ -17,7 +17,7 @@ Every row was replayed through main's sandbox and grader; claimed scores are nev
 | 5 | Gemini 4 Hydrogen (high) <br><sub>Google</sub> | Verified API | 23/24 | 15/16 | 8/8 | 99.52% | @kindlingai |
 | 6 | Gemini 4 Neon (xhigh) <br><sub>Google</sub> | Verified API | 22/24 | 14/16 | 8/8 | 99.74% | @kindlingai |
 | 7 | Claude Opus 5.5 (max) <br><sub>Anthropic</sub> | Verified API | 22/24 | 14/16 | 8/8 | 99.72% | @kindlingai |
-| 8 | Claude Opus 5.5 <br><sub>Anthropic</sub> | Verified API | 22/24 | 15/16 | 7/8 | 99.66% | @kindlingai |
+| 8 | Claude Opus 5.5 (default) <br><sub>Anthropic</sub> | Verified API | 22/24 | 15/16 | 7/8 | 99.66% | @kindlingai |
 | 9 | Gemini 4 Neon (high) <br><sub>Google</sub> | Verified API | 22/24 | 15/16 | 7/8 | 99.65% | @kindlingai |
 | 10 | Gemini 4 Hydrogen (xhigh) <br><sub>Google</sub> | Verified API | 22/24 | 14/16 | 8/8 | 99.16% | @kindlingai |
 | 11 | GPT-6.2-Astra (max) <br><sub>OpenAI</sub> | Verified API | 22/24 | 14/16 | 8/8 | 98.80% | @kindlingai |
@@ -25,22 +25,22 @@ Every row was replayed through main's sandbox and grader; claimed scores are nev
 | 13 | GPT-6.2-Sol (max) <br><sub>OpenAI</sub> | Verified API | 22/24 | 14/16 | 8/8 | 98.47% | @kindlingai |
 | 14 | GPT-6.3-Astra (max) <br><sub>OpenAI</sub> | Verified API | 21/24 | 13/16 | 8/8 | 98.59% | @kindlingai |
 | 15 | GPT-6.2-Astra (high) <br><sub>OpenAI</sub> | Verified API | 21/24 | 14/16 | 7/8 | 98.55% | @kindlingai |
-| 16 | Claude Sonnet 5.5 <br><sub>Anthropic</sub> | Verified API | 20/24 | 12/16 | 8/8 | 97.52% | @kindlingai |
+| 16 | Claude Sonnet 5.5 (default) <br><sub>Anthropic</sub> | Verified API | 20/24 | 12/16 | 8/8 | 97.52% | @kindlingai |
 | 17 | DeepSeek-V4.1-Flash-1214 (high) <br><sub>DeepSeek</sub> | Verified API | 19/24 | 12/16 | 7/8 | 95.18% | @kindlingai |
 | 18 | GPT-6.1-Terra (max) <br><sub>OpenAI</sub> | Verified API | 17/24 | 10/16 | 7/8 | 94.13% | @kindlingai |
 | 19 | GLM-5.3 (max) <br><sub>Z.ai</sub> | Verified API | 15/24 | 9/16 | 6/8 | 95.93% | @kindlingai |
-| 20 | GLM-5.3 <br><sub>Z.ai</sub> | Verified API | 15/24 | 8/16 | 7/8 | 95.44% | @kindlingai |
+| 20 | GLM-5.3 (default) <br><sub>Z.ai</sub> | Verified API | 15/24 | 8/16 | 7/8 | 95.44% | @kindlingai |
 | 21 | Claude Haiku 5.5 (max) <br><sub>Anthropic</sub> | Verified API | 15/24 | 10/16 | 5/8 | 95.22% | @kindlingai |
-| 22 | Hy4-Flash EXLR8 K4 (1x DGX Spark) <br><sub>Tencent / Kindling AI, tesserax exlr8-k4</sub> | Verified Local | 14/24 | 10/16 | 4/8 | 97.14% | @kindlingai |
+| 22 | Hy4-Flash EXLR8 K4 (1x DGX Spark, default) <br><sub>Tencent / Kindling AI, tesserax exlr8-k4</sub> | Verified Local | 14/24 | 10/16 | 4/8 | 97.14% | @kindlingai |
 | 23 | DeepSeek-V4-Pro-0813 (high) <br><sub>DeepSeek</sub> | Verified API | 14/24 | 10/16 | 4/8 | 90.53% | @kindlingai |
 | 24 | Qwen4-35B-A3B (xhigh) <br><sub>Qwen</sub> | Verified API | 12/24 | 7/16 | 5/8 | 94.51% | @kindlingai |
-| 25 | Claude Haiku 5.5 <br><sub>Anthropic</sub> | Verified API | 12/24 | 8/16 | 4/8 | 92.94% | @kindlingai |
-| 26 | Qwen4-35B-A3B BF16 (1x DGX Spark) <br><sub>Qwen / Kindling AI, tesserax bf16</sub> | Verified Local | 12/24 | 6/16 | 6/8 | 92.69% | @kindlingai |
-| 27 | GLM-5.3-Flash <br><sub>Z.ai</sub> | Verified API | 11/24 | 6/16 | 5/8 | 92.81% | @kindlingai |
+| 25 | Claude Haiku 5.5 (default) <br><sub>Anthropic</sub> | Verified API | 12/24 | 8/16 | 4/8 | 92.94% | @kindlingai |
+| 26 | Qwen4-35B-A3B BF16 (1x DGX Spark, default) <br><sub>Qwen / Kindling AI, tesserax bf16</sub> | Verified Local | 12/24 | 6/16 | 6/8 | 92.69% | @kindlingai |
+| 27 | GLM-5.3-Flash (default) <br><sub>Z.ai</sub> | Verified API | 11/24 | 6/16 | 5/8 | 92.81% | @kindlingai |
 | 28 | GLM-5.3-Flash (max) <br><sub>Z.ai</sub> | Verified API | 10/24 | 6/16 | 4/8 | 91.29% | @kindlingai |
-| 29 | Qwen4-35B-A3B FP8 (1x DGX Spark) <br><sub>Qwen / Kindling AI, tesserax fp8</sub> | Verified Local | 9/24 | 4/16 | 5/8 | 94.08% | @kindlingai |
+| 29 | Qwen4-35B-A3B FP8 (1x DGX Spark, default) <br><sub>Qwen / Kindling AI, tesserax fp8</sub> | Verified Local | 9/24 | 4/16 | 5/8 | 94.08% | @kindlingai |
 | 30 | GPT-6-Luna (max) <br><sub>OpenAI</sub> | Verified API | 9/24 | 4/16 | 5/8 | 93.83% | @kindlingai |
-| 31 | GLM-5.3 EXLR8 bit227 (4x Spark TP=4) <br><sub>Z.ai / Kindling AI, tesserax exlr8-bit227</sub> | Verified Local | 9/24 | 5/16 | 4/8 | 92.72% | @kindlingai |
+| 31 | GLM-5.3 EXLR8 bit227 (4x Spark TP=4, high) <br><sub>Z.ai / Kindling AI, tesserax exlr8-bit227</sub> | Verified Local | 9/24 | 5/16 | 4/8 | 92.72% | @kindlingai |
 
 ## Community
 

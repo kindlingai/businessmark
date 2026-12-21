@@ -1,12 +1,13 @@
 {
   "model": {
-    "name": "GLM-5.3",
+    "name": "GLM-5.3 (default)",
     "provider": "Z.ai",
     "access": "api",
     "api_model_id": "glm-5.3"
   },
   "sampling": {
-    "temperature": 0.0
+    "temperature": 0.0,
+    "reasoning_effort": "default"
   },
   "extra_body": {},
   "runner": "api",

@@ -1,13 +1,14 @@
 {
   "slug": "glm-5-3-flash",
   "model": {
-    "name": "GLM-5.3-Flash",
+    "name": "GLM-5.3-Flash (default)",
     "provider": "Z.ai",
     "access": "api",
     "api_model_id": "glm-5.3-flash"
   },
   "sampling": {
-    "temperature": 0.0
+    "temperature": 0.0,
+    "reasoning_effort": "default"
   },
   "runner": "api",
   "trust_tier_requested": "verified-api",

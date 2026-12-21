@@ -1,7 +1,7 @@
 {
   "slug": "qwen4-35b-a3b-fp8-tp1",
   "model": {
-    "name": "Qwen4-35B-A3B FP8 (1x DGX Spark)",
+    "name": "Qwen4-35B-A3B FP8 (1x DGX Spark, default)",
     "provider": "Qwen / Kindling AI",
     "access": "open-weights",
     "hf_repo": "Qwen/Qwen4-35B-A3B-FP8",
@@ -16,7 +16,8 @@
     "temperature": 1.0,
     "top_p": 0.95,
     "top_k": 20,
-    "min_p": 0.0
+    "min_p": 0.0,
+    "reasoning_effort": "default"
   },
   "extra_body": {
     "top_p": 0.95,

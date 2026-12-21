@@ -1,6 +1,6 @@
 {
   "model": {
-    "name": "GLM-5.3 EXLR8 bit227 (4x Spark TP=4)",
+    "name": "GLM-5.3 EXLR8 bit227 (4x Spark TP=4, high)",
     "provider": "Z.ai / Kindling AI",
     "access": "open-weights",
     "hf_repo": "kindlingai/glm-5.3-exlr8-k2-k3-k4",

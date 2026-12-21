@@ -1,7 +1,7 @@
 {
   "slug": "hy4-flash-exlr8-k4-tp1",
   "model": {
-    "name": "Hy4-Flash EXLR8 K4 (1x DGX Spark)",
+    "name": "Hy4-Flash EXLR8 K4 (1x DGX Spark, default)",
     "provider": "Tencent / Kindling AI",
     "access": "open-weights",
     "hf_repo": "kindlingai/Hy4-flash-exlr8-k2-k3-k4",
@@ -16,7 +16,8 @@
     "temperature": 0.6,
     "top_p": 0.95,
     "top_k": 20,
-    "min_p": 0.05
+    "min_p": 0.05,
+    "reasoning_effort": "default"
   },
   "extra_body": {
     "top_p": 0.95,

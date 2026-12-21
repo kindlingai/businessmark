@@ -192,7 +192,7 @@ def test_official_json_integrity_and_tracks(tmp_path):
     rows = off["rows"]
     assert len(rows) >= 20
     models = {r["model"] for r in rows}
-    assert "Claude Opus 5.5" in models
+    assert "Claude Opus 5.5 (default)" in models
     assert "GPT-6.3-Astra (high)" in models
     assert "official-mistral-5-nano-v2-tp2" not in {r["slug"] for r in rows}
     assert "hardened" not in off_text.lower()

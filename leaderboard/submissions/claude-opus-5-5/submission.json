@@ -1,12 +1,14 @@
 {
   "slug": "claude-opus-5-5",
   "model": {
-    "name": "Claude Opus 5.5",
+    "name": "Claude Opus 5.5 (default)",
     "provider": "Anthropic",
     "access": "api",
     "api_model_id": "claude-opus-5-5"
   },
-  "sampling": {},
+  "sampling": {
+    "reasoning_effort": "default"
+  },
   "runner": "cli",
   "trust_tier_requested": "verified-api",
   "submitter": {

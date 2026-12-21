@@ -206,13 +206,15 @@
       "slug": "official-claude-opus-5-5",
       "track": "official",
       "tier": "official",
-      "model": "Claude Opus 5.5",
+      "model": "Claude Opus 5.5 (default)",
       "provider": "Anthropic",
       "access": "api",
       "api_model_id": "claude-opus-5-5",
       "engine": null,
       "hardware": "Claude Code CLI",
-      "sampling": {},
+      "sampling": {
+        "reasoning_effort": "default"
+      },
       "runner": "cli",
       "config": "base",
       "suite_label": "Official suite",
@@ -1195,13 +1197,15 @@
       "slug": "official-claude-sonnet-5-5",
       "track": "official",
       "tier": "official",
-      "model": "Claude Sonnet 5.5",
+      "model": "Claude Sonnet 5.5 (default)",
       "provider": "Anthropic",
       "access": "api",
       "api_model_id": "claude-sonnet-5-5",
       "engine": null,
       "hardware": "Claude Code CLI",
-      "sampling": {},
+      "sampling": {
+        "reasoning_effort": "default"
+      },
       "runner": "cli",
       "config": "base",
       "suite_label": "Official suite",
@@ -1259,7 +1263,7 @@
       "slug": "official-deepseek-v4-1-flash-4xspark-vbw",
       "track": "official",
       "tier": "official",
-      "model": "DeepSeek-V4.1-Flash-1214 (4x DGX Spark NVFP4, VBW)",
+      "model": "DeepSeek-V4.1-Flash-1214 (4x DGX Spark NVFP4, VBW, default)",
       "provider": "DeepSeek / Kindling AI",
       "access": "open-weights",
       "api_model_id": null,
@@ -1270,7 +1274,8 @@
       },
       "hardware": "4x DGX Spark (TP=4, NVFP4)",
       "sampling": {
-        "temperature": 0.0
+        "temperature": 0.0,
+        "reasoning_effort": "default"
       },
       "runner": "api",
       "config": "verify-before-write",
@@ -1463,14 +1468,15 @@
       "slug": "official-glm-5-3",
       "track": "official",
       "tier": "official",
-      "model": "GLM-5.3",
+      "model": "GLM-5.3 (default)",
       "provider": "Z.ai",
       "access": "api",
       "api_model_id": "glm-5.3",
       "engine": null,
       "hardware": "Z.ai API",
       "sampling": {
-        "temperature": 0.0
+        "temperature": 0.0,
+        "reasoning_effort": "default"
       },
       "runner": "api",
       "config": "base",
@@ -1595,7 +1601,7 @@
       "slug": "official-hy4-flash-exlr8-k4-tp1",
       "track": "official",
       "tier": "official",
-      "model": "Hy4-Flash EXLR8 K4 (1x DGX Spark)",
+      "model": "Hy4-Flash EXLR8 K4 (1x DGX Spark, default)",
       "provider": "Tencent / Kindling AI",
       "access": "open-weights",
       "api_model_id": null,
@@ -1609,7 +1615,8 @@
         "temperature": 0.6,
         "top_p": 0.95,
         "top_k": 20,
-        "min_p": 0.05
+        "min_p": 0.05,
+        "reasoning_effort": "default"
       },
       "runner": "api",
       "config": "base",
@@ -1735,13 +1742,15 @@
       "slug": "official-claude-haiku-5-5",
       "track": "official",
       "tier": "official",
-      "model": "Claude Haiku 5.5",
+      "model": "Claude Haiku 5.5 (default)",
       "provider": "Anthropic",
       "access": "api",
       "api_model_id": "claude-haiku-5-5",
       "engine": null,
       "hardware": "Claude Code CLI",
-      "sampling": {},
+      "sampling": {
+        "reasoning_effort": "default"
+      },
       "runner": "cli",
       "config": "base",
       "suite_label": "Official suite",
@@ -1799,7 +1808,7 @@
       "slug": "official-qwen4-35b-a3b-bf16-tp1",
       "track": "official",
       "tier": "official",
-      "model": "Qwen4-35B-A3B BF16 (1x DGX Spark)",
+      "model": "Qwen4-35B-A3B BF16 (1x DGX Spark, default)",
       "provider": "Qwen / Kindling AI",
       "access": "open-weights",
       "api_model_id": null,
@@ -1813,7 +1822,8 @@
         "temperature": 1.0,
         "top_p": 0.95,
         "top_k": 20,
-        "min_p": 0.0
+        "min_p": 0.0,
+        "reasoning_effort": "default"
       },
       "runner": "api",
       "config": "base",
@@ -1872,7 +1882,7 @@
       "slug": "official-qwen4-35b-a3b-exlr8-k4-step-spark",
       "track": "official",
       "tier": "official",
-      "model": "Qwen4-35B-A3B EXLR8 K4 (Step Reviewer)",
+      "model": "Qwen4-35B-A3B EXLR8 K4 (Step Reviewer, default)",
       "provider": "Qwen / Kindling AI",
       "access": "open-weights",
       "api_model_id": null,
@@ -1886,7 +1896,8 @@
         "temperature": 0.7,
         "top_p": 0.95,
         "top_k": 20,
-        "min_p": 0.15
+        "min_p": 0.15,
+        "reasoning_effort": "default"
       },
       "runner": "api",
       "config": "step-reviewer",
@@ -2013,7 +2024,7 @@
       "slug": "official-qwen4-35b-a3b-fp8-tp1",
       "track": "official",
       "tier": "official",
-      "model": "Qwen4-35B-A3B FP8 (1x DGX Spark)",
+      "model": "Qwen4-35B-A3B FP8 (1x DGX Spark, default)",
       "provider": "Qwen / Kindling AI",
       "access": "open-weights",
       "api_model_id": null,
@@ -2027,7 +2038,8 @@
         "temperature": 1.0,
         "top_p": 0.95,
         "top_k": 20,
-        "min_p": 0.0
+        "min_p": 0.0,
+        "reasoning_effort": "default"
       },
       "runner": "api",
       "config": "base",
@@ -2152,7 +2164,7 @@
       "slug": "official-glm-5-3-exlr8-4xspark-high",
       "track": "official",
       "tier": "official",
-      "model": "GLM-5.3 EXLR8 (4x DGX Spark, high effort)",
+      "model": "GLM-5.3 EXLR8 (4x DGX Spark, high)",
       "provider": "Z.ai / Kindling AI",
       "access": "open-weights",
       "api_model_id": null,
@@ -2225,14 +2237,15 @@
       "slug": "official-glm-5-3-flash",
       "track": "official",
       "tier": "official",
-      "model": "GLM-5.3-Flash",
+      "model": "GLM-5.3-Flash (default)",
       "provider": "Z.ai",
       "access": "api",
       "api_model_id": "glm-5.3-flash",
       "engine": null,
       "hardware": "Z.ai API",
       "sampling": {
-        "temperature": 0.0
+        "temperature": 0.0,
+        "reasoning_effort": "default"
       },
       "runner": "api",
       "config": "base",
@@ -2357,7 +2370,7 @@
       "slug": "official-glm-5-3-exlr8-6xspark-low",
       "track": "official",
       "tier": "official",
-      "model": "GLM-5.3 EXLR8 (6x DGX Spark, low effort)",
+      "model": "GLM-5.3 EXLR8 (6x DGX Spark, low)",
       "provider": "Z.ai / Kindling AI",
       "access": "open-weights",
       "api_model_id": null,
@@ -2428,7 +2441,7 @@
       "slug": "official-qwen4-35b-a3b-exlr8-k4",
       "track": "official",
       "tier": "official",
-      "model": "Qwen4-35B-A3B EXLR8 K4 (1x RTX 5090)",
+      "model": "Qwen4-35B-A3B EXLR8 K4 (1x RTX 5090, default)",
       "provider": "Qwen / Kindling AI",
       "access": "open-weights",
       "api_model_id": null,
@@ -2439,7 +2452,8 @@
       },
       "hardware": "1x RTX 5090",
       "sampling": {
-        "temperature": 0.0
+        "temperature": 0.0,
+        "reasoning_effort": "default"
       },
       "runner": "api",
       "config": "base",

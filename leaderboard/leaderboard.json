@@ -289,11 +289,13 @@
     {
       "slug": "claude-opus-5-5",
       "tier": "verified-api",
-      "model": "Claude Opus 5.5",
+      "model": "Claude Opus 5.5 (default)",
       "provider": "Anthropic",
       "access": "api",
       "engine": null,
-      "sampling": {},
+      "sampling": {
+        "reasoning_effort": "default"
+      },
       "runner": "cli",
       "harness_commit": "d985d071c916a88d56464bf017ba585b68eb2db6",
       "submitter": "kindlingai",
@@ -607,11 +609,13 @@
     {
       "slug": "claude-sonnet-5-5",
       "tier": "verified-api",
-      "model": "Claude Sonnet 5.5",
+      "model": "Claude Sonnet 5.5 (default)",
       "provider": "Anthropic",
       "access": "api",
       "engine": null,
-      "sampling": {},
+      "sampling": {
+        "reasoning_effort": "default"
+      },
       "runner": "cli",
       "harness_commit": "a02b1e14465d4a4546a5ab96de333b18d8b32375",
       "submitter": "kindlingai",
@@ -768,12 +772,13 @@
     {
       "slug": "glm-5-3",
       "tier": "verified-api",
-      "model": "GLM-5.3",
+      "model": "GLM-5.3 (default)",
       "provider": "Z.ai",
       "access": "api",
       "engine": null,
       "sampling": {
-        "temperature": 0.0
+        "temperature": 0.0,
+        "reasoning_effort": "default"
       },
       "runner": "api",
       "harness_commit": "9739e2f3b83aca3ccafce4689417987805498f2f",
@@ -848,7 +853,7 @@
     {
       "slug": "hy4-flash-exlr8-k4-tp1",
       "tier": "verified-local",
-      "model": "Hy4-Flash EXLR8 K4 (1x DGX Spark)",
+      "model": "Hy4-Flash EXLR8 K4 (1x DGX Spark, default)",
       "provider": "Tencent / Kindling AI",
       "access": "open-weights",
       "engine": {
@@ -860,7 +865,8 @@
         "temperature": 0.6,
         "top_p": 0.95,
         "top_k": 20,
-        "min_p": 0.05
+        "min_p": 0.05,
+        "reasoning_effort": "default"
       },
       "runner": "api",
       "harness_commit": "1b465cd1e878ef0ddd8d07eb51d17ef1b00d4699",
@@ -980,11 +986,13 @@
     {
       "slug": "claude-haiku-5-5",
       "tier": "verified-api",
-      "model": "Claude Haiku 5.5",
+      "model": "Claude Haiku 5.5 (default)",
       "provider": "Anthropic",
       "access": "api",
       "engine": null,
-      "sampling": {},
+      "sampling": {
+        "reasoning_effort": "default"
+      },
       "runner": "cli",
       "harness_commit": "dbf5b708b54096c2a7c9b4f3c463aab91483122d",
       "submitter": "kindlingai",
@@ -1018,7 +1026,7 @@
     {
       "slug": "qwen4-35b-a3b-bf16-tp1",
       "tier": "verified-local",
-      "model": "Qwen4-35B-A3B BF16 (1x DGX Spark)",
+      "model": "Qwen4-35B-A3B BF16 (1x DGX Spark, default)",
       "provider": "Qwen / Kindling AI",
       "access": "open-weights",
       "engine": {
@@ -1030,7 +1038,8 @@
         "temperature": 1.0,
         "top_p": 0.95,
         "top_k": 20,
-        "min_p": 0.0
+        "min_p": 0.0,
+        "reasoning_effort": "default"
       },
       "runner": "api",
       "harness_commit": "16e902fc941c0a745348da14d6baac3c8f4bccbf",
@@ -1065,12 +1074,13 @@
     {
       "slug": "glm-5-3-flash",
       "tier": "verified-api",
-      "model": "GLM-5.3-Flash",
+      "model": "GLM-5.3-Flash (default)",
       "provider": "Z.ai",
       "access": "api",
       "engine": null,
       "sampling": {
-        "temperature": 0.0
+        "temperature": 0.0,
+        "reasoning_effort": "default"
       },
       "runner": "api",
       "harness_commit": "d985d071c916a88d56464bf017ba585b68eb2db6",
@@ -1147,7 +1157,7 @@
     {
       "slug": "qwen4-35b-a3b-fp8-tp1",
       "tier": "verified-local",
-      "model": "Qwen4-35B-A3B FP8 (1x DGX Spark)",
+      "model": "Qwen4-35B-A3B FP8 (1x DGX Spark, default)",
       "provider": "Qwen / Kindling AI",
       "access": "open-weights",
       "engine": {
@@ -1159,7 +1169,8 @@
         "temperature": 1.0,
         "top_p": 0.95,
         "top_k": 20,
-        "min_p": 0.0
+        "min_p": 0.0,
+        "reasoning_effort": "default"
       },
       "runner": "api",
       "harness_commit": "a8104ced1b7d9707ba908163a3d08224c4533f8a",
@@ -1234,7 +1245,7 @@
     {
       "slug": "glm-5-3-exlr8-bit227-tp4",
       "tier": "verified-local",
-      "model": "GLM-5.3 EXLR8 bit227 (4x Spark TP=4)",
+      "model": "GLM-5.3 EXLR8 bit227 (4x Spark TP=4, high)",
       "provider": "Z.ai / Kindling AI",
       "access": "open-weights",
       "engine": {
