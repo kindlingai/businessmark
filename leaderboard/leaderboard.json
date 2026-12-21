@@ -527,6 +527,53 @@
       }
     },
     {
+      "slug": "qwen4-35b-a3b-fp8-tp1",
+      "tier": "verified-local",
+      "model": "Qwen4-35B-A3B FP8 (1x DGX Spark)",
+      "provider": "Qwen / Kindling AI",
+      "access": "open-weights",
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.14",
+        "quant": "fp8"
+      },
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0
+      },
+      "runner": "api",
+      "harness_commit": "a8104ced1b7d9707ba908163a3d08224c4533f8a",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-local",
+        "date": "2026-12-21",
+        "note": "Kindling AI official local 1x DGX Spark TP=1 run on tesserax 0.8.14 (Qwen/Qwen4-35B-A3B-FP8, FP8 KV, MTP-3, base config, 72 episodes, 0 api_error)."
+      },
+      "solved": 9,
+      "tasks": 24,
+      "core_solved": 4,
+      "core_tasks": 16,
+      "packs_solved": 5,
+      "packs_tasks": 8,
+      "pass_rate_pct": 84.72,
+      "passed_runs": 61,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 17.25,
+      "quality_pct": 94.08,
+      "speed": 16.4,
+      "domains": {
+        "appointment_setting": 84.88,
+        "accounting": 94.42,
+        "network_security": 91.69,
+        "agency_ops": 96.27,
+        "local_seo": 98.18,
+        "web_delivery": 99.0
+      }
+    },
+    {
       "slug": "glm-5-3-exlr8-bit227-tp4",
       "tier": "verified-local",
       "model": "GLM-5.3 EXLR8 bit227 (4x Spark TP=4)",

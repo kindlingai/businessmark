@@ -23,7 +23,8 @@ Every row was replayed through main's sandbox and grader; claimed scores are nev
 | 11 | Qwen4-35B-A3B (xhigh) <br><sub>Qwen</sub> | Verified API | 12/24 | 7/16 | 5/8 | 94.51% | @kindlingai |
 | 12 | Claude Haiku 5.5 <br><sub>Anthropic</sub> | Verified API | 12/24 | 8/16 | 4/8 | 92.94% | @kindlingai |
 | 13 | GLM-5.3-Flash <br><sub>Z.ai</sub> | Verified API | 11/24 | 6/16 | 5/8 | 92.81% | @kindlingai |
-| 14 | GLM-5.3 EXLR8 bit227 (4x Spark TP=4) <br><sub>Z.ai / Kindling AI, tesserax exlr8-bit227</sub> | Verified Local | 9/24 | 5/16 | 4/8 | 92.72% | @kindlingai |
+| 14 | Qwen4-35B-A3B FP8 (1x DGX Spark) <br><sub>Qwen / Kindling AI, tesserax fp8</sub> | Verified Local | 9/24 | 4/16 | 5/8 | 94.08% | @kindlingai |
+| 15 | GLM-5.3 EXLR8 bit227 (4x Spark TP=4) <br><sub>Z.ai / Kindling AI, tesserax exlr8-bit227</sub> | Verified Local | 9/24 | 5/16 | 4/8 | 92.72% | @kindlingai |
 
 ## Community
 

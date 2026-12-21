@@ -1002,6 +1002,79 @@
       }
     },
     {
+      "slug": "official-qwen4-35b-a3b-fp8-tp1",
+      "track": "official",
+      "tier": "official",
+      "model": "Qwen4-35B-A3B FP8 (1x DGX Spark)",
+      "provider": "Qwen / Kindling AI",
+      "access": "open-weights",
+      "api_model_id": null,
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.14",
+        "quant": "FP8 1x DGX Spark TP=1"
+      },
+      "hardware": "1x DGX Spark (TP=1, FP8)",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0
+      },
+      "runner": "api",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-21",
+      "notes": "Kindling AI Official local 1x DGX Spark TP=1 run on tesserax 0.8.14 (Qwen/Qwen4-35B-A3B-FP8, FP8 KV, MTP-3, temperature=1.0, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 9,
+      "tasks": 24,
+      "core_solved": 0,
+      "core_tasks": 0,
+      "packs_solved": 9,
+      "packs_tasks": 24,
+      "pass_rate_pct": 84.72,
+      "passed_runs": 61,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 17.25,
+      "quality_pct": 94.08,
+      "quality_sd_pct": 1.0,
+      "speed": 16.4,
+      "domains": {
+        "appointment_setting": 84.88,
+        "accounting": 94.42,
+        "network_security": 91.69,
+        "agency_ops": 96.27,
+        "local_seo": 98.18,
+        "web_delivery": 99.0
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 93.4,
+            "solved": 16
+          },
+          {
+            "run": 2,
+            "quality_pct": 93.59,
+            "solved": 16
+          },
+          {
+            "run": 3,
+            "quality_pct": 95.23,
+            "solved": 16
+          }
+        ],
+        "quality_spread_pts": 1.83,
+        "quality_sd_pts": 0.82,
+        "solved_any_run": 21
+      }
+    },
+    {
       "slug": "official-glm-5-3-exlr8-4xspark-high",
       "track": "official",
       "tier": "official",
