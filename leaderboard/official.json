@@ -5,6 +5,72 @@
   "description": "Kindling AI Official 24-task BusinessMark evaluation summaries (k=3, 72 episodes each). Aggregate metrics only; no raw transcripts.",
   "rows": [
     {
+      "slug": "official-claude-sonnet-5-6-high",
+      "track": "official",
+      "tier": "official",
+      "model": "Claude Sonnet 5.6 (high)",
+      "provider": "Anthropic",
+      "access": "api",
+      "api_model_id": "claude-sonnet-5-6",
+      "engine": null,
+      "hardware": "Claude Code CLI",
+      "sampling": {
+        "reasoning_effort": "high"
+      },
+      "runner": "cli",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-21",
+      "notes": "Kindling AI Official 24-task evaluation via Claude Code CLI (effort=high, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 24,
+      "tasks": 24,
+      "core_solved": 0,
+      "core_tasks": 0,
+      "packs_solved": 24,
+      "packs_tasks": 24,
+      "pass_rate_pct": 100.0,
+      "passed_runs": 72,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 1.99,
+      "quality_pct": 100.0,
+      "quality_sd_pct": 0.0,
+      "speed": 117.0,
+      "domains": {
+        "appointment_setting": 100.0,
+        "accounting": 100.0,
+        "network_security": 100.0,
+        "agency_ops": 100.0,
+        "local_seo": 100.0,
+        "web_delivery": 100.0
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 100.0,
+            "solved": 24
+          },
+          {
+            "run": 2,
+            "quality_pct": 100.0,
+            "solved": 24
+          },
+          {
+            "run": 3,
+            "quality_pct": 100.0,
+            "solved": 24
+          }
+        ],
+        "quality_spread_pts": 0.0,
+        "quality_sd_pts": 0.0,
+        "solved_any_run": 24
+      }
+    },
+    {
       "slug": "official-claude-sonnet-5-5-max",
       "track": "official",
       "tier": "official",
@@ -67,6 +133,72 @@
         ],
         "quality_spread_pts": 0.02,
         "quality_sd_pts": 0.01,
+        "solved_any_run": 24
+      }
+    },
+    {
+      "slug": "official-claude-opus-5-6-high",
+      "track": "official",
+      "tier": "official",
+      "model": "Claude Opus 5.6 (high)",
+      "provider": "Anthropic",
+      "access": "api",
+      "api_model_id": "claude-opus-5-6",
+      "engine": null,
+      "hardware": "Claude Code CLI",
+      "sampling": {
+        "reasoning_effort": "high"
+      },
+      "runner": "cli",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-21",
+      "notes": "Kindling AI Official 24-task evaluation via Claude Code CLI (effort=high, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 23,
+      "tasks": 24,
+      "core_solved": 0,
+      "core_tasks": 0,
+      "packs_solved": 23,
+      "packs_tasks": 24,
+      "pass_rate_pct": 98.61,
+      "passed_runs": 71,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 1.95,
+      "quality_pct": 99.72,
+      "quality_sd_pct": 0.17,
+      "speed": 115.3,
+      "domains": {
+        "appointment_setting": 98.33,
+        "accounting": 100.0,
+        "network_security": 100.0,
+        "agency_ops": 100.0,
+        "local_seo": 100.0,
+        "web_delivery": 100.0
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 99.52,
+            "solved": 23
+          },
+          {
+            "run": 2,
+            "quality_pct": 99.82,
+            "solved": 24
+          },
+          {
+            "run": 3,
+            "quality_pct": 99.82,
+            "solved": 24
+          }
+        ],
+        "quality_spread_pts": 0.3,
+        "quality_sd_pts": 0.14,
         "solved_any_run": 24
       }
     },

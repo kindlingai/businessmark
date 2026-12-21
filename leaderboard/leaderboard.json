@@ -7,6 +7,46 @@
   },
   "rows": [
     {
+      "slug": "claude-sonnet-5-6-high",
+      "tier": "verified-api",
+      "model": "Claude Sonnet 5.6 (high)",
+      "provider": "Anthropic",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "reasoning_effort": "high"
+      },
+      "runner": "cli",
+      "harness_commit": "0fef33ebb88b729b0b44d9d910cf757c078f4829",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-21",
+        "note": "Kindling AI verified Claude Code CLI run on main (effort=high, 72 episodes, 0 api_error)."
+      },
+      "solved": 24,
+      "tasks": 24,
+      "core_solved": 16,
+      "core_tasks": 16,
+      "packs_solved": 8,
+      "packs_tasks": 8,
+      "pass_rate_pct": 100.0,
+      "passed_runs": 72,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 1.99,
+      "quality_pct": 100.0,
+      "speed": 117.0,
+      "domains": {
+        "appointment_setting": 100.0,
+        "accounting": 100.0,
+        "network_security": 100.0,
+        "agency_ops": 100.0,
+        "local_seo": 100.0,
+        "web_delivery": 100.0
+      }
+    },
+    {
       "slug": "claude-sonnet-5-5-max",
       "tier": "verified-api",
       "model": "Claude Sonnet 5.5 (max)",
@@ -84,6 +124,46 @@
         "agency_ops": 98.61,
         "local_seo": 100.0,
         "web_delivery": 99.74
+      }
+    },
+    {
+      "slug": "claude-opus-5-6-high",
+      "tier": "verified-api",
+      "model": "Claude Opus 5.6 (high)",
+      "provider": "Anthropic",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "reasoning_effort": "high"
+      },
+      "runner": "cli",
+      "harness_commit": "0fef33ebb88b729b0b44d9d910cf757c078f4829",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-21",
+        "note": "Kindling AI verified Claude Code CLI run on main (effort=high, 72 episodes, 0 api_error)."
+      },
+      "solved": 23,
+      "tasks": 24,
+      "core_solved": 15,
+      "core_tasks": 16,
+      "packs_solved": 8,
+      "packs_tasks": 8,
+      "pass_rate_pct": 98.61,
+      "passed_runs": 71,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 1.95,
+      "quality_pct": 99.72,
+      "speed": 115.3,
+      "domains": {
+        "appointment_setting": 98.33,
+        "accounting": 100.0,
+        "network_security": 100.0,
+        "agency_ops": 100.0,
+        "local_seo": 100.0,
+        "web_delivery": 100.0
       }
     },
     {
