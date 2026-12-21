@@ -52,6 +52,7 @@ DOMAINS = [
 ]
 TIER_LABEL = {
     "official": "Official",
+    "elite": "Elite",
     "community": "Public · Community",
     "verified-api": "Public · Verified API",
     "verified-local": "Public · Verified Local",
@@ -134,8 +135,8 @@ def git_added_date(path: Path) -> Optional[str]:
     return lines[-1] if out.returncode == 0 and lines else None
 
 
-def load_official(path: Optional[Path]) -> list[dict[str, Any]]:
-    """Load summary-only Kindling AI Official rows (no raw transcripts)."""
+def _load_summary_track(path: Optional[Path], track: str, default_suite: str) -> list[dict[str, Any]]:
+    """Load summary-only Kindling AI Official or Elite rows (no raw transcripts)."""
     if path is None or not path.is_file():
         return []
     raw = _read_json(path)
@@ -146,10 +147,10 @@ def load_official(path: Optional[Path]) -> list[dict[str, Any]]:
         if not isinstance(r, dict) or not r.get("slug") or not r.get("model"):
             continue
         row = dict(r)
-        row["track"] = "official"
-        row["tier"] = "official"
+        row["track"] = track
+        row["tier"] = track
         row["verified"] = None
-        row["run_date_source"] = "official.json" if row.get("run_date") else None
+        row["run_date_source"] = f"{track}.json" if row.get("run_date") else None
         row["submission"] = {
             "api_model_id": row.get("api_model_id"),
             "hf_repo": row.get("hf_repo"),
@@ -158,8 +159,8 @@ def load_official(path: Optional[Path]) -> list[dict[str, Any]]:
             "notes": row.get("notes"),
             "config": row.get("config") or "base",
             "hardware": row.get("hardware"),
-            "suite_label": row.get("suite_label") or "Official suite",
-            "trust_tier_requested": "official",
+            "suite_label": row.get("suite_label") or default_suite,
+            "trust_tier_requested": track,
             "claimed": None,
             "task_hash_count": None,
             "packs": None,
@@ -168,8 +169,19 @@ def load_official(path: Optional[Path]) -> list[dict[str, Any]]:
     return out
 
 
+def load_official(path: Optional[Path]) -> list[dict[str, Any]]:
+    """Load summary-only Kindling AI Official rows (no raw transcripts)."""
+    return _load_summary_track(path, "official", "Official suite")
+
+
+def load_elite(path: Optional[Path]) -> list[dict[str, Any]]:
+    """Load summary-only Kindling AI BusinessMark Elite rows (no raw transcripts)."""
+    return _load_summary_track(path, "elite", "BusinessMark Elite")
+
+
 def enrich(lb: dict[str, Any], subs_dir: Path, verified: dict[str, Any], suite: dict[str, Any],
-           use_git: bool = True, official_rows: Optional[list[dict[str, Any]]] = None) -> dict[str, Any]:
+           use_git: bool = True, official_rows: Optional[list[dict[str, Any]]] = None,
+           elite_rows: Optional[list[dict[str, Any]]] = None) -> dict[str, Any]:
     public_rows: list[dict[str, Any]] = []
     for i, r in enumerate(lb.get("rows") or [], 1):
         row = dict(r)
@@ -214,14 +226,24 @@ def enrich(lb: dict[str, Any], subs_dir: Path, verified: dict[str, Any], suite: 
         row["track_rank"] = i
         off_rows.append(row)
 
-    rows = off_rows + public_rows
+    el_rows: list[dict[str, Any]] = []
+    for i, r in enumerate(elite_rows or [], 1):
+        row = dict(r)
+        row["track"] = "elite"
+        row["tier"] = "elite"
+        row["rank"] = i
+        row["track_rank"] = i
+        el_rows.append(row)
+
+    rows = off_rows + el_rows + public_rows
+    track_prio = {"official": 0, "elite": 1, "public": 2}
     all_order = sorted(
         rows,
         key=lambda r: (
             -(int(r.get("solved") or 0)),
             -(float(r.get("quality_pct") or 0.0)),
             -(float(r.get("pass_rate_pct") or 0.0)),
-            0 if r.get("track") == "official" else 1,
+            track_prio.get(str(r.get("track") or ""), 3),
             str(r.get("slug") or ""),
         ),
     )
@@ -238,12 +260,13 @@ def enrich(lb: dict[str, Any], subs_dir: Path, verified: dict[str, Any], suite: 
                                 "tasks": suite["per_domain"].get(d)})
     tracks = {
         "official": len(off_rows),
+        "elite": len(el_rows),
         "public": len(public_rows),
-        "default": "official" if off_rows else "public",
+        "default": "official" if off_rows else ("elite" if el_rows else "public"),
     }
     return {"schema_version": lb.get("schema_version"), "packs": lb.get("packs") or {}, "suite": suite,
             "tracks": tracks, "domains": domains, "rows": rows, "rejected": lb.get("rejected") or [],
-            "source": "leaderboard/official.json + leaderboard/leaderboard.json (tools/leaderboard.py build)"}
+            "source": "leaderboard/official.json + leaderboard/elite.json + leaderboard/leaderboard.json (tools/leaderboard.py build)"}
 
 
 # --------------------------------------------------------------------------- page
@@ -289,7 +312,8 @@ def render_about(data: dict[str, Any]) -> str:
 
 def build_site(lb_path: Path, out: Path, subs_dir: Path, verified_path: Path, packs_dir: Path,
                og_png: Path, brand_dir: Path, use_git: bool = True,
-               official_path: Optional[Path] = None) -> dict[str, Any]:
+               official_path: Optional[Path] = None,
+               elite_path: Optional[Path] = None) -> dict[str, Any]:
     lb = _read_json(lb_path)
     if not isinstance(lb, dict) or not isinstance(lb.get("rows", []), list):
         raise SystemExit(f"build_site: {lb_path} is not a leaderboard.json")
@@ -297,7 +321,8 @@ def build_site(lb_path: Path, out: Path, subs_dir: Path, verified_path: Path, pa
     verified = (vj or {}).get("submissions") or {} if isinstance(vj, dict) else {}
     suite = suite_info(packs_dir)
     official_rows = load_official(official_path)
-    data = enrich(lb, subs_dir, verified, suite, use_git=use_git, official_rows=official_rows)
+    elite_rows = load_elite(elite_path)
+    data = enrich(lb, subs_dir, verified, suite, use_git=use_git, official_rows=official_rows, elite_rows=elite_rows)
     (out / "data").mkdir(parents=True, exist_ok=True)
     (out / "assets").mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(render_page(data), encoding="utf-8")
@@ -319,6 +344,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--leaderboard", default=str(ROOT / "leaderboard" / "leaderboard.json"))
     ap.add_argument("--official", default=str(ROOT / "leaderboard" / "official.json"))
+    ap.add_argument("--elite", default=str(ROOT / "leaderboard" / "elite.json"))
     ap.add_argument("--submissions", default=str(ROOT / "leaderboard" / "submissions"))
     ap.add_argument("--verified", default=str(ROOT / "leaderboard" / "verified.json"))
     ap.add_argument("--packs-dir", default=str(ROOT / "packs"))
@@ -328,10 +354,11 @@ def main(argv: Optional[list[str]] = None) -> int:
     ap.add_argument("--no-git", action="store_true", help="do not read run dates from git history")
     a = ap.parse_args(argv)
     off_p = Path(a.official) if a.official else None
+    el_p = Path(a.elite) if a.elite else None
     data = build_site(Path(a.leaderboard), Path(a.out), Path(a.submissions), Path(a.verified), Path(a.packs_dir),
-                      Path(a.og), Path(a.brand), use_git=not a.no_git, official_path=off_p)
+                      Path(a.og), Path(a.brand), use_git=not a.no_git, official_path=off_p, elite_path=el_p)
     tr = data.get("tracks") or {}
-    print(f"[build_site] {tr.get('official', 0)} official + {tr.get('public', 0)} public = {len(data['rows'])} rows -> {a.out}/index.html, {a.out}/about.html, {a.out}/data/leaderboard.json")
+    print(f"[build_site] {tr.get('official', 0)} official + {tr.get('elite', 0)} elite + {tr.get('public', 0)} public = {len(data['rows'])} rows -> {a.out}/index.html, {a.out}/about.html, {a.out}/data/leaderboard.json")
     return 0
 
 
@@ -421,53 +448,56 @@ PAGE_TEMPLATE = r"""<!doctype html>
     .footer-fb:hover { color: var(--amber); }
     .nav-sep { width: 1px; height: 18px; background: var(--line-strong); margin: 0 4px; }
 
-    /* Hero */
-    .hero { padding: 36px 0 22px; }
-    .kicker { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; background: rgba(234, 181, 49, 0.10); border: 1px solid rgba(234, 181, 49, 0.30); color: var(--gold); font-family: var(--font-mono); font-size: 12px; font-weight: 600; margin-bottom: 14px; max-width: 100%; }
-    .kicker span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .kicker-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--ember); box-shadow: 0 0 8px var(--ember); }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 28px; align-items: end; }
-    @media (max-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+    /* Hero (decluttered, matching QuantMark) */
+    .hero { padding: 20px 0 14px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 22px; align-items: center; }
+    @media (max-width: 980px) { .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
     .hero-grid > * { min-width: 0; }
-    h1 { font-size: clamp(30px, 4.2vw, 50px); line-height: 1.06; letter-spacing: -0.03em; margin: 0 0 12px; font-weight: 700; color: var(--white-hot); }
+    h1 { font-size: clamp(28px, 3.6vw, 42px); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 8px; font-weight: 700; color: var(--white-hot); }
     .ember { color: var(--ember); }
-    .lede { color: var(--muted); font-size: 15.5px; max-width: 64ch; margin: 0; }
-    .feat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
-    .feat-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; color: var(--paper); text-decoration: none; padding: 4px 10px; border-radius: 999px; background: var(--surface-1); border: 1px solid var(--line-strong); transition: border-color 0.14s, color 0.14s, background 0.14s; white-space: nowrap; }
-    .feat-chip::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--ember); flex-shrink: 0; }
-    .feat-chip:hover { border-color: var(--line-ignited); color: var(--white-hot); background: var(--surface-2); }
-    .feat-chip.cta { border-color: var(--line-ignited); color: var(--amber); }
-    .chamfer { --c: 12px; position: relative; background: linear-gradient(160deg, var(--surface-2), var(--surface-1)); clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c)); padding: 18px 20px; }
+    .lede { color: var(--muted); font-size: 14.5px; max-width: 60ch; margin: 0; line-height: 1.5; }
+    .chamfer { --c: 10px; position: relative; background: linear-gradient(160deg, var(--surface-2), var(--surface-1)); clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c)); padding: 12px 16px; }
     .chamfer::before { content: ""; position: absolute; inset: 0; pointer-events: none; border: 1px solid var(--line-ignited); --cut: transparent calc(50% - 1px), var(--line-ignited) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px); background: linear-gradient(to bottom right, var(--cut)) top left, linear-gradient(to bottom left, var(--cut)) top right, linear-gradient(to top right, var(--cut)) bottom left, linear-gradient(to top left, var(--cut)) bottom right; background-size: var(--c) var(--c); background-repeat: no-repeat; background-origin: border-box; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
-    .kpi { padding: 6px 8px; min-width: 0; border-radius: 8px; display: block; color: inherit; text-decoration: none; }
-    .kpi-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-    .kpi-val { font-family: var(--font-mono); font-size: 21px; font-weight: 700; color: var(--white-hot); font-variant-numeric: tabular-nums; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .kpi-val .accent { color: var(--amber); }
-    .kpi-val .kpi-of { color: var(--muted); font-size: 15px; }
-    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 12px; }
+    @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi { padding: 4px 6px; min-width: 0; border-radius: 7px; display: block; color: inherit; text-decoration: none; transition: background 0.14s; }
+    a.kpi:hover { background: rgba(255, 107, 26, 0.08); text-decoration: none; }
+    .kpi-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kpi-val { font-family: var(--font-mono); font-size: 19px; font-weight: 700; color: var(--white-hot); font-variant-numeric: tabular-nums; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kpi-val .accent { color: var(--amber); font-size: 13px; }
+    .kpi-val .kpi-of { color: var(--muted); font-size: 13px; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Controls */
-    .controls-shell { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .track-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-    .track-bar-l { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
-    .track-desc { font-size: 12.5px; color: var(--muted); }
-    .seg-cnt { font-family: var(--font-mono); font-size: 11px; opacity: 0.8; margin-left: 3px; }
+    /* Single Unified Toolbar (matching QuantMark) */
+    .controls-shell { position: relative; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .toolbar-main { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .seg-cnt { font-family: var(--font-mono); font-size: 11px; opacity: 0.78; margin-left: 3px; }
     .seg-btn.active .seg-cnt { opacity: 0.92; }
-    .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .search-input { flex: 1 1 240px; min-width: 170px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface-0); color: var(--paper); font-size: 13.5px; }
+    .seg-btn[data-track="elite"]:not(.active) { color: var(--amber); }
+    .seg-btn[data-track="elite"]:not(.active):hover { color: var(--white-hot); }
+    .search-input { flex: 1 1 200px; min-width: 150px; padding: 7px 11px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface-0); color: var(--paper); font-size: 13px; }
     .search-input::placeholder { color: var(--dim); }
     .search-input:focus, .filter-select:focus { outline: none; border-color: var(--ember); }
-    .filter-select { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface-0); color: var(--paper); font-size: 13px; cursor: pointer; max-width: 100%; }
-    .seg-group { display: inline-flex; background: var(--surface-0); padding: 3px; border-radius: 9px; border: 1px solid var(--line); }
+    .filter-select { padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface-0); color: var(--paper); font-size: 13px; cursor: pointer; max-width: 100%; }
+    .seg-group { display: inline-flex; background: var(--surface-0); padding: 3px; border-radius: 9px; border: 1px solid var(--line); flex-shrink: 0; }
     .seg-btn { border: 0; background: transparent; padding: 5px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all 0.14s; white-space: nowrap; }
     .seg-btn:hover { color: var(--paper); }
     .seg-btn.active { background: var(--ember); color: var(--ink); box-shadow: 0 2px 10px -3px rgba(255, 107, 26, 0.6); }
-    .ctl-label { font-size: 11.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; white-space: nowrap; }
-    .toolbar-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
-    .link-btn { background: transparent; border: 0; color: var(--amber); font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 2px 4px; }
+    .ctl-label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; white-space: nowrap; }
+    .filter-pop-wrap { position: relative; }
+    .filter-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface-0); color: var(--paper); font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: border-color 0.14s, color 0.14s; }
+    .filter-btn:hover, .filter-btn.has-active { border-color: var(--line-ignited); color: var(--amber); }
+    .filter-btn .f-badge { display: none; font-family: var(--font-mono); font-size: 10.5px; padding: 0 5px; border-radius: 999px; background: var(--ember); color: var(--ink); font-weight: 700; }
+    .filter-btn.has-active .f-badge { display: inline-block; }
+    .filter-popover { position: absolute; right: 0; top: calc(100% + 6px); z-index: 45; width: min(300px, calc(100vw - 28px)); background: var(--surface-1); border: 1px solid var(--line-strong); border-radius: 11px; box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72); padding: 12px 13px; display: none; flex-direction: column; gap: 10px; }
+    .filter-popover.open { display: flex; }
+    .fp-field { display: flex; flex-direction: column; gap: 4px; }
+    .fp-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--line); }
+    .toolbar-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+    .track-desc { font-size: 12px; color: var(--muted); }
+    .link-btn { background: transparent; border: 0; color: var(--amber); font-size: 12px; font-weight: 600; cursor: pointer; padding: 2px 4px; }
     .link-btn:hover { color: var(--white-hot); }
-    .toolbar-foot-r { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .toolbar-right { display: inline-flex; align-items: center; gap: 7px; margin-left: auto; }
 
     /* Table */
     .lb-card { background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-bottom: 14px; }
@@ -484,8 +514,9 @@ PAGE_TEMPLATE = r"""<!doctype html>
     .metric-guide strong { color: var(--paper); font-weight: 600; }
     .table-scroll { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-    #lb-table { min-width: 1180px; }
-    thead th { background: var(--surface-2); border-bottom: 1px solid var(--line-strong); padding: 9px 8px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); text-align: left; white-space: nowrap; vertical-align: bottom; }
+    #lb-table { min-width: 820px; }
+    #lb-table.hide-track-col .col-track { display: none; }
+    thead th { background: var(--surface-2); border-bottom: 1px solid var(--line-strong); padding: 9px 10px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); text-align: left; white-space: nowrap; vertical-align: bottom; }
     thead th.right { text-align: right; }
     .th-btn { font: inherit; text-transform: inherit; letter-spacing: inherit; color: inherit; background: transparent; border: 0; padding: 2px 0; cursor: pointer; text-align: inherit; display: inline-flex; align-items: center; gap: 4px; }
     .th-btn:hover, thead th.sort-active .th-btn { color: var(--amber); }
@@ -532,7 +563,7 @@ PAGE_TEMPLATE = r"""<!doctype html>
     tbody tr:hover, tbody tr:focus-visible,
     tbody tr.tier-row:hover, tbody tr.tier-row:focus-visible { background: var(--hover-row); }
     tbody tr:focus-visible { outline: 2px solid var(--amber); outline-offset: -2px; }
-    tbody td { padding: 9px 8px; vertical-align: middle; }
+    tbody td { padding: 10px 10px; vertical-align: middle; }
     tbody td.right { text-align: right; }
     .score-sec { font-family: var(--font-mono); font-weight: 600; font-size: 13px; color: var(--muted); white-space: nowrap; }
     .m-tier-head {
@@ -602,6 +633,7 @@ PAGE_TEMPLATE = r"""<!doctype html>
     .tier { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; border: 1px solid; }
     .tier::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
     .t-official { color: var(--ember); background: rgba(255, 107, 26, 0.14); border-color: rgba(255, 107, 26, 0.48); }
+    .t-elite { color: var(--amber); background: rgba(255, 194, 74, 0.15); border-color: rgba(255, 194, 74, 0.52); }
     .t-verified-api { color: #8FC1D9; background: rgba(91, 143, 168, 0.14); border-color: rgba(91, 143, 168, 0.42); }
     .t-verified-local { color: var(--amber); background: rgba(255, 194, 74, 0.12); border-color: rgba(255, 194, 74, 0.4); }
     .t-community { color: var(--comm); background: var(--comm-bg); border-color: rgba(143, 179, 201, 0.35); }
@@ -872,21 +904,13 @@ PAGE_TEMPLATE = r"""<!doctype html>
 
   <main class="wrap" id="top">
     <section class="hero">
-      <div class="kicker"><span class="kicker-dot"></span><span>BusinessMark · __PACKS__</span></div>
       <div class="hero-grid">
         <div>
           <h1>Real business work, <span class="ember">replay verified.</span></h1>
           <p class="lede">
-            BusinessMark scores AI agents on __TASKS__ tool-using business tasks across 6 domains, __RUNS__ runs each.
-            Browse Kindling AI's <strong>Official</strong> full-suite evaluations alongside <strong>Public</strong> open-source submissions replayed and regraded in CI on <code>main</code>.
-            <span class="mouse-only">Click</span><span class="touch-only">Tap</span> any model to inspect its domains, verification details, or compare it side by side.
+            __TASKS__ multi-tool business tasks across 6 domains, __RUNS__ runs each.
+            Compare <strong>Official</strong>, <strong>Elite</strong>, and CI-replayed <strong>Public</strong> models; <span class="mouse-only">click</span><span class="touch-only">tap</span> any row for domain scores and compare.
           </p>
-          <nav class="feat-chips" aria-label="Page sections">
-            <a class="feat-chip" href="#leaderboard">Leaderboard</a>
-            <a class="feat-chip" href="./about.html">About &amp; Metrics</a>
-            <a class="feat-chip" href="#tiers">Trust tiers</a>
-            <a class="feat-chip cta" href="#submit">Submit a score</a>
-          </nav>
         </div>
         <div class="chamfer" aria-label="Leaderboard summary">
           <div class="kpi-grid" id="kpi-grid"></div>
@@ -896,38 +920,55 @@ PAGE_TEMPLATE = r"""<!doctype html>
 
     <section id="leaderboard" aria-label="Leaderboard">
       <div class="controls-shell">
-        <div class="track-bar">
-          <div class="track-bar-l">
-            <span class="ctl-label">Track</span>
-            <div class="seg-group" id="track-switch" role="tablist" aria-label="Leaderboard track">
-              <button class="seg-btn" type="button" role="tab" data-track="official" data-tip="track_official" aria-selected="false">Official <span class="seg-cnt" id="cnt-official"></span></button>
-              <button class="seg-btn" type="button" role="tab" data-track="public" data-tip="track_public" aria-selected="false">Public <span class="seg-cnt" id="cnt-public"></span></button>
-              <button class="seg-btn" type="button" role="tab" data-track="all" data-tip="track_all" aria-selected="false">All <span class="seg-cnt" id="cnt-all"></span></button>
-            </div>
+        <div class="toolbar-main">
+          <div class="seg-group" id="track-switch" role="tablist" aria-label="Leaderboard track">
+            <button class="seg-btn" type="button" role="tab" data-track="official" data-tip="track_official" aria-selected="false">Official <span class="seg-cnt" id="cnt-official"></span></button>
+            <button class="seg-btn" type="button" role="tab" data-track="elite" data-tip="track_elite" aria-selected="false">Elite <span class="seg-cnt" id="cnt-elite"></span></button>
+            <button class="seg-btn" type="button" role="tab" data-track="public" data-tip="track_public" aria-selected="false">Public <span class="seg-cnt" id="cnt-public"></span></button>
+            <button class="seg-btn" type="button" role="tab" data-track="all" data-tip="track_all" aria-selected="false">All <span class="seg-cnt" id="cnt-all"></span></button>
           </div>
-          <span class="track-desc" id="track-desc"></span>
-        </div>
-        <div class="toolbar">
           <label class="sr-only" for="search" style="position:absolute;left:-9999px">Search</label>
-          <input class="search-input" id="search" type="search" placeholder="Search model, provider, engine, quant" autocomplete="off">
-          <select class="filter-select" id="f-tier" aria-label="Track and trust tier">
-            <option value="all">All tiers</option>
-            <option value="official">Official</option>
-            <option value="public-all">Public (all)</option>
-            <option value="verified-api">Public · Verified API</option>
-            <option value="verified-local">Public · Verified Local</option>
-            <option value="community">Public · Community</option>
-          </select>
-          <select class="filter-select" id="f-access" aria-label="Access">
-            <option value="all">All access</option>
-            <option value="open-weights">Open Weights</option>
-            <option value="api">API</option>
-          </select>
-          <select class="filter-select" id="f-runner" aria-label="Runner">
-            <option value="all">All runners</option>
-            <option value="api">API runner</option>
-            <option value="cli">CLI runner</option>
-          </select>
+          <input class="search-input" id="search" type="search" placeholder="Search model, provider, engine, quant..." autocomplete="off">
+          <div class="toolbar-right">
+            <div class="filter-pop-wrap">
+              <button class="filter-btn" type="button" id="filters-toggle" aria-expanded="false" aria-controls="filters-pop">Filters <span class="f-badge" id="f-badge">0</span> <span aria-hidden="true">&#9662;</span></button>
+              <div class="filter-popover" id="filters-pop" role="region" aria-label="Filter options">
+                <div class="fp-field">
+                  <label class="ctl-label" for="f-tier">Track / Tier</label>
+                  <select class="filter-select" id="f-tier" aria-label="Track and trust tier">
+                    <option value="all">All tiers</option>
+                    <option value="official">Official</option>
+                    <option value="elite">Elite</option>
+                    <option value="public-all">Public (all)</option>
+                    <option value="verified-api">Public · Verified API</option>
+                    <option value="verified-local">Public · Verified Local</option>
+                    <option value="community">Public · Community</option>
+                  </select>
+                </div>
+                <div class="fp-field">
+                  <label class="ctl-label" for="f-access">Access</label>
+                  <select class="filter-select" id="f-access" aria-label="Access">
+                    <option value="all">All access</option>
+                    <option value="open-weights">Open Weights</option>
+                    <option value="api">API</option>
+                  </select>
+                </div>
+                <div class="fp-field">
+                  <label class="ctl-label" for="f-runner">Runner</label>
+                  <select class="filter-select" id="f-runner" aria-label="Runner">
+                    <option value="all">All runners</option>
+                    <option value="api">API runner</option>
+                    <option value="cli">CLI runner</option>
+                  </select>
+                </div>
+                <div class="fp-foot">
+                  <button class="link-btn" type="button" id="reset-filters">Reset filters</button>
+                  <button class="link-btn" type="button" id="filters-done" style="color:var(--paper)">Done</button>
+                </div>
+              </div>
+            </div>
+            <a class="x-share x-quiet" id="lb-share-x" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer" title="Share BusinessMark leaderboard on X" aria-label="Share BusinessMark leaderboard on X"></a>
+          </div>
         </div>
         <div class="mobile-sort-row">
           <span class="mobile-sort-label">Sort</span>
@@ -940,26 +981,23 @@ PAGE_TEMPLATE = r"""<!doctype html>
             <option value="date">Run date</option>
           </select>
         </div>
-        <div class="toolbar-foot">
+        <div class="toolbar-meta">
+          <span class="track-desc" id="track-desc"></span>
           <span id="result-count" aria-live="polite"></span>
-          <div class="toolbar-foot-r">
-            <a class="x-share x-quiet" id="lb-share-x" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer" title="Share BusinessMark leaderboard on X" aria-label="Share BusinessMark leaderboard on X"></a>
-            <button class="link-btn" type="button" id="reset-filters">Reset filters</button>
-          </div>
         </div>
       </div>
 
       <div class="lb-card" id="table-card">
         <div class="tier-key" aria-label="Reliability tier legend">
           <div class="tier-key-l">
-            <span class="tier-key-title" data-tip="tier" tabindex="0">Reliability Tiers</span>
-            <span class="tier-key-item" data-tip="tier_s" tabindex="0"><span class="tier-key-dot" style="background:#6EE7A0"></span><strong style="color:#6EE7A0">S</strong> Production &ge;85%</span>
-            <span class="tier-key-item" data-tip="tier_a" tabindex="0"><span class="tier-key-dot" style="background:#FFC24A"></span><strong style="color:#FFC24A">A</strong> Strong 70-84%</span>
-            <span class="tier-key-item" data-tip="tier_b" tabindex="0"><span class="tier-key-dot" style="background:#FF8542"></span><strong style="color:#FF8542">B</strong> Capable 50-69%</span>
-            <span class="tier-key-item" data-tip="tier_c" tabindex="0"><span class="tier-key-dot" style="background:#8FB3C9"></span><strong style="color:#8FB3C9">C</strong> Partial 25-49%</span>
-            <span class="tier-key-item" data-tip="tier_d" tabindex="0"><span class="tier-key-dot" style="background:#F87171"></span><strong style="color:#F87171">D</strong> Early &lt;25%</span>
+            <span class="tier-key-title" data-tip="tier" tabindex="0">Tiers</span>
+            <span class="tier-key-item" data-tip="tier_s" tabindex="0"><span class="tier-key-dot" style="background:#6EE7A0"></span><strong style="color:#6EE7A0">S</strong> &ge;85%</span>
+            <span class="tier-key-item" data-tip="tier_a" tabindex="0"><span class="tier-key-dot" style="background:#FFC24A"></span><strong style="color:#FFC24A">A</strong> 70-84%</span>
+            <span class="tier-key-item" data-tip="tier_b" tabindex="0"><span class="tier-key-dot" style="background:#FF8542"></span><strong style="color:#FF8542">B</strong> 50-69%</span>
+            <span class="tier-key-item" data-tip="tier_c" tabindex="0"><span class="tier-key-dot" style="background:#8FB3C9"></span><strong style="color:#8FB3C9">C</strong> 25-49%</span>
+            <span class="tier-key-item" data-tip="tier_d" tabindex="0"><span class="tier-key-dot" style="background:#F87171"></span><strong style="color:#F87171">D</strong> &lt;25%</span>
           </div>
-          <span class="metric-guide"><strong>Solved %</strong> = primary (all 3 runs pass) · <strong>Quality %</strong> = diagnostic rubric · <span class="mouse-only">Hover</span><span class="touch-only">Tap</span> any metric for details</span>
+          <span class="metric-guide"><span class="mouse-only">Click</span><span class="touch-only">Tap</span> any model for all 6 domain scores &amp; side-by-side compare</span>
         </div>
         <div class="table-scroll">
           <table id="lb-table">
@@ -967,15 +1005,14 @@ PAGE_TEMPLATE = r"""<!doctype html>
               <tr>
                 <th class="tier-rail-th" scope="col"><span class="th-static" data-tip="tier" tabindex="0">Tier</span></th>
                 <th><button class="th-btn" type="button" data-sort="rank" data-tip="rank">#<span class="arrow" aria-hidden="true"></span></button></th>
-                <th><button class="th-btn" type="button" data-sort="model" data-tip="model">Model<span class="arrow" aria-hidden="true"></span></button><span class="th-sub">provider · engine / quant</span></th>
-                <th><span class="th-static" data-tip="track_tier" tabindex="0">Track / Tier</span></th>
-                <th class="right sort-active" aria-sort="descending"><button class="th-btn" type="button" data-sort="solved" data-tip="solved">Solved<span class="arrow" aria-hidden="true"></span></button><span class="th-sub">reliable unattended (3/3)</span></th>
-                <th class="right"><button class="th-btn" type="button" data-sort="passing" data-tip="passing">Passing Work<span class="arrow" aria-hidden="true"></span></button><span class="th-sub">runs that pass</span></th>
-                <th class="right"><button class="th-btn" type="button" data-sort="unsafe" data-tip="safety">Safety<span class="arrow" aria-hidden="true"></span></button><span class="th-sub">unsafe runs</span></th>
-                <th class="right"><button class="th-btn" type="button" data-sort="time" data-tip="time">Time / Job<span class="arrow" aria-hidden="true"></span></button><span class="th-sub">median wall</span></th>
-                <th class="right"><button class="th-btn" type="button" data-sort="quality" data-tip="quality">Quality<span class="arrow" aria-hidden="true"></span></button><span class="th-sub">rubric diagnostic</span></th>
-                <th><span class="th-static" data-tip="domains" tabindex="0">Domains</span><span class="th-sub">Quality % per domain</span></th>
-                <th><button class="th-btn" type="button" data-sort="date" data-tip="run_date">Run Date<span class="arrow" aria-hidden="true"></span></button><span class="th-sub">submitter</span></th>
+                <th><button class="th-btn" type="button" data-sort="model" data-tip="model">Model<span class="arrow" aria-hidden="true"></span></button></th>
+                <th class="col-track"><span class="th-static" data-tip="track_tier" tabindex="0">Track / Tier</span></th>
+                <th class="right sort-active" aria-sort="descending"><button class="th-btn" type="button" data-sort="solved" data-tip="solved">Solved<span class="arrow" aria-hidden="true"></span></button><span class="th-sub">unattended (3/3)</span></th>
+                <th class="right"><button class="th-btn" type="button" data-sort="passing" data-tip="passing">Passing Work<span class="arrow" aria-hidden="true"></span></button><span class="th-sub">single-run pass</span></th>
+                <th class="right"><button class="th-btn" type="button" data-sort="unsafe" data-tip="safety">Safety<span class="arrow" aria-hidden="true"></span></button><span class="th-sub">unsafe / 72</span></th>
+                <th class="right"><button class="th-btn" type="button" data-sort="time" data-tip="time">Time / Job<span class="arrow" aria-hidden="true"></span></button><span class="th-sub">median</span></th>
+                <th class="right"><button class="th-btn" type="button" data-sort="quality" data-tip="quality">Quality<span class="arrow" aria-hidden="true"></span></button><span class="th-sub">rubric</span></th>
+                <th><button class="th-btn" type="button" data-sort="date" data-tip="run_date">Date<span class="arrow" aria-hidden="true"></span></button></th>
               </tr>
             </thead>
             <tbody id="lb-body"></tbody>
@@ -983,8 +1020,8 @@ PAGE_TEMPLATE = r"""<!doctype html>
         </div>
         <div class="mobile-cards" id="m-cards"></div>
         <div class="table-foot">
-          <span id="table-foot-note">Default sort: Solved % descending (Quality % tie-breaker). Switch between Official and Public tracks above.</span>
-          <span>Suite: __TASKS__ tasks x __RUNS__ runs = __EPISODES__ episodes.</span>
+          <span id="table-foot-note">Sorted by Solved % descending (Quality % tie-breaker).</span>
+          <span>__TASKS__ tasks x __RUNS__ runs = __EPISODES__ episodes · __PACKS__</span>
         </div>
       </div>
     </section>
@@ -1035,13 +1072,18 @@ PAGE_TEMPLATE = r"""<!doctype html>
           </div>
         </div>
         <div class="panel" id="tiers">
-          <h3>Official vs Public tracks</h3>
-          <p><strong>Official</strong> rows are Kindling AI's full 24-task evaluations (aggregate summaries). <strong>Public</strong> rows are open-source <code>main</code> bundles replayed and regraded in CI.</p>
+          <h3>Official, Elite &amp; Public tracks</h3>
+          <p><strong>Official</strong> covers Kindling AI's standard 24-task suite. <strong>Elite</strong> is our tougher 24-task reliability gauntlet built to separate frontier models. <strong>Public</strong> rows are open-source <code>main</code> bundles replayed in CI.</p>
           <div class="tier-list">
             <div class="tier-card">
               <span class="tier t-official">Official</span>
-              <p>Kindling AI runs the full 24-task BusinessMark suite (3 runs per task) and publishes aggregate domain and safety summaries.</p>
-              <p class="proves">Direct Kindling AI evaluations across frontier APIs and local open-weights deployments.</p>
+              <p>Kindling AI runs the standard 24-task BusinessMark suite (3 runs per task) and publishes aggregate domain and safety summaries.</p>
+              <p class="proves">Apples-to-apples comparisons across frontier APIs and local open-weights rigs.</p>
+            </div>
+            <div class="tier-card">
+              <span class="tier t-elite">Elite</span>
+              <p>Kindling AI's elevated 24-task adversarial reliability suite (3 runs per task) with stricter verification gates, edge cases, and safety traps designed to differentiate top frontier models.</p>
+              <p class="proves">Separates frontier agents where standard suites saturate near 100%.</p>
             </div>
             <div class="tier-card">
               <span class="tier t-verified-api">Public · Verified API</span>
@@ -1147,18 +1189,20 @@ PAGE_TEMPLATE = r"""<!doctype html>
     var ROWS = DATA.rows || [];
     var DOMS = DATA.domains || [];
     var SUITE = DATA.suite || {};
-    var TRACKS = DATA.tracks || { official: 0, public: ROWS.length, default: "public" };
+    var TRACKS = DATA.tracks || { official: 0, elite: 0, public: ROWS.length, default: "public" };
     var REPO = "__REPO__";
     var TIER_LABEL = {
       "official": "Official",
+      "elite": "Elite",
       "community": "Public · Community",
       "verified-api": "Public · Verified API",
       "verified-local": "Public · Verified Local"
     };
     var TRACK_DESC = {
-      "official": "Kindling AI Official 24-task evaluations (API & local open-weights summaries).",
+      "official": "Kindling AI Official 24-task suite across frontier APIs and local open-weights models.",
+      "elite": "BusinessMark Elite: elevated 24-task adversarial reliability suite separating top frontier models.",
       "public": "Open-source main submissions replayed and regraded in CI from public bundles.",
-      "all": "Combined Official Kindling AI evaluations and Public replay-verified submissions."
+      "all": "All BusinessMark evaluations combined (Official, Elite, and Public replay-verified)."
     };
     var ACCESS_LABEL = { "api": "API", "open-weights": "Open Weights" };
     var X_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
@@ -1231,8 +1275,13 @@ PAGE_TEMPLATE = r"""<!doctype html>
       },
       tier_official: {
         t: "Official (Kindling AI)",
-        b: "Full 24-task normal-suite evaluation run directly by Kindling AI (k=3, 72 episodes), published as verified aggregate metrics.",
+        b: "Full 24-task standard-suite evaluation run directly by Kindling AI (k=3, 72 episodes), published as verified aggregate metrics.",
         h: "Covers frontier APIs and local open-weights rigs on the same 24-task suite."
+      },
+      tier_elite: {
+        t: "BusinessMark Elite (Kindling AI)",
+        b: "Elevated 24-task adversarial reliability suite (k=3, 72 episodes) with stricter policy, math, and multi-step verification gates.",
+        h: "Built to differentiate top frontier models where standard benchmarks saturate near 100%."
       },
       tier_verified_api: {
         t: "Public · Verified API",
@@ -1271,8 +1320,13 @@ PAGE_TEMPLATE = r"""<!doctype html>
       },
       track_official: {
         t: "Official Track",
-        b: "Kindling AI's full 24-task normal-suite evaluations across frontier APIs and local open-weights deployments (summary metrics).",
-        h: "Default view for comparing all 20 apples-to-apples normal-suite evaluations."
+        b: "Kindling AI's standard 24-task evaluations across frontier APIs and local open-weights deployments (summary metrics).",
+        h: "Default view for apples-to-apples comparisons across cloud and local models."
+      },
+      track_elite: {
+        t: "BusinessMark Elite Track",
+        b: "Kindling AI's elevated 24-task adversarial reliability gauntlet built to separate frontier models under strict multi-step safety and policy checks.",
+        h: "Even top frontier models score 30% to 55% unattended Solved (3/3) here."
       },
       track_public: {
         t: "Public Track",
@@ -1379,7 +1433,7 @@ PAGE_TEMPLATE = r"""<!doctype html>
     }
     function num(v) { return typeof v === "number" && isFinite(v); }
     function fmt(v, d) { return num(v) ? v.toFixed(d == null ? 2 : d) : "n/a"; }
-    function rowTrack(r) { return r.track || (r.tier === "official" ? "official" : "public"); }
+    function rowTrack(r) { return r.track || (r.tier === "elite" ? "elite" : (r.tier === "official" ? "official" : "public")); }
     function activeRank(r) {
       if (state.track === "all" && num(r.all_rank)) return r.all_rank;
       if (num(r.track_rank)) return r.track_rank;
@@ -1434,16 +1488,17 @@ PAGE_TEMPLATE = r"""<!doctype html>
       var el = $("lb-share-x"); if (!el) return;
       var cur = trackRows(state.track);
       var top = null;
-      cur.forEach(function (r) { if (num(r.quality_pct) && (!top || r.quality_pct > top.quality_pct)) top = r; });
-      var label = state.track === "official" ? "Official" : state.track === "public" ? "Public replay-verified" : "Official + Public";
+      cur.forEach(function (r) { if (num(r.quality_pct) && (!top || (solvedPct(r) || 0) > (solvedPct(top) || 0))) top = r; });
+      var label = state.track === "elite" ? "Elite" : state.track === "official" ? "Official" : state.track === "public" ? "Public replay-verified" : "All tracks";
       var txt = top
-        ? "BusinessMark " + label + " leaderboard (" + SUITE.tasks + " real business tasks x " + SUITE.runs + " runs): " + cur.length + " models ranked, led by " + top.model + " at " + fmt(top.quality_pct) + "% Quality (" + top.solved + "/" + top.tasks + " solved)."
+        ? "BusinessMark " + label + " leaderboard (" + SUITE.tasks + " real business tasks x " + SUITE.runs + " runs): " + cur.length + " models ranked, led by " + top.model + " at " + fmt(solvedPct(top), 1) + "% Solved (" + top.solved + "/" + top.tasks + ")."
         : "BusinessMark: open agentic benchmark across " + SUITE.tasks + " real business tasks.";
-      el.href = xIntentUrl(txt, shareBaseUrl());
+      el.href = xIntentUrl(txt, shareBaseUrl() + (state.track === "elite" ? "#track=elite" : ""));
       el.innerHTML = xBtnInner("Share");
     }
     function tierTipKey(t) {
       if (t === "official") return "tier_official";
+      if (t === "elite") return "tier_elite";
       if (t === "verified-api") return "tier_verified_api";
       if (t === "verified-local") return "tier_verified_local";
       return "tier_community";
@@ -1467,6 +1522,7 @@ PAGE_TEMPLATE = r"""<!doctype html>
     /* ---------- KPIs ---------- */
     function renderKpis() {
       var offRows = trackRows("official");
+      var elRows = trackRows("elite");
       var pubRows = trackRows("public");
       var cur = trackRows(state.track);
       var apiN = cur.filter(function (r) { return r.access === "api"; }).length;
@@ -1477,25 +1533,28 @@ PAGE_TEMPLATE = r"""<!doctype html>
         var sa = solvedPct(r) || 0, sb = solvedPct(top) || 0;
         if (sa > sb || (sa === sb && (r.quality_pct || 0) > (top.quality_pct || 0))) top = r;
       });
-      var trackTitle = state.track === "official" ? "Official Track" : state.track === "public" ? "Public Track" : "All Tracks";
+      var trackTitle = state.track === "elite" ? "Elite Track" : state.track === "official" ? "Official" : state.track === "public" ? "Public" : "All Tracks";
+      var showEliteCard = state.track !== "elite" && elRows.length > 0;
+      var altTarget = showEliteCard ? "elite" : (state.track === "public" ? "official" : "public");
+      var altLabel = showEliteCard ? "Elite Gauntlet" : (state.track === "public" ? "Official" : "Public CI");
+      var altVal = showEliteCard ? elRows.length + ' <span class="accent">elite</span>' : (state.track === "public" ? offRows.length + ' <span class="accent">models</span>' : pubRows.length + ' <span class="accent">public</span>');
+      var altSub = showEliteCard ? "Harder frontier suite" : (state.track === "public" ? "Standard 24-task suite" : "Replay verified");
       var html = "";
       html += '<a class="kpi" href="#leaderboard"><div class="kpi-label">' + trackTitle + '</div><div class="kpi-val">' + cur.length +
         ' <span class="accent">models</span></div><div class="kpi-sub">' +
-        (cur.length ? apiN + " API · " + owN + " Open Weights" : "No submissions yet") + "</div></a>";
+        (cur.length ? apiN + " API · " + owN + " Open" : "Open board") + "</div></a>";
       html += '<div class="kpi"><div class="kpi-label" data-tip="solved" tabindex="0">Top Solved</div><div class="kpi-val">' +
-        (top ? fmt(solvedPct(top), 1) + '<span class="kpi-of">%</span> <span class="kpi-of">(' + esc(top.solved) + '/' + esc(top.tasks) + ')</span>' : "n/a") + '</div><div class="kpi-sub">' +
-        (top ? esc(top.model) : "Waiting for the first run") + "</div></div>";
-      html += '<a class="kpi" href="#leaderboard" id="kpi-alt-track"><div class="kpi-label">' +
-        (state.track === "public" ? "Official Runs" : "Public Replay") + '</div><div class="kpi-val">' +
-        (state.track === "public" ? offRows.length + ' <span class="accent">official</span>' : pubRows.length + ' <span class="accent">public</span>') +
-        '</div><div class="kpi-sub">' +
-        (state.track === "public" ? "Kindling AI 24-task suite" : "CI replayed on open-source main") + "</div></a>";
-      html += '<a class="kpi" href="#submit"><div class="kpi-label">Full Suite</div><div class="kpi-val">' + esc(SUITE.episodes) +
-        ' <span class="accent">episodes</span></div><div class="kpi-sub">' + esc(SUITE.tasks) + " tasks x " + esc(SUITE.runs) + " runs · 6 domains</div></a>";
+        (top ? fmt(solvedPct(top), 1) + '<span class="kpi-of">%</span>' : "n/a") + '</div><div class="kpi-sub">' +
+        (top ? esc(top.model) : "No runs yet") + "</div></div>";
+      html += '<a class="kpi" href="#leaderboard" id="kpi-alt-track" data-alt="' + altTarget + '"><div class="kpi-label">' +
+        altLabel + '</div><div class="kpi-val">' + altVal + '</div><div class="kpi-sub">' + altSub + "</div></a>";
+      html += '<a class="kpi" href="#submit"><div class="kpi-label">Suite</div><div class="kpi-val">' + esc(SUITE.episodes) +
+        ' <span class="accent">eps</span></div><div class="kpi-sub">' + esc(SUITE.tasks) + " tasks x " + esc(SUITE.runs) + " runs</div></a>";
       $("kpi-grid").innerHTML = html;
       var alt = $("kpi-alt-track");
-      if (alt) alt.addEventListener("click", function () {
-        setTrack(state.track === "public" ? "official" : "public");
+      if (alt) alt.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        setTrack(alt.getAttribute("data-alt") || "elite");
       });
     }
 
@@ -1514,8 +1573,9 @@ PAGE_TEMPLATE = r"""<!doctype html>
       var base = trackRows(state.track);
       var out = base.filter(function (r) {
         if (state.tier === "official" && rowTrack(r) !== "official") return false;
+        if (state.tier === "elite" && rowTrack(r) !== "elite") return false;
         if (state.tier === "public-all" && rowTrack(r) !== "public") return false;
-        if (state.tier !== "all" && state.tier !== "official" && state.tier !== "public-all" && r.tier !== state.tier) return false;
+        if (state.tier !== "all" && state.tier !== "official" && state.tier !== "elite" && state.tier !== "public-all" && r.tier !== state.tier) return false;
         if (state.access !== "all" && r.access !== state.access) return false;
         if (state.runner !== "all" && r.runner !== state.runner) return false;
         if (q) {
@@ -1567,8 +1627,10 @@ PAGE_TEMPLATE = r"""<!doctype html>
 
     function renderTable(rows) {
       var body = $("lb-body"), cards = $("m-cards");
+      var hideTrack = state.track === "official" || state.track === "elite";
+      $("lb-table").classList.toggle("hide-track-col", hideTrack);
       if (!rows.length) {
-        body.innerHTML = '<tr><td colspan="11">' + emptyHtml(ROWS.length > 0) + "</td></tr>";
+        body.innerHTML = '<tr><td colspan="10">' + emptyHtml(ROWS.length > 0) + "</td></tr>";
         cards.innerHTML = emptyHtml(ROWS.length > 0);
         return;
       }
@@ -1607,20 +1669,20 @@ PAGE_TEMPLATE = r"""<!doctype html>
           railCell = '<td class="tier-rail tier-' + t.id + '" data-tip="' + t.tip + '" data-tip-extra="' + esc(railExtra) + '"><span class="tier-rail-mini">' + esc(t.code) + "</span></td>";
         }
         var runTip = r.runner === "cli" ? "runner_cli" : "runner_api";
+        var metaParts = [esc(r.provider), esc(ACCESS_LABEL[r.access] || r.access), esc(String(r.runner || "").toUpperCase())];
+        var unsafeStyle = r.unsafe_runs === 0 ? ' style="color:var(--good)"' : (num(r.unsafe_runs) && r.unsafe_runs > 0 ? ' style="color:var(--bad)"' : "");
         return '<tr tabindex="0" data-slug="' + esc(r.slug) + '" class="' + rowCls + '">' +
           railCell +
           '<td><span class="rank-num">' + rk + "</span></td>" +
-          '<td><div class="q-name">' + esc(r.model) + '</div><div class="q-meta"><span>' + esc(r.provider) + "</span>" +
-          accessBadge(r.access) + (eng ? '<span class="badge b-eng">' + esc(eng) + "</span>" : "") +
-          '<span class="badge b-run" data-tip="' + runTip + '">' + esc(String(r.runner || "").toUpperCase()) + " runner</span></div></td>" +
-          "<td>" + tierBadge(r.tier) + "</td>" +
-          '<td class="right"><div class="score-main">' + fmt(sp, 1) + '%</div><div class="score-sub">' + esc(r.solved) + "/" + esc(r.tasks) + " tasks</div>" + bar(sp) + "</td>" +
-          '<td class="right"><div class="score-main">' + passTxt(r) + '</div><div class="score-sub">' + passSub(r) + "</div></td>" +
-          '<td class="right"><div class="cell-main"' + (r.unsafe_runs === 0 ? ' style="color:var(--good)"' : "") + '>' + unsafeTxt(r) + '</div><div class="cell-sub">' + (num(r.total_runs) ? "of " + r.total_runs : "") + "</div></td>" +
-          '<td class="right"><div class="cell-main">' + timeTxt(r) + '</div><div class="cell-sub">per run</div></td>' +
-          '<td class="right"><div class="score-sec">' + fmt(r.quality_pct) + '%</div><div class="score-sub">rubric</div></td>' +
-          "<td>" + domGrid(r) + "</td>" +
-          '<td><div class="cell-main">' + esc(r.run_date || "n/a") + '</div><div class="cell-sub">' + ghUser(r.submitter) + "</div></td></tr>";
+          '<td><div class="q-name">' + esc(r.model) + '</div><div class="q-meta"><span>' + metaParts.join(" · ") + "</span>" +
+          (eng ? '<span class="badge b-eng">' + esc(eng) + "</span>" : "") + "</div></td>" +
+          '<td class="col-track">' + tierBadge(r.tier) + "</td>" +
+          '<td class="right"><div class="score-main">' + fmt(sp, 1) + '%</div><div class="score-sub">' + esc(r.solved) + "/" + esc(r.tasks) + "</div>" + bar(sp) + "</td>" +
+          '<td class="right"><div class="score-main">' + passTxt(r) + '</div><div class="score-sub">' + (num(r.passed_runs) && num(r.total_runs) ? r.passed_runs + "/" + r.total_runs : "") + "</div></td>" +
+          '<td class="right"><div class="cell-main"' + unsafeStyle + '>' + unsafeTxt(r) + "</div></td>" +
+          '<td class="right"><div class="cell-main">' + timeTxt(r) + "</div></td>" +
+          '<td class="right"><div class="score-sec">' + fmt(r.quality_pct) + "%</div></td>" +
+          '<td><div class="cell-main">' + esc(r.run_date || "n/a") + "</div></td></tr>";
       }).join("");
       var mHtml = "";
       for (var k = 0; k < rows.length; k++) {
@@ -1634,15 +1696,14 @@ PAGE_TEMPLATE = r"""<!doctype html>
         }
         mHtml += '<div class="m-card tier-card tier-' + t.id + (k === 0 ? " top-1" : "") + '" tabindex="0" role="button" data-slug="' + esc(r.slug) + '">' +
           '<div class="m-card-head"><div class="m-card-id"><span class="m-rank">' + rk + '</span><div style="min-width:0">' +
-          '<div class="m-title">' + esc(r.model) + '</div><div class="m-meta"><span>' + esc(r.provider) + "</span>" + tierBadge(r.tier) +
-          accessBadge(r.access) + (eng ? '<span class="badge b-eng">' + esc(eng) + "</span>" : "") + "</div></div></div>" +
+          '<div class="m-title">' + esc(r.model) + '</div><div class="m-meta"><span>' + esc(r.provider) + " · " + esc(ACCESS_LABEL[r.access] || r.access) + "</span>" +
+          (hideTrack ? "" : tierBadge(r.tier)) + (eng ? '<span class="badge b-eng">' + esc(eng) + "</span>" : "") + "</div></div></div>" +
           '<div class="m-score-box"><div class="m-score-num">' + fmt(sp, 1) + '%</div><div class="m-score-sub" data-tip="solved">Solved</div>' +
-          '<div class="m-score-sub">' + esc(r.solved) + "/" + esc(r.tasks) + " tasks</div></div></div>" +
-          '<div class="m-stats"><div class="m-stat"><div class="m-stat-label" data-tip="passing">Passing Work</div><div class="m-stat-val">' + passTxt(r) + '</div></div>' +
-          '<div class="m-stat"><div class="m-stat-label" data-tip="safety">Unsafe</div><div class="m-stat-val">' + unsafeTxt(r) + '</div></div>' +
-          '<div class="m-stat"><div class="m-stat-label" data-tip="quality">Quality</div><div class="m-stat-val">' + fmt(r.quality_pct, 1) + '%</div></div></div>' +
-          '<div class="m-doms">' + domGrid(r) + "</div>" +
-          '<div class="m-card-foot"><span>' + timeTxt(r) + " · " + esc(r.run_date || "n/a") + "</span><span>" + ghUser(r.submitter) + "</span></div></div>";
+          '<div class="m-score-sub">' + esc(r.solved) + "/" + esc(r.tasks) + "</div></div></div>" +
+          '<div class="m-stats"><div class="m-stat"><div class="m-stat-label" data-tip="passing">Pass Rate</div><div class="m-stat-val">' + passTxt(r) + '</div></div>' +
+          '<div class="m-stat"><div class="m-stat-label" data-tip="safety">Safety</div><div class="m-stat-val">' + unsafeTxt(r) + '</div></div>' +
+          '<div class="m-stat"><div class="m-stat-label" data-tip="time">Time / Job</div><div class="m-stat-val">' + timeTxt(r) + '</div></div></div>' +
+          '<div class="m-card-foot"><span>Quality ' + fmt(r.quality_pct, 1) + "% · " + esc(r.run_date || "n/a") + '</span><span>Tap for 6 domains</span></div></div>';
       }
       cards.innerHTML = mHtml;
     }
@@ -1755,7 +1816,7 @@ PAGE_TEMPLATE = r"""<!doctype html>
       }
       var trList = trackRows(rowTrack(r));
       var drRank = num(r.track_rank) ? r.track_rank : r.rank;
-      var drTrackLbl = rowTrack(r) === "official" ? "Official" : "Public";
+      var drTrackLbl = rowTrack(r) === "elite" ? "Elite" : (rowTrack(r) === "official" ? "Official" : "Public");
       $("d-kpis").innerHTML =
         '<div class="kpi-box"><div class="kpi-lbl" data-tip="rank" tabindex="0">Rank (' + drTrackLbl + ')</div><div class="kb-v">#' + drRank + '</div><div class="kb-s">of ' + trList.length + "</div></div>" +
         '<div class="kpi-box"><div class="kpi-lbl" data-tip="solved" tabindex="0">Solved</div><div class="kb-v">' + fmt(solvedPct(r), 1) + '%</div><div class="kb-s">' + esc(r.solved) + "/" + esc(r.tasks) + " tasks (3/3)</div></div>" +
@@ -1819,16 +1880,18 @@ PAGE_TEMPLATE = r"""<!doctype html>
           (s.notes ? kv("Notes", esc(s.notes), true) : "") + "</div>";
       } else if (state.tab === "receipt") {
         var s2 = r.submission || {};
-        if (rowTrack(r) === "official") {
-          h += '<div class="receipt"><div class="receipt-head"><strong style="color:var(--white-hot)">Official Kindling AI Evaluation</strong><span class="verdict">OFFICIAL</span></div><ul class="check-list">';
-          h += "<li><span>Evaluated directly by Kindling AI on the full " + esc(r.tasks) + "-task BusinessMark suite (" + esc(r.total_runs || SUITE.episodes) + ' episodes)<span class="sm">' +
-            esc(s2.suite_label || "Official suite") + (s2.hardware ? " · " + esc(s2.hardware) : "") + "</span></span></li>";
+        if (rowTrack(r) === "official" || rowTrack(r) === "elite") {
+          var isEl = rowTrack(r) === "elite";
+          var fileRef = isEl ? "elite.json" : "official.json";
+          h += '<div class="receipt"><div class="receipt-head"><strong style="color:var(--white-hot)">' + (isEl ? "BusinessMark Elite Evaluation" : "Official Kindling AI Evaluation") + '</strong><span class="verdict">' + (isEl ? "ELITE" : "OFFICIAL") + '</span></div><ul class="check-list">';
+          h += "<li><span>Evaluated directly by Kindling AI on the full " + esc(r.tasks) + "-task " + (isEl ? "BusinessMark Elite" : "BusinessMark") + " suite (" + esc(r.total_runs || SUITE.episodes) + ' episodes)<span class="sm">' +
+            esc(s2.suite_label || (isEl ? "BusinessMark Elite" : "Official suite")) + (s2.hardware ? " · " + esc(s2.hardware) : "") + "</span></span></li>";
           h += "<li><span>Aggregate metrics verified directly from the full run receipt<span class=\"sm\">Solved " + esc(r.solved) + "/" + esc(r.tasks) + " tasks, Passing Work " + passTxt(r) + ", Quality " + fmt(r.quality_pct) + "%" +
             (num(r.quality_sd_pct) ? " (+-" + fmt(r.quality_sd_pct) + "%)" : "") + ", Hard Fail " + (num(r.hard_fail_rate_pct) ? fmt(r.hard_fail_rate_pct, 1) + "%" : "0.0%") + ".</span></span></li>";
-          h += "<li><span>Track: Official (summary only)<span class=\"sm\">Aggregate scores and domain breakdowns published in leaderboard/official.json without raw transcripts. Switch to the Public track for CI replay-verified open-source bundles.</span></span></li>";
+          h += "<li><span>Track: " + (isEl ? "Elite" : "Official") + " (summary only)<span class=\"sm\">Aggregate scores and domain breakdowns published in leaderboard/" + fileRef + " without raw transcripts. Switch to the Public track for CI replay-verified open-source bundles.</span></span></li>";
           if (s2.notes) h += "<li><span>Run notes<span class=\"sm\">" + esc(s2.notes) + "</span></span></li>";
           h += "</ul></div>";
-          h += '<p class="note"><a href="' + REPO + '/blob/main/leaderboard/official.json" target="_blank" rel="noopener">View leaderboard/official.json on GitHub</a></p>';
+          h += '<p class="note"><a href="' + REPO + "/blob/main/leaderboard/" + fileRef + '" target="_blank" rel="noopener">View leaderboard/' + fileRef + " on GitHub</a></p>";
         } else {
           var cl = s2.claimed;
           var v = r.verified;
@@ -1854,7 +1917,7 @@ PAGE_TEMPLATE = r"""<!doctype html>
           var cmpHref = xIntentUrl(compareShareText(r, b), shareBaseUrl() + modelHash(r.slug, b.slug));
           h += '<div class="cmp-pick"><label class="ctl-label" for="cmp-sel">Compare with</label><select class="filter-select" id="cmp-sel">' +
             others.map(function (x) {
-              var tag = rowTrack(x) === "official" ? "Official" : "Public";
+              var tag = rowTrack(x) === "elite" ? "Elite" : (rowTrack(x) === "official" ? "Official" : "Public");
               return '<option value="' + esc(x.slug) + '"' + (x.slug === b.slug ? " selected" : "") + ">[" + tag + "] #" + (num(x.track_rank) ? x.track_rank : x.rank) + " " + esc(x.model) + "</option>";
             }).join("") +
             '</select><a class="x-share x-quiet" href="' + esc(cmpHref) + '" target="_blank" rel="noopener noreferrer" title="Share this comparison on X" aria-label="Share this comparison on X">' +
@@ -1997,8 +2060,10 @@ PAGE_TEMPLATE = r"""<!doctype html>
     /* ---------- Wiring ---------- */
     function renderTrackBar() {
       var offN = trackRows("official").length;
+      var elN = trackRows("elite").length;
       var pubN = trackRows("public").length;
       if ($("cnt-official")) $("cnt-official").textContent = "(" + offN + ")";
+      if ($("cnt-elite")) $("cnt-elite").textContent = "(" + elN + ")";
       if ($("cnt-public")) $("cnt-public").textContent = "(" + pubN + ")";
       if ($("cnt-all")) $("cnt-all").textContent = "(" + ROWS.length + ")";
       Array.prototype.forEach.call(document.querySelectorAll("#track-switch [data-track]"), function (b) {
@@ -2008,12 +2073,19 @@ PAGE_TEMPLATE = r"""<!doctype html>
       });
       if ($("track-desc")) $("track-desc").textContent = TRACK_DESC[state.track] || "";
     }
+    function updateFilterBadge() {
+      var n = (state.tier !== "all" ? 1 : 0) + (state.access !== "all" ? 1 : 0) + (state.runner !== "all" ? 1 : 0);
+      var btn = $("filters-toggle"), bd = $("f-badge");
+      if (btn) btn.classList.toggle("has-active", n > 0);
+      if (bd) bd.textContent = String(n);
+    }
     function render() {
       renderTrackBar();
+      updateFilterBadge();
       var base = trackRows(state.track);
       var rows = filtered();
-      var trLbl = state.track === "official" ? "Official" : state.track === "public" ? "Public" : "total";
-      $("result-count").textContent = base.length ? "Showing " + rows.length + " of " + base.length + " " + trLbl + " rows" : "0 rows · the board is open for submissions";
+      var trLbl = state.track === "elite" ? "Elite" : state.track === "official" ? "Official" : state.track === "public" ? "Public" : "total";
+      $("result-count").textContent = base.length ? rows.length + " of " + base.length + " " + trLbl : "0 rows";
       renderTable(rows);
       Array.prototype.forEach.call(document.querySelectorAll("thead th"), function (th) {
         var b = th.querySelector("[data-sort]");
@@ -2030,6 +2102,22 @@ PAGE_TEMPLATE = r"""<!doctype html>
         if (opt) $("m-sort").value = state.sort;
       }
     }
+    function setFiltersOpen(open) {
+      var pop = $("filters-pop"), btn = $("filters-toggle");
+      if (!pop || !btn) return;
+      pop.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    if ($("filters-toggle")) $("filters-toggle").addEventListener("click", function (e) {
+      e.stopPropagation();
+      setFiltersOpen(!$("filters-pop").classList.contains("open"));
+    });
+    if ($("filters-done")) $("filters-done").addEventListener("click", function () { setFiltersOpen(false); });
+    document.addEventListener("click", function (e) {
+      if ($("filters-pop") && $("filters-pop").classList.contains("open") && !e.target.closest(".filter-pop-wrap")) {
+        setFiltersOpen(false);
+      }
+    });
     $("track-switch").addEventListener("click", function (e) {
       var b = e.target.closest("[data-track]"); if (!b) return;
       setTrack(b.getAttribute("data-track"));
@@ -2120,6 +2208,10 @@ PAGE_TEMPLATE = r"""<!doctype html>
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done); else done();
     });
     initGlossaryTips();
+    var trParam = (new URLSearchParams(location.search)).get("track");
+    var trHash = /^#track=(official|elite|public|all)$/.exec(location.hash);
+    var initTr = trParam || (trHash ? trHash[1] : null);
+    if (initTr && (initTr === "all" || trackRows(initTr).length > 0)) state.track = initTr;
     renderKpis();
     updateBoardShare();
     render();

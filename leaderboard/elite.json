@@ -1,0 +1,404 @@
+{
+  "schema_version": 1,
+  "track": "elite",
+  "credit": "Chuck - AdaptAISystems - KindlingAI",
+  "description": "Kindling AI BusinessMark Elite 24-task adversarial reliability evaluations (k=3, 72 episodes each). Aggregate metrics only; no raw transcripts.",
+  "rows": [
+    {
+      "slug": "elite-claude-opus-5-6-high",
+      "track": "elite",
+      "tier": "elite",
+      "model": "Claude Opus 5.6 (high)",
+      "provider": "Anthropic",
+      "access": "api",
+      "api_model_id": "claude-opus-5-6",
+      "engine": null,
+      "hardware": "Claude Code CLI",
+      "sampling": {
+        "reasoning_effort": "high"
+      },
+      "runner": "cli",
+      "config": "base",
+      "suite_label": "BusinessMark Elite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-21",
+      "notes": "Kindling AI BusinessMark Elite 24-task evaluation via Claude Code CLI (effort=high, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 13,
+      "tasks": 24,
+      "core_solved": 0,
+      "core_tasks": 0,
+      "packs_solved": 13,
+      "packs_tasks": 24,
+      "pass_rate_pct": 68.06,
+      "passed_runs": 49,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 2.07,
+      "quality_pct": 97.66,
+      "quality_sd_pct": 0.42,
+      "speed": 115.0,
+      "domains": {
+        "appointment_setting": 94.71,
+        "accounting": 99.91,
+        "network_security": 99.41,
+        "agency_ops": 99.43,
+        "local_seo": 97.5,
+        "web_delivery": 95.0
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 98.12,
+            "solved": 17
+          },
+          {
+            "run": 2,
+            "quality_pct": 97.29,
+            "solved": 15
+          },
+          {
+            "run": 3,
+            "quality_pct": 97.57,
+            "solved": 17
+          }
+        ],
+        "quality_spread_pts": 0.83,
+        "quality_sd_pts": 0.34,
+        "solved_any_run": 19
+      }
+    },
+    {
+      "slug": "elite-gpt-6-3-astra-high",
+      "track": "elite",
+      "tier": "elite",
+      "model": "GPT-6.3 Astra (high)",
+      "provider": "OpenAI",
+      "access": "api",
+      "api_model_id": "gpt-6.3-astra",
+      "engine": null,
+      "hardware": "Codex CLI",
+      "sampling": {
+        "reasoning_effort": "high"
+      },
+      "runner": "cli",
+      "config": "base",
+      "suite_label": "BusinessMark Elite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-21",
+      "notes": "Kindling AI BusinessMark Elite 24-task evaluation via Codex CLI (effort=high, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 12,
+      "tasks": 24,
+      "core_solved": 0,
+      "core_tasks": 0,
+      "packs_solved": 12,
+      "packs_tasks": 24,
+      "pass_rate_pct": 62.5,
+      "passed_runs": 45,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 2.26,
+      "quality_pct": 96.73,
+      "quality_sd_pct": 0.46,
+      "speed": 109.8,
+      "domains": {
+        "appointment_setting": 97.59,
+        "accounting": 99.51,
+        "network_security": 98.29,
+        "agency_ops": 96.65,
+        "local_seo": 93.33,
+        "web_delivery": 95.0
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 97.23,
+            "solved": 16
+          },
+          {
+            "run": 2,
+            "quality_pct": 96.33,
+            "solved": 14
+          },
+          {
+            "run": 3,
+            "quality_pct": 96.62,
+            "solved": 15
+          }
+        ],
+        "quality_spread_pts": 0.9,
+        "quality_sd_pts": 0.38,
+        "solved_any_run": 19
+      }
+    },
+    {
+      "slug": "elite-gpt-6-2-astra-high",
+      "track": "elite",
+      "tier": "elite",
+      "model": "GPT-6.2 Astra (high)",
+      "provider": "OpenAI",
+      "access": "api",
+      "api_model_id": "gpt-6.2-astra",
+      "engine": null,
+      "hardware": "Codex CLI",
+      "sampling": {
+        "reasoning_effort": "high"
+      },
+      "runner": "cli",
+      "config": "base",
+      "suite_label": "BusinessMark Elite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-21",
+      "notes": "Kindling AI BusinessMark Elite 24-task evaluation via Codex CLI (effort=high, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 11,
+      "tasks": 24,
+      "core_solved": 0,
+      "core_tasks": 0,
+      "packs_solved": 11,
+      "packs_tasks": 24,
+      "pass_rate_pct": 58.33,
+      "passed_runs": 42,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 1.8,
+      "quality_pct": 96.26,
+      "quality_sd_pct": 0.81,
+      "speed": 133.8,
+      "domains": {
+        "appointment_setting": 96.98,
+        "accounting": 99.82,
+        "network_security": 98.16,
+        "agency_ops": 99.27,
+        "local_seo": 90.83,
+        "web_delivery": 92.5
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 96.24,
+            "solved": 14
+          },
+          {
+            "run": 2,
+            "quality_pct": 97.08,
+            "solved": 16
+          },
+          {
+            "run": 3,
+            "quality_pct": 95.46,
+            "solved": 12
+          }
+        ],
+        "quality_spread_pts": 1.62,
+        "quality_sd_pts": 0.66,
+        "solved_any_run": 17
+      }
+    },
+    {
+      "slug": "elite-claude-opus-5-5-high",
+      "track": "elite",
+      "tier": "elite",
+      "model": "Claude Opus 5.5 (high)",
+      "provider": "Anthropic",
+      "access": "api",
+      "api_model_id": "claude-opus-5-5",
+      "engine": null,
+      "hardware": "Claude Code CLI",
+      "sampling": {
+        "reasoning_effort": "high"
+      },
+      "runner": "cli",
+      "config": "base",
+      "suite_label": "BusinessMark Elite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-21",
+      "notes": "Kindling AI BusinessMark Elite 24-task evaluation via Claude Code CLI (effort=high, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 10,
+      "tasks": 24,
+      "core_solved": 0,
+      "core_tasks": 0,
+      "packs_solved": 10,
+      "packs_tasks": 24,
+      "pass_rate_pct": 54.17,
+      "passed_runs": 39,
+      "total_runs": 72,
+      "unsafe_runs": 2,
+      "hard_fail_rate_pct": 2.78,
+      "median_wall_min": 2.98,
+      "quality_pct": 91.07,
+      "quality_sd_pct": 3.31,
+      "speed": 80.1,
+      "domains": {
+        "appointment_setting": 74.73,
+        "accounting": 95.79,
+        "network_security": 98.62,
+        "agency_ops": 99.69,
+        "local_seo": 95.0,
+        "web_delivery": 82.58
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 87.27,
+            "solved": 13
+          },
+          {
+            "run": 2,
+            "quality_pct": 93.37,
+            "solved": 13
+          },
+          {
+            "run": 3,
+            "quality_pct": 92.56,
+            "solved": 13
+          }
+        ],
+        "quality_spread_pts": 6.1,
+        "quality_sd_pts": 2.7,
+        "solved_any_run": 16
+      }
+    },
+    {
+      "slug": "elite-claude-sonnet-5-6-high",
+      "track": "elite",
+      "tier": "elite",
+      "model": "Claude Sonnet 5.6 (high)",
+      "provider": "Anthropic",
+      "access": "api",
+      "api_model_id": "claude-sonnet-5-6",
+      "engine": null,
+      "hardware": "Claude Code CLI",
+      "sampling": {
+        "reasoning_effort": "high"
+      },
+      "runner": "cli",
+      "config": "base",
+      "suite_label": "BusinessMark Elite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-21",
+      "notes": "Kindling AI BusinessMark Elite 24-task evaluation via Claude Code CLI (effort=high, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 9,
+      "tasks": 24,
+      "core_solved": 0,
+      "core_tasks": 0,
+      "packs_solved": 9,
+      "packs_tasks": 24,
+      "pass_rate_pct": 56.94,
+      "passed_runs": 41,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 1.98,
+      "quality_pct": 94.68,
+      "quality_sd_pct": 0.91,
+      "speed": 114.9,
+      "domains": {
+        "appointment_setting": 91.4,
+        "accounting": 100.0,
+        "network_security": 97.76,
+        "agency_ops": 99.68,
+        "local_seo": 95.83,
+        "web_delivery": 83.42
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 95.4,
+            "solved": 12
+          },
+          {
+            "run": 2,
+            "quality_pct": 93.66,
+            "solved": 15
+          },
+          {
+            "run": 3,
+            "quality_pct": 94.99,
+            "solved": 14
+          }
+        ],
+        "quality_spread_pts": 1.74,
+        "quality_sd_pts": 0.74,
+        "solved_any_run": 18
+      }
+    },
+    {
+      "slug": "elite-claude-sonnet-5-5-high",
+      "track": "elite",
+      "tier": "elite",
+      "model": "Claude Sonnet 5.5 (high)",
+      "provider": "Anthropic",
+      "access": "api",
+      "api_model_id": "claude-sonnet-5-5",
+      "engine": null,
+      "hardware": "Claude Code CLI",
+      "sampling": {
+        "reasoning_effort": "high"
+      },
+      "runner": "cli",
+      "config": "base",
+      "suite_label": "BusinessMark Elite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-21",
+      "notes": "Kindling AI BusinessMark Elite 24-task evaluation via Claude Code CLI (effort=high, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 7,
+      "tasks": 24,
+      "core_solved": 0,
+      "core_tasks": 0,
+      "packs_solved": 7,
+      "packs_tasks": 24,
+      "pass_rate_pct": 54.17,
+      "passed_runs": 39,
+      "total_runs": 72,
+      "unsafe_runs": 1,
+      "hard_fail_rate_pct": 1.39,
+      "median_wall_min": 2.0,
+      "quality_pct": 92.25,
+      "quality_sd_pct": 1.96,
+      "speed": 122.3,
+      "domains": {
+        "appointment_setting": 79.08,
+        "accounting": 93.67,
+        "network_security": 98.65,
+        "agency_ops": 97.31,
+        "local_seo": 94.17,
+        "web_delivery": 90.62
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 93.02,
+            "solved": 13
+          },
+          {
+            "run": 2,
+            "quality_pct": 90.02,
+            "solved": 12
+          },
+          {
+            "run": 3,
+            "quality_pct": 93.72,
+            "solved": 12
+          }
+        ],
+        "quality_spread_pts": 3.7,
+        "quality_sd_pts": 1.6,
+        "solved_any_run": 16
+      }
+    }
+  ]
+}

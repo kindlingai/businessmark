@@ -172,11 +172,13 @@ def test_cli_builds_repo_leaderboard(tmp_path):
     assert bs.main(["--out", str(out), "--no-git"]) == 0
     lb = json.loads((ROOT / "leaderboard" / "leaderboard.json").read_text())
     off = json.loads((ROOT / "leaderboard" / "official.json").read_text())
+    el = json.loads((ROOT / "leaderboard" / "elite.json").read_text())
     built = json.loads((out / "data" / "leaderboard.json").read_text())
     assert built["tracks"]["official"] == len(off["rows"])
+    assert built["tracks"]["elite"] == len(el["rows"])
     assert built["tracks"]["public"] == len(lb["rows"])
     assert built["tracks"]["default"] == "official"
-    assert len(built["rows"]) == len(off["rows"]) + len(lb["rows"])
+    assert len(built["rows"]) == len(off["rows"]) + len(el["rows"]) + len(lb["rows"])
     slugs = [r["slug"] for r in built["rows"]]
     assert len(slugs) == len(set(slugs))
 
@@ -184,10 +186,14 @@ def test_cli_builds_repo_leaderboard(tmp_path):
 def test_official_json_integrity_and_tracks(tmp_path):
     off_path = ROOT / "leaderboard" / "official.json"
     off_text = off_path.read_text(encoding="utf-8")
-    for d in DASHES:
-        assert d not in off_text
-    for b in BANNED:
-        assert b.lower() not in off_text.lower(), b
+    el_path = ROOT / "leaderboard" / "elite.json"
+    el_text = el_path.read_text(encoding="utf-8")
+    for txt in (off_text, el_text):
+        for d in DASHES:
+            assert d not in txt
+        for b in BANNED:
+            assert b.lower() not in txt.lower(), b
+        assert "hardened" not in txt.lower()
     off = json.loads(off_text)
     rows = off["rows"]
     assert len(rows) >= 20
@@ -195,10 +201,22 @@ def test_official_json_integrity_and_tracks(tmp_path):
     assert "Claude Opus 5.5 (default)" in models
     assert "GPT-6.3-Astra (high)" in models
     assert "official-mistral-5-nano-v2-tp2" not in {r["slug"] for r in rows}
-    assert "hardened" not in off_text.lower()
     for r in rows:
         assert r["track"] == "official"
         assert r["tier"] == "official"
+        assert "transcript" not in r and "episodes" not in r and "tool_trace" not in r
+        assert r["tasks"] == 24 and r["total_runs"] == 72
+        assert set(r["domains"]) == {d for d, _, _ in bs.DOMAINS}
+
+    el = json.loads(el_text)
+    el_rows = el["rows"]
+    assert len(el_rows) >= 6
+    el_models = {r["model"] for r in el_rows}
+    assert "Claude Opus 5.6 (high)" in el_models
+    assert "GPT-6.3 Astra (high)" in el_models
+    for r in el_rows:
+        assert r["track"] == "elite"
+        assert r["tier"] == "elite"
         assert "transcript" not in r and "episodes" not in r and "tool_trace" not in r
         assert r["tasks"] == 24 and r["total_runs"] == 72
         assert set(r["domains"]) == {d for d, _, _ in bs.DOMAINS}
@@ -207,10 +225,10 @@ def test_official_json_integrity_and_tracks(tmp_path):
     assert bs.main(["--out", str(out), "--no-git"]) == 0
     html = (out / "index.html").read_text(encoding="utf-8")
     about_html = (out / "about.html").read_text(encoding="utf-8")
-    for needle in ('id="track-switch"', 'data-track="official"', 'data-track="public"', 'data-track="all"',
+    for needle in ('id="track-switch"', 'data-track="official"', 'data-track="elite"', 'data-track="public"', 'data-track="all"',
                    'id="fb-website"', 'id="g-tip"', 'data-tip="solved"', 'data-tip="quality"',
                    'href="./about.html"', 'class="tier-key"', 'sort: "solved", dir: -1',
-                   "Public · Verified API", "Official"):
+                   "Public · Verified API", "Official", "Elite"):
         assert needle in html, needle
     assert "scatter" not in html.lower()
     for needle in ("About BusinessMark", "Solved % vs Quality %", 'id="fb-website"',
