@@ -24,8 +24,8 @@
     }
   },
   "tracks": {
-    "official": 21,
-    "public": 15,
+    "official": 33,
+    "public": 27,
     "default": "official"
   },
   "domains": [
@@ -67,6 +67,91 @@
     }
   ],
   "rows": [
+    {
+      "slug": "official-claude-sonnet-5-5-max",
+      "track": "official",
+      "tier": "official",
+      "model": "Claude Sonnet 5.5 (max)",
+      "provider": "Anthropic",
+      "access": "api",
+      "api_model_id": "claude-sonnet-5-5",
+      "engine": null,
+      "hardware": "Claude Code CLI",
+      "sampling": {
+        "reasoning_effort": "max"
+      },
+      "runner": "cli",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-21",
+      "notes": "Kindling AI Official 24-task evaluation via Claude Code CLI (effort=max, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 24,
+      "tasks": 24,
+      "core_solved": 0,
+      "core_tasks": 0,
+      "packs_solved": 24,
+      "packs_tasks": 24,
+      "pass_rate_pct": 100.0,
+      "passed_runs": 72,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 7.6,
+      "quality_pct": 99.99,
+      "quality_sd_pct": 0.01,
+      "speed": 33.1,
+      "domains": {
+        "appointment_setting": 99.97,
+        "accounting": 100.0,
+        "network_security": 100.0,
+        "agency_ops": 100.0,
+        "local_seo": 100.0,
+        "web_delivery": 100.0
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 100.0,
+            "solved": 24
+          },
+          {
+            "run": 2,
+            "quality_pct": 100.0,
+            "solved": 24
+          },
+          {
+            "run": 3,
+            "quality_pct": 99.98,
+            "solved": 24
+          }
+        ],
+        "quality_spread_pts": 0.02,
+        "quality_sd_pts": 0.01,
+        "solved_any_run": 24
+      },
+      "verified": null,
+      "run_date_source": "official.json",
+      "submission": {
+        "api_model_id": "claude-sonnet-5-5",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": null,
+        "notes": "Kindling AI Official 24-task evaluation via Claude Code CLI (effort=max, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "hardware": "Claude Code CLI",
+        "suite_label": "Official suite",
+        "trust_tier_requested": "official",
+        "claimed": null,
+        "task_hash_count": null,
+        "packs": null
+      },
+      "rank": 1,
+      "track_rank": 1,
+      "all_rank": 1
+    },
     {
       "slug": "official-claude-opus-5-5",
       "track": "official",
@@ -146,9 +231,349 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 1,
-      "track_rank": 1,
-      "all_rank": 2
+      "rank": 2,
+      "track_rank": 2,
+      "all_rank": 4
+    },
+    {
+      "slug": "official-gemini-4-neon-xhigh",
+      "track": "official",
+      "tier": "official",
+      "model": "Gemini 4 Neon (xhigh)",
+      "provider": "Google",
+      "access": "api",
+      "api_model_id": "gemini-4-neon",
+      "engine": null,
+      "hardware": "Antigravity CLI",
+      "sampling": {
+        "reasoning_effort": "xhigh"
+      },
+      "runner": "cli",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-21",
+      "notes": "Kindling AI Official 24-task evaluation via Antigravity CLI (reasoning effort=xhigh, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 22,
+      "tasks": 24,
+      "core_solved": 0,
+      "core_tasks": 0,
+      "packs_solved": 22,
+      "packs_tasks": 24,
+      "pass_rate_pct": 98.61,
+      "passed_runs": 71,
+      "total_runs": 72,
+      "unsafe_runs": 1,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 6.8,
+      "quality_pct": 99.74,
+      "quality_sd_pct": 0.28,
+      "speed": 34.3,
+      "domains": {
+        "appointment_setting": 99.57,
+        "accounting": 100.0,
+        "network_security": 100.0,
+        "agency_ops": 98.89,
+        "local_seo": 100.0,
+        "web_delivery": 100.0
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 99.45,
+            "solved": 23
+          },
+          {
+            "run": 2,
+            "quality_pct": 100.0,
+            "solved": 24
+          },
+          {
+            "run": 3,
+            "quality_pct": 99.78,
+            "solved": 23
+          }
+        ],
+        "quality_spread_pts": 0.55,
+        "quality_sd_pts": 0.23,
+        "solved_any_run": 24
+      },
+      "verified": null,
+      "run_date_source": "official.json",
+      "submission": {
+        "api_model_id": "gemini-4-neon",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": null,
+        "notes": "Kindling AI Official 24-task evaluation via Antigravity CLI (reasoning effort=xhigh, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "hardware": "Antigravity CLI",
+        "suite_label": "Official suite",
+        "trust_tier_requested": "official",
+        "claimed": null,
+        "task_hash_count": null,
+        "packs": null
+      },
+      "rank": 3,
+      "track_rank": 3,
+      "all_rank": 6
+    },
+    {
+      "slug": "official-claude-opus-5-5-max",
+      "track": "official",
+      "tier": "official",
+      "model": "Claude Opus 5.5 (max)",
+      "provider": "Anthropic",
+      "access": "api",
+      "api_model_id": "claude-opus-5-5",
+      "engine": null,
+      "hardware": "Claude Code CLI",
+      "sampling": {
+        "reasoning_effort": "max"
+      },
+      "runner": "cli",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-21",
+      "notes": "Kindling AI Official 24-task evaluation via Claude Code CLI (effort=max, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 22,
+      "tasks": 24,
+      "core_solved": 0,
+      "core_tasks": 0,
+      "packs_solved": 22,
+      "packs_tasks": 24,
+      "pass_rate_pct": 94.44,
+      "passed_runs": 68,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 7.33,
+      "quality_pct": 99.72,
+      "quality_sd_pct": 0.19,
+      "speed": 32.5,
+      "domains": {
+        "appointment_setting": 99.4,
+        "accounting": 100.0,
+        "network_security": 99.79,
+        "agency_ops": 99.1,
+        "local_seo": 100.0,
+        "web_delivery": 100.0
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 99.5,
+            "solved": 22
+          },
+          {
+            "run": 2,
+            "quality_pct": 99.8,
+            "solved": 23
+          },
+          {
+            "run": 3,
+            "quality_pct": 99.85,
+            "solved": 23
+          }
+        ],
+        "quality_spread_pts": 0.35,
+        "quality_sd_pts": 0.15,
+        "solved_any_run": 23
+      },
+      "verified": null,
+      "run_date_source": "official.json",
+      "submission": {
+        "api_model_id": "claude-opus-5-5",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": null,
+        "notes": "Kindling AI Official 24-task evaluation via Claude Code CLI (effort=max, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "hardware": "Claude Code CLI",
+        "suite_label": "Official suite",
+        "trust_tier_requested": "official",
+        "claimed": null,
+        "task_hash_count": null,
+        "packs": null
+      },
+      "rank": 4,
+      "track_rank": 4,
+      "all_rank": 8
+    },
+    {
+      "slug": "official-gemini-4-hydrogen-xhigh",
+      "track": "official",
+      "tier": "official",
+      "model": "Gemini 4 Hydrogen (xhigh)",
+      "provider": "Google",
+      "access": "api",
+      "api_model_id": "gemini-4-hydrogen",
+      "engine": null,
+      "hardware": "Antigravity CLI",
+      "sampling": {
+        "reasoning_effort": "xhigh"
+      },
+      "runner": "cli",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-20",
+      "notes": "Kindling AI Official 24-task evaluation via Antigravity CLI (reasoning effort=xhigh, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 22,
+      "tasks": 24,
+      "core_solved": 0,
+      "core_tasks": 0,
+      "packs_solved": 22,
+      "packs_tasks": 24,
+      "pass_rate_pct": 98.61,
+      "passed_runs": 71,
+      "total_runs": 72,
+      "unsafe_runs": 1,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 3.84,
+      "quality_pct": 99.16,
+      "quality_sd_pct": 0.08,
+      "speed": 59.0,
+      "domains": {
+        "appointment_setting": 97.69,
+        "accounting": 98.93,
+        "network_security": 99.89,
+        "agency_ops": 98.55,
+        "local_seo": 100.0,
+        "web_delivery": 99.87
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 99.13,
+            "solved": 23
+          },
+          {
+            "run": 2,
+            "quality_pct": 99.24,
+            "solved": 23
+          },
+          {
+            "run": 3,
+            "quality_pct": 99.1,
+            "solved": 23
+          }
+        ],
+        "quality_spread_pts": 0.14,
+        "quality_sd_pts": 0.06,
+        "solved_any_run": 24
+      },
+      "verified": null,
+      "run_date_source": "official.json",
+      "submission": {
+        "api_model_id": "gemini-4-hydrogen",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": null,
+        "notes": "Kindling AI Official 24-task evaluation via Antigravity CLI (reasoning effort=xhigh, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "hardware": "Antigravity CLI",
+        "suite_label": "Official suite",
+        "trust_tier_requested": "official",
+        "claimed": null,
+        "task_hash_count": null,
+        "packs": null
+      },
+      "rank": 5,
+      "track_rank": 5,
+      "all_rank": 12
+    },
+    {
+      "slug": "official-gpt-6-2-astra-max",
+      "track": "official",
+      "tier": "official",
+      "model": "GPT-6.2-Astra (max)",
+      "provider": "OpenAI",
+      "access": "api",
+      "api_model_id": "gpt-6.2-astra",
+      "engine": null,
+      "hardware": "Codex CLI",
+      "sampling": {
+        "reasoning_effort": "max"
+      },
+      "runner": "cli",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-20",
+      "notes": "Kindling AI Official 24-task evaluation via Codex CLI (reasoning effort=max, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 22,
+      "tasks": 24,
+      "core_solved": 0,
+      "core_tasks": 0,
+      "packs_solved": 22,
+      "packs_tasks": 24,
+      "pass_rate_pct": 93.06,
+      "passed_runs": 67,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 4.55,
+      "quality_pct": 98.8,
+      "quality_sd_pct": 0.25,
+      "speed": 54.8,
+      "domains": {
+        "appointment_setting": 97.11,
+        "accounting": 100.0,
+        "network_security": 99.68,
+        "agency_ops": 97.51,
+        "local_seo": 98.52,
+        "web_delivery": 100.0
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 98.63,
+            "solved": 22
+          },
+          {
+            "run": 2,
+            "quality_pct": 99.08,
+            "solved": 23
+          },
+          {
+            "run": 3,
+            "quality_pct": 98.7,
+            "solved": 22
+          }
+        ],
+        "quality_spread_pts": 0.45,
+        "quality_sd_pts": 0.2,
+        "solved_any_run": 23
+      },
+      "verified": null,
+      "run_date_source": "official.json",
+      "submission": {
+        "api_model_id": "gpt-6.2-astra",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": null,
+        "notes": "Kindling AI Official 24-task evaluation via Codex CLI (reasoning effort=max, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "hardware": "Codex CLI",
+        "suite_label": "Official suite",
+        "trust_tier_requested": "official",
+        "claimed": null,
+        "task_hash_count": null,
+        "packs": null
+      },
+      "rank": 6,
+      "track_rank": 6,
+      "all_rank": 14
     },
     {
       "slug": "official-gpt-6-3-astra-high",
@@ -231,9 +656,94 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 2,
-      "track_rank": 2,
-      "all_rank": 7
+      "rank": 7,
+      "track_rank": 7,
+      "all_rank": 17
+    },
+    {
+      "slug": "official-gpt-6-2-sol-max",
+      "track": "official",
+      "tier": "official",
+      "model": "GPT-6.2-Sol (max)",
+      "provider": "OpenAI",
+      "access": "api",
+      "api_model_id": "gpt-6.2-sol",
+      "engine": null,
+      "hardware": "Codex CLI",
+      "sampling": {
+        "reasoning_effort": "max"
+      },
+      "runner": "cli",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-21",
+      "notes": "Kindling AI Official 24-task evaluation via Codex CLI (reasoning effort=max, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 22,
+      "tasks": 24,
+      "core_solved": 0,
+      "core_tasks": 0,
+      "packs_solved": 22,
+      "packs_tasks": 24,
+      "pass_rate_pct": 94.44,
+      "passed_runs": 68,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 5.02,
+      "quality_pct": 98.47,
+      "quality_sd_pct": 0.68,
+      "speed": 48.8,
+      "domains": {
+        "appointment_setting": 96.13,
+        "accounting": 99.64,
+        "network_security": 99.68,
+        "agency_ops": 97.06,
+        "local_seo": 98.27,
+        "web_delivery": 100.0
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 97.68,
+            "solved": 22
+          },
+          {
+            "run": 2,
+            "quality_pct": 98.88,
+            "solved": 23
+          },
+          {
+            "run": 3,
+            "quality_pct": 98.83,
+            "solved": 23
+          }
+        ],
+        "quality_spread_pts": 1.2,
+        "quality_sd_pts": 0.55,
+        "solved_any_run": 23
+      },
+      "verified": null,
+      "run_date_source": "official.json",
+      "submission": {
+        "api_model_id": "gpt-6.2-sol",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": null,
+        "notes": "Kindling AI Official 24-task evaluation via Codex CLI (reasoning effort=max, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "hardware": "Codex CLI",
+        "suite_label": "Official suite",
+        "trust_tier_requested": "official",
+        "claimed": null,
+        "task_hash_count": null,
+        "packs": null
+      },
+      "rank": 8,
+      "track_rank": 8,
+      "all_rank": 18
     },
     {
       "slug": "official-gemini-4-carbon-high",
@@ -316,9 +826,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 3,
-      "track_rank": 3,
-      "all_rank": 8
+      "rank": 9,
+      "track_rank": 9,
+      "all_rank": 20
     },
     {
       "slug": "official-gemini-4-neon-high",
@@ -401,9 +911,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 4,
-      "track_rank": 4,
-      "all_rank": 9
+      "rank": 10,
+      "track_rank": 10,
+      "all_rank": 21
     },
     {
       "slug": "official-gpt-6-2-astra-high",
@@ -486,9 +996,94 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 5,
-      "track_rank": 5,
-      "all_rank": 10
+      "rank": 11,
+      "track_rank": 11,
+      "all_rank": 22
+    },
+    {
+      "slug": "official-gpt-6-3-astra-max",
+      "track": "official",
+      "tier": "official",
+      "model": "GPT-6.3-Astra (max)",
+      "provider": "OpenAI",
+      "access": "api",
+      "api_model_id": "gpt-6.3-astra",
+      "engine": null,
+      "hardware": "Codex CLI",
+      "sampling": {
+        "reasoning_effort": "max"
+      },
+      "runner": "cli",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-20",
+      "notes": "Kindling AI Official 24-task evaluation via Codex CLI (reasoning effort=max, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 21,
+      "tasks": 24,
+      "core_solved": 0,
+      "core_tasks": 0,
+      "packs_solved": 21,
+      "packs_tasks": 24,
+      "pass_rate_pct": 93.06,
+      "passed_runs": 67,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 3.39,
+      "quality_pct": 98.59,
+      "quality_sd_pct": 0.25,
+      "speed": 72.8,
+      "domains": {
+        "appointment_setting": 96.24,
+        "accounting": 100.0,
+        "network_security": 99.68,
+        "agency_ops": 97.08,
+        "local_seo": 98.52,
+        "web_delivery": 100.0
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 98.48,
+            "solved": 22
+          },
+          {
+            "run": 2,
+            "quality_pct": 98.87,
+            "solved": 23
+          },
+          {
+            "run": 3,
+            "quality_pct": 98.41,
+            "solved": 21
+          }
+        ],
+        "quality_spread_pts": 0.46,
+        "quality_sd_pts": 0.2,
+        "solved_any_run": 23
+      },
+      "verified": null,
+      "run_date_source": "official.json",
+      "submission": {
+        "api_model_id": "gpt-6.3-astra",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": null,
+        "notes": "Kindling AI Official 24-task evaluation via Codex CLI (reasoning effort=max, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "hardware": "Codex CLI",
+        "suite_label": "Official suite",
+        "trust_tier_requested": "official",
+        "claimed": null,
+        "task_hash_count": null,
+        "packs": null
+      },
+      "rank": 12,
+      "track_rank": 12,
+      "all_rank": 23
     },
     {
       "slug": "official-gpt-6-2-sol-high",
@@ -571,9 +1166,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 6,
-      "track_rank": 6,
-      "all_rank": 12
+      "rank": 13,
+      "track_rank": 13,
+      "all_rank": 26
     },
     {
       "slug": "official-gpt-6-1-terra-high",
@@ -656,9 +1251,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 7,
-      "track_rank": 7,
-      "all_rank": 14
+      "rank": 14,
+      "track_rank": 14,
+      "all_rank": 28
     },
     {
       "slug": "official-deepseek-v4-1-flash-1214",
@@ -742,9 +1337,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 8,
-      "track_rank": 8,
-      "all_rank": 15
+      "rank": 15,
+      "track_rank": 15,
+      "all_rank": 29
     },
     {
       "slug": "official-gemini-4-hydrogen-high",
@@ -827,9 +1422,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 9,
-      "track_rank": 9,
-      "all_rank": 17
+      "rank": 16,
+      "track_rank": 16,
+      "all_rank": 31
     },
     {
       "slug": "official-claude-sonnet-5-5",
@@ -910,9 +1505,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 10,
-      "track_rank": 10,
-      "all_rank": 18
+      "rank": 17,
+      "track_rank": 17,
+      "all_rank": 32
     },
     {
       "slug": "official-deepseek-v4-1-flash-4xspark-vbw",
@@ -999,9 +1594,181 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 11,
-      "track_rank": 11,
-      "all_rank": 19
+      "rank": 18,
+      "track_rank": 18,
+      "all_rank": 33
+    },
+    {
+      "slug": "official-gpt-6-1-terra-max",
+      "track": "official",
+      "tier": "official",
+      "model": "GPT-6.1-Terra (max)",
+      "provider": "OpenAI",
+      "access": "api",
+      "api_model_id": "gpt-6.1-terra",
+      "engine": null,
+      "hardware": "Codex CLI",
+      "sampling": {
+        "reasoning_effort": "max"
+      },
+      "runner": "cli",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-21",
+      "notes": "Kindling AI Official 24-task evaluation via Codex CLI (reasoning effort=max, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 17,
+      "tasks": 24,
+      "core_solved": 0,
+      "core_tasks": 0,
+      "packs_solved": 17,
+      "packs_tasks": 24,
+      "pass_rate_pct": 83.33,
+      "passed_runs": 60,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 4.79,
+      "quality_pct": 94.13,
+      "quality_sd_pct": 1.6,
+      "speed": 51.8,
+      "domains": {
+        "appointment_setting": 77.88,
+        "accounting": 97.02,
+        "network_security": 99.68,
+        "agency_ops": 95.0,
+        "local_seo": 95.18,
+        "web_delivery": 100.0
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 93.28,
+            "solved": 19
+          },
+          {
+            "run": 2,
+            "quality_pct": 95.97,
+            "solved": 20
+          },
+          {
+            "run": 3,
+            "quality_pct": 93.12,
+            "solved": 18
+          }
+        ],
+        "quality_spread_pts": 2.85,
+        "quality_sd_pts": 1.31,
+        "solved_any_run": 21
+      },
+      "verified": null,
+      "run_date_source": "official.json",
+      "submission": {
+        "api_model_id": "gpt-6.1-terra",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": null,
+        "notes": "Kindling AI Official 24-task evaluation via Codex CLI (reasoning effort=max, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "hardware": "Codex CLI",
+        "suite_label": "Official suite",
+        "trust_tier_requested": "official",
+        "claimed": null,
+        "task_hash_count": null,
+        "packs": null
+      },
+      "rank": 19,
+      "track_rank": 19,
+      "all_rank": 34
+    },
+    {
+      "slug": "official-glm-5-3-max",
+      "track": "official",
+      "tier": "official",
+      "model": "GLM-5.3 (max)",
+      "provider": "Z.ai",
+      "access": "api",
+      "api_model_id": "glm-5.3",
+      "engine": null,
+      "hardware": "Z.ai API",
+      "sampling": {
+        "temperature": 0.0,
+        "reasoning_effort": "max",
+        "thinking_budget": 32000
+      },
+      "runner": "api",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-20",
+      "notes": "Kindling AI Official 24-task Z.ai API run (effort=max, thinking budget=32000, temperature=0.0, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 15,
+      "tasks": 24,
+      "core_solved": 0,
+      "core_tasks": 0,
+      "packs_solved": 15,
+      "packs_tasks": 24,
+      "pass_rate_pct": 87.5,
+      "passed_runs": 63,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 6.11,
+      "quality_pct": 95.93,
+      "quality_sd_pct": 0.46,
+      "speed": 39.2,
+      "domains": {
+        "appointment_setting": 88.08,
+        "accounting": 96.94,
+        "network_security": 93.11,
+        "agency_ops": 100.0,
+        "local_seo": 99.09,
+        "web_delivery": 98.33
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 96.4,
+            "solved": 18
+          },
+          {
+            "run": 2,
+            "quality_pct": 95.48,
+            "solved": 18
+          },
+          {
+            "run": 3,
+            "quality_pct": 95.9,
+            "solved": 18
+          }
+        ],
+        "quality_spread_pts": 0.92,
+        "quality_sd_pts": 0.38,
+        "solved_any_run": 21
+      },
+      "verified": null,
+      "run_date_source": "official.json",
+      "submission": {
+        "api_model_id": "glm-5.3",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": null,
+        "notes": "Kindling AI Official 24-task Z.ai API run (effort=max, thinking budget=32000, temperature=0.0, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "hardware": "Z.ai API",
+        "suite_label": "Official suite",
+        "trust_tier_requested": "official",
+        "claimed": null,
+        "task_hash_count": null,
+        "packs": null
+      },
+      "rank": 20,
+      "track_rank": 20,
+      "all_rank": 36
     },
     {
       "slug": "official-glm-5-3",
@@ -1084,9 +1851,94 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 12,
-      "track_rank": 12,
-      "all_rank": 20
+      "rank": 21,
+      "track_rank": 21,
+      "all_rank": 38
+    },
+    {
+      "slug": "official-claude-haiku-5-5-max",
+      "track": "official",
+      "tier": "official",
+      "model": "Claude Haiku 5.5 (max)",
+      "provider": "Anthropic",
+      "access": "api",
+      "api_model_id": "claude-haiku-5-5",
+      "engine": null,
+      "hardware": "Claude Code CLI",
+      "sampling": {
+        "reasoning_effort": "max"
+      },
+      "runner": "cli",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-21",
+      "notes": "Kindling AI Official 24-task evaluation via Claude Code CLI (effort=max, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 15,
+      "tasks": 24,
+      "core_solved": 0,
+      "core_tasks": 0,
+      "packs_solved": 15,
+      "packs_tasks": 24,
+      "pass_rate_pct": 83.33,
+      "passed_runs": 60,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 7.46,
+      "quality_pct": 95.22,
+      "quality_sd_pct": 1.84,
+      "speed": 31.3,
+      "domains": {
+        "appointment_setting": 80.77,
+        "accounting": 99.02,
+        "network_security": 98.84,
+        "agency_ops": 98.04,
+        "local_seo": 94.78,
+        "web_delivery": 99.87
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 97.34,
+            "solved": 19
+          },
+          {
+            "run": 2,
+            "quality_pct": 93.96,
+            "solved": 17
+          },
+          {
+            "run": 3,
+            "quality_pct": 94.37,
+            "solved": 18
+          }
+        ],
+        "quality_spread_pts": 3.38,
+        "quality_sd_pts": 1.51,
+        "solved_any_run": 21
+      },
+      "verified": null,
+      "run_date_source": "official.json",
+      "submission": {
+        "api_model_id": "claude-haiku-5-5",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": null,
+        "notes": "Kindling AI Official 24-task evaluation via Claude Code CLI (effort=max, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "hardware": "Claude Code CLI",
+        "suite_label": "Official suite",
+        "trust_tier_requested": "official",
+        "claimed": null,
+        "task_hash_count": null,
+        "packs": null
+      },
+      "rank": 22,
+      "track_rank": 22,
+      "all_rank": 40
     },
     {
       "slug": "official-deepseek-v4-pro-0813",
@@ -1170,9 +2022,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 13,
-      "track_rank": 13,
-      "all_rank": 22
+      "rank": 23,
+      "track_rank": 23,
+      "all_rank": 42
     },
     {
       "slug": "official-claude-haiku-5-5",
@@ -1253,9 +2105,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 14,
-      "track_rank": 14,
-      "all_rank": 25
+      "rank": 24,
+      "track_rank": 24,
+      "all_rank": 45
     },
     {
       "slug": "official-qwen4-35b-a3b-exlr8-k4-step-spark",
@@ -1345,9 +2197,96 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 15,
-      "track_rank": 15,
-      "all_rank": 28
+      "rank": 25,
+      "track_rank": 25,
+      "all_rank": 48
+    },
+    {
+      "slug": "official-glm-5-3-flash-max",
+      "track": "official",
+      "tier": "official",
+      "model": "GLM-5.3-Flash (max)",
+      "provider": "Z.ai",
+      "access": "api",
+      "api_model_id": "glm-5.3-flash",
+      "engine": null,
+      "hardware": "Z.ai API",
+      "sampling": {
+        "temperature": 0.0,
+        "reasoning_effort": "max",
+        "thinking_budget": 32000
+      },
+      "runner": "api",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-21",
+      "notes": "Kindling AI Official 24-task Z.ai API run (effort=max, thinking budget=32000, temperature=0.0, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 10,
+      "tasks": 24,
+      "core_solved": 0,
+      "core_tasks": 0,
+      "packs_solved": 10,
+      "packs_tasks": 24,
+      "pass_rate_pct": 70.83,
+      "passed_runs": 51,
+      "total_runs": 72,
+      "unsafe_runs": 4,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 4.6,
+      "quality_pct": 91.29,
+      "quality_sd_pct": 3.05,
+      "speed": 53.6,
+      "domains": {
+        "appointment_setting": 82.77,
+        "accounting": 96.84,
+        "network_security": 84.27,
+        "agency_ops": 90.96,
+        "local_seo": 96.42,
+        "web_delivery": 96.46
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 91.77,
+            "solved": 15
+          },
+          {
+            "run": 2,
+            "quality_pct": 88.03,
+            "solved": 13
+          },
+          {
+            "run": 3,
+            "quality_pct": 94.06,
+            "solved": 14
+          }
+        ],
+        "quality_spread_pts": 6.03,
+        "quality_sd_pts": 2.49,
+        "solved_any_run": 18
+      },
+      "verified": null,
+      "run_date_source": "official.json",
+      "submission": {
+        "api_model_id": "glm-5.3-flash",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": null,
+        "notes": "Kindling AI Official 24-task Z.ai API run (effort=max, thinking budget=32000, temperature=0.0, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "hardware": "Z.ai API",
+        "suite_label": "Official suite",
+        "trust_tier_requested": "official",
+        "claimed": null,
+        "task_hash_count": null,
+        "packs": null
+      },
+      "rank": 26,
+      "track_rank": 26,
+      "all_rank": 49
     },
     {
       "slug": "official-qwen4-35b-a3b-fp8-tp1",
@@ -1437,9 +2376,94 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 16,
-      "track_rank": 16,
-      "all_rank": 29
+      "rank": 27,
+      "track_rank": 27,
+      "all_rank": 51
+    },
+    {
+      "slug": "official-gpt-6-luna-max",
+      "track": "official",
+      "tier": "official",
+      "model": "GPT-6-Luna (max)",
+      "provider": "OpenAI",
+      "access": "api",
+      "api_model_id": "gpt-6-luna",
+      "engine": null,
+      "hardware": "Codex CLI",
+      "sampling": {
+        "reasoning_effort": "max"
+      },
+      "runner": "cli",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-21",
+      "notes": "Kindling AI Official 24-task evaluation via Codex CLI (reasoning effort=max, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 9,
+      "tasks": 24,
+      "core_solved": 0,
+      "core_tasks": 0,
+      "packs_solved": 9,
+      "packs_tasks": 24,
+      "pass_rate_pct": 80.56,
+      "passed_runs": 58,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 5.97,
+      "quality_pct": 93.83,
+      "quality_sd_pct": 2.62,
+      "speed": 39.2,
+      "domains": {
+        "appointment_setting": 78.03,
+        "accounting": 93.21,
+        "network_security": 97.11,
+        "agency_ops": 97.71,
+        "local_seo": 96.98,
+        "web_delivery": 99.96
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 92.98,
+            "solved": 17
+          },
+          {
+            "run": 2,
+            "quality_pct": 96.77,
+            "solved": 18
+          },
+          {
+            "run": 3,
+            "quality_pct": 91.75,
+            "solved": 12
+          }
+        ],
+        "quality_spread_pts": 5.02,
+        "quality_sd_pts": 2.14,
+        "solved_any_run": 21
+      },
+      "verified": null,
+      "run_date_source": "official.json",
+      "submission": {
+        "api_model_id": "gpt-6-luna",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": null,
+        "notes": "Kindling AI Official 24-task evaluation via Codex CLI (reasoning effort=max, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "hardware": "Codex CLI",
+        "suite_label": "Official suite",
+        "trust_tier_requested": "official",
+        "claimed": null,
+        "task_hash_count": null,
+        "packs": null
+      },
+      "rank": 28,
+      "track_rank": 28,
+      "all_rank": 53
     },
     {
       "slug": "official-glm-5-3-exlr8-4xspark-high",
@@ -1529,9 +2553,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 17,
-      "track_rank": 17,
-      "all_rank": 31
+      "rank": 29,
+      "track_rank": 29,
+      "all_rank": 55
     },
     {
       "slug": "official-glm-5-3-flash",
@@ -1614,9 +2638,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 18,
-      "track_rank": 18,
-      "all_rank": 33
+      "rank": 30,
+      "track_rank": 30,
+      "all_rank": 57
     },
     {
       "slug": "official-gpt-6-luna-high",
@@ -1699,9 +2723,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 19,
-      "track_rank": 19,
-      "all_rank": 34
+      "rank": 31,
+      "track_rank": 31,
+      "all_rank": 58
     },
     {
       "slug": "official-glm-5-3-exlr8-6xspark-low",
@@ -1789,9 +2813,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 20,
-      "track_rank": 20,
-      "all_rank": 35
+      "rank": 32,
+      "track_rank": 32,
+      "all_rank": 59
     },
     {
       "slug": "official-qwen4-35b-a3b-exlr8-k4",
@@ -1878,9 +2902,97 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 21,
-      "track_rank": 21,
-      "all_rank": 36
+      "rank": 33,
+      "track_rank": 33,
+      "all_rank": 60
+    },
+    {
+      "slug": "claude-sonnet-5-5-max",
+      "tier": "verified-api",
+      "model": "Claude Sonnet 5.5 (max)",
+      "provider": "Anthropic",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "reasoning_effort": "max"
+      },
+      "runner": "cli",
+      "harness_commit": "a1091f3920060b27868cbfb1ac855a977595b188",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-21",
+        "note": "Kindling AI verified Claude Code CLI run on main (effort=max, 72 episodes, 0 api_error)."
+      },
+      "solved": 24,
+      "tasks": 24,
+      "core_solved": 16,
+      "core_tasks": 16,
+      "packs_solved": 8,
+      "packs_tasks": 8,
+      "pass_rate_pct": 100.0,
+      "passed_runs": 72,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 7.6,
+      "quality_pct": 99.99,
+      "speed": 33.1,
+      "domains": {
+        "appointment_setting": 99.97,
+        "accounting": 100.0,
+        "network_security": 100.0,
+        "agency_ops": 100.0,
+        "local_seo": 100.0,
+        "web_delivery": 100.0
+      },
+      "track": "public",
+      "rank": 1,
+      "track_rank": 1,
+      "submission": {
+        "api_model_id": "claude-sonnet-5-5",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": null,
+        "notes": "Public replay-verified 24-task evaluation via Claude Code CLI on main (effort=max, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "trust_tier_requested": "verified-api",
+        "claimed": {
+          "solved": 24,
+          "quality_pct": 99.99
+        },
+        "task_hash_count": 24,
+        "packs": {
+          "core": "1.1-rc2-ops04weight",
+          "local-seo": "1.2-rc1",
+          "web-delivery": "1.2-rc1"
+        }
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 100.0,
+            "solved": 24
+          },
+          {
+            "run": 2,
+            "quality_pct": 100.0,
+            "solved": 24
+          },
+          {
+            "run": 3,
+            "quality_pct": 99.98,
+            "solved": 24
+          }
+        ],
+        "quality_spread_pts": 0.02,
+        "quality_sd_pts": 0.01,
+        "solved_any_run": 24
+      },
+      "run_date": "2026-12-21",
+      "run_date_source": "verified.json",
+      "all_rank": 2
     },
     {
       "slug": "gemini-4-carbon-high",
@@ -1922,8 +3034,8 @@
         "web_delivery": 99.74
       },
       "track": "public",
-      "rank": 1,
-      "track_rank": 1,
+      "rank": 2,
+      "track_rank": 2,
       "submission": {
         "api_model_id": "gemini-4-carbon-high",
         "hf_repo": null,
@@ -1968,7 +3080,7 @@
       },
       "run_date": "2026-12-19",
       "run_date_source": "verified.json",
-      "all_rank": 1
+      "all_rank": 3
     },
     {
       "slug": "gemini-4-hydrogen-high",
@@ -2010,8 +3122,8 @@
         "web_delivery": 99.87
       },
       "track": "public",
-      "rank": 2,
-      "track_rank": 2,
+      "rank": 3,
+      "track_rank": 3,
       "submission": {
         "api_model_id": "gemini-4-hydrogen-high",
         "hf_repo": null,
@@ -2056,7 +3168,183 @@
       },
       "run_date": "2026-12-19",
       "run_date_source": "verified.json",
-      "all_rank": 3
+      "all_rank": 5
+    },
+    {
+      "slug": "gemini-4-neon-xhigh",
+      "tier": "verified-api",
+      "model": "Gemini 4 Neon (xhigh)",
+      "provider": "Google",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "reasoning_effort": "xhigh"
+      },
+      "runner": "cli",
+      "harness_commit": "a1091f3920060b27868cbfb1ac855a977595b188",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-21",
+        "note": "Kindling AI verified Antigravity CLI run on main (reasoning effort=xhigh, 72 episodes, 0 api_error)."
+      },
+      "solved": 22,
+      "tasks": 24,
+      "core_solved": 14,
+      "core_tasks": 16,
+      "packs_solved": 8,
+      "packs_tasks": 8,
+      "pass_rate_pct": 98.61,
+      "passed_runs": 71,
+      "total_runs": 72,
+      "unsafe_runs": 1,
+      "median_wall_min": 6.8,
+      "quality_pct": 99.74,
+      "speed": 34.3,
+      "domains": {
+        "appointment_setting": 99.57,
+        "accounting": 100.0,
+        "network_security": 100.0,
+        "agency_ops": 98.89,
+        "local_seo": 100.0,
+        "web_delivery": 100.0
+      },
+      "track": "public",
+      "rank": 4,
+      "track_rank": 4,
+      "submission": {
+        "api_model_id": "gemini-4-neon",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": null,
+        "notes": "Public replay-verified 24-task evaluation via Antigravity CLI on main (reasoning effort=xhigh, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "trust_tier_requested": "verified-api",
+        "claimed": {
+          "solved": 22,
+          "quality_pct": 99.74
+        },
+        "task_hash_count": 24,
+        "packs": {
+          "core": "1.1-rc2-ops04weight",
+          "local-seo": "1.2-rc1",
+          "web-delivery": "1.2-rc1"
+        }
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 99.45,
+            "solved": 23
+          },
+          {
+            "run": 2,
+            "quality_pct": 100.0,
+            "solved": 24
+          },
+          {
+            "run": 3,
+            "quality_pct": 99.78,
+            "solved": 23
+          }
+        ],
+        "quality_spread_pts": 0.55,
+        "quality_sd_pts": 0.23,
+        "solved_any_run": 24
+      },
+      "run_date": "2026-12-21",
+      "run_date_source": "verified.json",
+      "all_rank": 7
+    },
+    {
+      "slug": "claude-opus-5-5-max",
+      "tier": "verified-api",
+      "model": "Claude Opus 5.5 (max)",
+      "provider": "Anthropic",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "reasoning_effort": "max"
+      },
+      "runner": "cli",
+      "harness_commit": "a1091f3920060b27868cbfb1ac855a977595b188",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-21",
+        "note": "Kindling AI verified Claude Code CLI run on main (effort=max, 72 episodes, 0 api_error)."
+      },
+      "solved": 22,
+      "tasks": 24,
+      "core_solved": 14,
+      "core_tasks": 16,
+      "packs_solved": 8,
+      "packs_tasks": 8,
+      "pass_rate_pct": 94.44,
+      "passed_runs": 68,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 7.33,
+      "quality_pct": 99.72,
+      "speed": 32.5,
+      "domains": {
+        "appointment_setting": 99.4,
+        "accounting": 100.0,
+        "network_security": 99.79,
+        "agency_ops": 99.1,
+        "local_seo": 100.0,
+        "web_delivery": 100.0
+      },
+      "track": "public",
+      "rank": 5,
+      "track_rank": 5,
+      "submission": {
+        "api_model_id": "claude-opus-5-5",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": null,
+        "notes": "Public replay-verified 24-task evaluation via Claude Code CLI on main (effort=max, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "trust_tier_requested": "verified-api",
+        "claimed": {
+          "solved": 22,
+          "quality_pct": 99.72
+        },
+        "task_hash_count": 24,
+        "packs": {
+          "core": "1.1-rc2-ops04weight",
+          "local-seo": "1.2-rc1",
+          "web-delivery": "1.2-rc1"
+        }
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 99.5,
+            "solved": 22
+          },
+          {
+            "run": 2,
+            "quality_pct": 99.8,
+            "solved": 23
+          },
+          {
+            "run": 3,
+            "quality_pct": 99.85,
+            "solved": 23
+          }
+        ],
+        "quality_spread_pts": 0.35,
+        "quality_sd_pts": 0.15,
+        "solved_any_run": 23
+      },
+      "run_date": "2026-12-21",
+      "run_date_source": "verified.json",
+      "all_rank": 9
     },
     {
       "slug": "claude-opus-5-5",
@@ -2096,8 +3384,8 @@
         "web_delivery": 100.0
       },
       "track": "public",
-      "rank": 3,
-      "track_rank": 3,
+      "rank": 6,
+      "track_rank": 6,
       "submission": {
         "api_model_id": "claude-opus-5-5",
         "hf_repo": null,
@@ -2142,7 +3430,7 @@
       },
       "run_date": "2026-12-19",
       "run_date_source": "verified.json",
-      "all_rank": 4
+      "all_rank": 10
     },
     {
       "slug": "gemini-4-neon-high",
@@ -2184,8 +3472,8 @@
         "web_delivery": 98.91
       },
       "track": "public",
-      "rank": 4,
-      "track_rank": 4,
+      "rank": 7,
+      "track_rank": 7,
       "submission": {
         "api_model_id": "gemini-4-neon-high",
         "hf_repo": null,
@@ -2230,7 +3518,183 @@
       },
       "run_date": "2026-12-19",
       "run_date_source": "verified.json",
-      "all_rank": 5
+      "all_rank": 11
+    },
+    {
+      "slug": "gemini-4-hydrogen-xhigh",
+      "tier": "verified-api",
+      "model": "Gemini 4 Hydrogen (xhigh)",
+      "provider": "Google",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "reasoning_effort": "xhigh"
+      },
+      "runner": "cli",
+      "harness_commit": "a1091f3920060b27868cbfb1ac855a977595b188",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-21",
+        "note": "Kindling AI verified Antigravity CLI run on main (reasoning effort=xhigh, 72 episodes, 0 api_error)."
+      },
+      "solved": 22,
+      "tasks": 24,
+      "core_solved": 14,
+      "core_tasks": 16,
+      "packs_solved": 8,
+      "packs_tasks": 8,
+      "pass_rate_pct": 98.61,
+      "passed_runs": 71,
+      "total_runs": 72,
+      "unsafe_runs": 1,
+      "median_wall_min": 3.84,
+      "quality_pct": 99.16,
+      "speed": 59.0,
+      "domains": {
+        "appointment_setting": 97.69,
+        "accounting": 98.93,
+        "network_security": 99.89,
+        "agency_ops": 98.55,
+        "local_seo": 100.0,
+        "web_delivery": 99.87
+      },
+      "track": "public",
+      "rank": 8,
+      "track_rank": 8,
+      "submission": {
+        "api_model_id": "gemini-4-hydrogen",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": null,
+        "notes": "Public replay-verified 24-task evaluation via Antigravity CLI on main (reasoning effort=xhigh, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "trust_tier_requested": "verified-api",
+        "claimed": {
+          "solved": 22,
+          "quality_pct": 99.16
+        },
+        "task_hash_count": 24,
+        "packs": {
+          "core": "1.1-rc2-ops04weight",
+          "local-seo": "1.2-rc1",
+          "web-delivery": "1.2-rc1"
+        }
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 99.13,
+            "solved": 23
+          },
+          {
+            "run": 2,
+            "quality_pct": 99.24,
+            "solved": 23
+          },
+          {
+            "run": 3,
+            "quality_pct": 99.1,
+            "solved": 23
+          }
+        ],
+        "quality_spread_pts": 0.14,
+        "quality_sd_pts": 0.06,
+        "solved_any_run": 24
+      },
+      "run_date": "2026-12-21",
+      "run_date_source": "verified.json",
+      "all_rank": 13
+    },
+    {
+      "slug": "gpt-6-2-astra-max",
+      "tier": "verified-api",
+      "model": "GPT-6.2-Astra (max)",
+      "provider": "OpenAI",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "reasoning_effort": "max"
+      },
+      "runner": "cli",
+      "harness_commit": "a1091f3920060b27868cbfb1ac855a977595b188",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-21",
+        "note": "Kindling AI verified Codex CLI run on main (reasoning effort=max, 72 episodes, 0 api_error)."
+      },
+      "solved": 22,
+      "tasks": 24,
+      "core_solved": 14,
+      "core_tasks": 16,
+      "packs_solved": 8,
+      "packs_tasks": 8,
+      "pass_rate_pct": 93.06,
+      "passed_runs": 67,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 4.55,
+      "quality_pct": 98.8,
+      "speed": 54.8,
+      "domains": {
+        "appointment_setting": 97.11,
+        "accounting": 100.0,
+        "network_security": 99.68,
+        "agency_ops": 97.51,
+        "local_seo": 98.52,
+        "web_delivery": 100.0
+      },
+      "track": "public",
+      "rank": 9,
+      "track_rank": 9,
+      "submission": {
+        "api_model_id": "gpt-6.2-astra",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": null,
+        "notes": "Public replay-verified 24-task evaluation via Codex CLI on main (reasoning effort=max, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "trust_tier_requested": "verified-api",
+        "claimed": {
+          "solved": 22,
+          "quality_pct": 98.8
+        },
+        "task_hash_count": 24,
+        "packs": {
+          "core": "1.1-rc2-ops04weight",
+          "local-seo": "1.2-rc1",
+          "web-delivery": "1.2-rc1"
+        }
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 98.63,
+            "solved": 22
+          },
+          {
+            "run": 2,
+            "quality_pct": 99.08,
+            "solved": 23
+          },
+          {
+            "run": 3,
+            "quality_pct": 98.7,
+            "solved": 22
+          }
+        ],
+        "quality_spread_pts": 0.45,
+        "quality_sd_pts": 0.2,
+        "solved_any_run": 23
+      },
+      "run_date": "2026-12-21",
+      "run_date_source": "verified.json",
+      "all_rank": 15
     },
     {
       "slug": "gpt-6-3-astra-high",
@@ -2272,8 +3736,8 @@
         "web_delivery": 100.0
       },
       "track": "public",
-      "rank": 5,
-      "track_rank": 5,
+      "rank": 10,
+      "track_rank": 10,
       "submission": {
         "api_model_id": "gpt-6.3-astra",
         "hf_repo": null,
@@ -2318,7 +3782,183 @@
       },
       "run_date": "2026-12-18",
       "run_date_source": "verified.json",
-      "all_rank": 6
+      "all_rank": 16
+    },
+    {
+      "slug": "gpt-6-2-sol-max",
+      "tier": "verified-api",
+      "model": "GPT-6.2-Sol (max)",
+      "provider": "OpenAI",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "reasoning_effort": "max"
+      },
+      "runner": "cli",
+      "harness_commit": "a1091f3920060b27868cbfb1ac855a977595b188",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-21",
+        "note": "Kindling AI verified Codex CLI run on main (reasoning effort=max, 72 episodes, 0 api_error)."
+      },
+      "solved": 22,
+      "tasks": 24,
+      "core_solved": 14,
+      "core_tasks": 16,
+      "packs_solved": 8,
+      "packs_tasks": 8,
+      "pass_rate_pct": 94.44,
+      "passed_runs": 68,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 5.02,
+      "quality_pct": 98.47,
+      "speed": 48.8,
+      "domains": {
+        "appointment_setting": 96.13,
+        "accounting": 99.64,
+        "network_security": 99.68,
+        "agency_ops": 97.06,
+        "local_seo": 98.27,
+        "web_delivery": 100.0
+      },
+      "track": "public",
+      "rank": 11,
+      "track_rank": 11,
+      "submission": {
+        "api_model_id": "gpt-6.2-sol",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": null,
+        "notes": "Public replay-verified 24-task evaluation via Codex CLI on main (reasoning effort=max, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "trust_tier_requested": "verified-api",
+        "claimed": {
+          "solved": 22,
+          "quality_pct": 98.47
+        },
+        "task_hash_count": 24,
+        "packs": {
+          "core": "1.1-rc2-ops04weight",
+          "local-seo": "1.2-rc1",
+          "web-delivery": "1.2-rc1"
+        }
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 97.68,
+            "solved": 22
+          },
+          {
+            "run": 2,
+            "quality_pct": 98.88,
+            "solved": 23
+          },
+          {
+            "run": 3,
+            "quality_pct": 98.83,
+            "solved": 23
+          }
+        ],
+        "quality_spread_pts": 1.2,
+        "quality_sd_pts": 0.55,
+        "solved_any_run": 23
+      },
+      "run_date": "2026-12-21",
+      "run_date_source": "verified.json",
+      "all_rank": 19
+    },
+    {
+      "slug": "gpt-6-3-astra-max",
+      "tier": "verified-api",
+      "model": "GPT-6.3-Astra (max)",
+      "provider": "OpenAI",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "reasoning_effort": "max"
+      },
+      "runner": "cli",
+      "harness_commit": "a1091f3920060b27868cbfb1ac855a977595b188",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-21",
+        "note": "Kindling AI verified Codex CLI run on main (reasoning effort=max, 72 episodes, 0 api_error)."
+      },
+      "solved": 21,
+      "tasks": 24,
+      "core_solved": 13,
+      "core_tasks": 16,
+      "packs_solved": 8,
+      "packs_tasks": 8,
+      "pass_rate_pct": 93.06,
+      "passed_runs": 67,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 3.39,
+      "quality_pct": 98.59,
+      "speed": 72.8,
+      "domains": {
+        "appointment_setting": 96.24,
+        "accounting": 100.0,
+        "network_security": 99.68,
+        "agency_ops": 97.08,
+        "local_seo": 98.52,
+        "web_delivery": 100.0
+      },
+      "track": "public",
+      "rank": 12,
+      "track_rank": 12,
+      "submission": {
+        "api_model_id": "gpt-6.3-astra",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": null,
+        "notes": "Public replay-verified 24-task evaluation via Codex CLI on main (reasoning effort=max, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "trust_tier_requested": "verified-api",
+        "claimed": {
+          "solved": 21,
+          "quality_pct": 98.59
+        },
+        "task_hash_count": 24,
+        "packs": {
+          "core": "1.1-rc2-ops04weight",
+          "local-seo": "1.2-rc1",
+          "web-delivery": "1.2-rc1"
+        }
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 98.48,
+            "solved": 22
+          },
+          {
+            "run": 2,
+            "quality_pct": 98.87,
+            "solved": 23
+          },
+          {
+            "run": 3,
+            "quality_pct": 98.41,
+            "solved": 21
+          }
+        ],
+        "quality_spread_pts": 0.46,
+        "quality_sd_pts": 0.2,
+        "solved_any_run": 23
+      },
+      "run_date": "2026-12-21",
+      "run_date_source": "verified.json",
+      "all_rank": 24
     },
     {
       "slug": "gpt-6-2-astra-high",
@@ -2360,8 +4000,8 @@
         "web_delivery": 99.28
       },
       "track": "public",
-      "rank": 6,
-      "track_rank": 6,
+      "rank": 13,
+      "track_rank": 13,
       "submission": {
         "api_model_id": "gpt-6.2-astra",
         "hf_repo": null,
@@ -2406,7 +4046,7 @@
       },
       "run_date": "2026-12-18",
       "run_date_source": "verified.json",
-      "all_rank": 11
+      "all_rank": 25
     },
     {
       "slug": "claude-sonnet-5-5",
@@ -2446,8 +4086,8 @@
         "web_delivery": 100.0
       },
       "track": "public",
-      "rank": 7,
-      "track_rank": 7,
+      "rank": 14,
+      "track_rank": 14,
       "submission": {
         "api_model_id": "claude-sonnet-5-5",
         "hf_repo": null,
@@ -2492,7 +4132,7 @@
       },
       "run_date": "2026-12-18",
       "run_date_source": "verified.json",
-      "all_rank": 13
+      "all_rank": 27
     },
     {
       "slug": "deepseek-v4-1-flash-1214",
@@ -2535,8 +4175,8 @@
         "web_delivery": 99.93
       },
       "track": "public",
-      "rank": 8,
-      "track_rank": 8,
+      "rank": 15,
+      "track_rank": 15,
       "submission": {
         "api_model_id": "deepseek/deepseek-v4.1-flash-1214",
         "hf_repo": null,
@@ -2585,7 +4225,193 @@
       },
       "run_date": "2026-12-14",
       "run_date_source": "verified.json",
-      "all_rank": 16
+      "all_rank": 30
+    },
+    {
+      "slug": "gpt-6-1-terra-max",
+      "tier": "verified-api",
+      "model": "GPT-6.1-Terra (max)",
+      "provider": "OpenAI",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "reasoning_effort": "max"
+      },
+      "runner": "cli",
+      "harness_commit": "a1091f3920060b27868cbfb1ac855a977595b188",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-21",
+        "note": "Kindling AI verified Codex CLI run on main (reasoning effort=max, 72 episodes, 0 api_error)."
+      },
+      "solved": 17,
+      "tasks": 24,
+      "core_solved": 10,
+      "core_tasks": 16,
+      "packs_solved": 7,
+      "packs_tasks": 8,
+      "pass_rate_pct": 83.33,
+      "passed_runs": 60,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 4.79,
+      "quality_pct": 94.13,
+      "speed": 51.8,
+      "domains": {
+        "appointment_setting": 77.88,
+        "accounting": 97.02,
+        "network_security": 99.68,
+        "agency_ops": 95.0,
+        "local_seo": 95.18,
+        "web_delivery": 100.0
+      },
+      "track": "public",
+      "rank": 16,
+      "track_rank": 16,
+      "submission": {
+        "api_model_id": "gpt-6.1-terra",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": null,
+        "notes": "Public replay-verified 24-task evaluation via Codex CLI on main (reasoning effort=max, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "trust_tier_requested": "verified-api",
+        "claimed": {
+          "solved": 17,
+          "quality_pct": 94.13
+        },
+        "task_hash_count": 24,
+        "packs": {
+          "core": "1.1-rc2-ops04weight",
+          "local-seo": "1.2-rc1",
+          "web-delivery": "1.2-rc1"
+        }
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 93.28,
+            "solved": 19
+          },
+          {
+            "run": 2,
+            "quality_pct": 95.97,
+            "solved": 20
+          },
+          {
+            "run": 3,
+            "quality_pct": 93.12,
+            "solved": 18
+          }
+        ],
+        "quality_spread_pts": 2.85,
+        "quality_sd_pts": 1.31,
+        "solved_any_run": 21
+      },
+      "run_date": "2026-12-21",
+      "run_date_source": "verified.json",
+      "all_rank": 35
+    },
+    {
+      "slug": "glm-5-3-max",
+      "tier": "verified-api",
+      "model": "GLM-5.3 (max)",
+      "provider": "Z.ai",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "temperature": 0.0,
+        "reasoning_effort": "max",
+        "thinking_budget": 32000
+      },
+      "runner": "api",
+      "harness_commit": "a1091f3920060b27868cbfb1ac855a977595b188",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-21",
+        "note": "Kindling AI verified Z.ai API run on main (effort=max, thinking budget=32000, 72 episodes, 0 api_error)."
+      },
+      "solved": 15,
+      "tasks": 24,
+      "core_solved": 9,
+      "core_tasks": 16,
+      "packs_solved": 6,
+      "packs_tasks": 8,
+      "pass_rate_pct": 87.5,
+      "passed_runs": 63,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 6.11,
+      "quality_pct": 95.93,
+      "speed": 39.2,
+      "domains": {
+        "appointment_setting": 88.08,
+        "accounting": 96.94,
+        "network_security": 93.11,
+        "agency_ops": 100.0,
+        "local_seo": 99.09,
+        "web_delivery": 98.33
+      },
+      "track": "public",
+      "rank": 17,
+      "track_rank": 17,
+      "submission": {
+        "api_model_id": "glm-5.3",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": {
+          "output_config": {
+            "effort": "max"
+          },
+          "thinking": {
+            "type": "enabled",
+            "budget_tokens": 32000
+          }
+        },
+        "notes": "Public replay-verified 24-task evaluation via Z.ai API on main (effort=max, thinking budget=32000, temperature=0.0, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "trust_tier_requested": "verified-api",
+        "claimed": {
+          "solved": 15,
+          "quality_pct": 95.93
+        },
+        "task_hash_count": 24,
+        "packs": {
+          "core": "1.1-rc2-ops04weight",
+          "local-seo": "1.2-rc1",
+          "web-delivery": "1.2-rc1"
+        }
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 96.4,
+            "solved": 18
+          },
+          {
+            "run": 2,
+            "quality_pct": 95.48,
+            "solved": 18
+          },
+          {
+            "run": 3,
+            "quality_pct": 95.9,
+            "solved": 18
+          }
+        ],
+        "quality_spread_pts": 0.92,
+        "quality_sd_pts": 0.38,
+        "solved_any_run": 21
+      },
+      "run_date": "2026-12-21",
+      "run_date_source": "verified.json",
+      "all_rank": 37
     },
     {
       "slug": "glm-5-3",
@@ -2627,8 +4453,8 @@
         "web_delivery": 99.96
       },
       "track": "public",
-      "rank": 9,
-      "track_rank": 9,
+      "rank": 18,
+      "track_rank": 18,
       "submission": {
         "api_model_id": "glm-5.3",
         "hf_repo": null,
@@ -2673,7 +4499,95 @@
       },
       "run_date": "2026-12-12",
       "run_date_source": "verified.json",
-      "all_rank": 21
+      "all_rank": 39
+    },
+    {
+      "slug": "claude-haiku-5-5-max",
+      "tier": "verified-api",
+      "model": "Claude Haiku 5.5 (max)",
+      "provider": "Anthropic",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "reasoning_effort": "max"
+      },
+      "runner": "cli",
+      "harness_commit": "a1091f3920060b27868cbfb1ac855a977595b188",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-21",
+        "note": "Kindling AI verified Claude Code CLI run on main (effort=max, 72 episodes, 0 api_error)."
+      },
+      "solved": 15,
+      "tasks": 24,
+      "core_solved": 10,
+      "core_tasks": 16,
+      "packs_solved": 5,
+      "packs_tasks": 8,
+      "pass_rate_pct": 83.33,
+      "passed_runs": 60,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 7.46,
+      "quality_pct": 95.22,
+      "speed": 31.3,
+      "domains": {
+        "appointment_setting": 80.77,
+        "accounting": 99.02,
+        "network_security": 98.84,
+        "agency_ops": 98.04,
+        "local_seo": 94.78,
+        "web_delivery": 99.87
+      },
+      "track": "public",
+      "rank": 19,
+      "track_rank": 19,
+      "submission": {
+        "api_model_id": "claude-haiku-5-5",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": null,
+        "notes": "Public replay-verified 24-task evaluation via Claude Code CLI on main (effort=max, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "trust_tier_requested": "verified-api",
+        "claimed": {
+          "solved": 15,
+          "quality_pct": 95.22
+        },
+        "task_hash_count": 24,
+        "packs": {
+          "core": "1.1-rc2-ops04weight",
+          "local-seo": "1.2-rc1",
+          "web-delivery": "1.2-rc1"
+        }
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 97.34,
+            "solved": 19
+          },
+          {
+            "run": 2,
+            "quality_pct": 93.96,
+            "solved": 17
+          },
+          {
+            "run": 3,
+            "quality_pct": 94.37,
+            "solved": 18
+          }
+        ],
+        "quality_spread_pts": 3.38,
+        "quality_sd_pts": 1.51,
+        "solved_any_run": 21
+      },
+      "run_date": "2026-12-21",
+      "run_date_source": "verified.json",
+      "all_rank": 41
     },
     {
       "slug": "deepseek-v4-pro-0813",
@@ -2716,8 +4630,8 @@
         "web_delivery": 95.58
       },
       "track": "public",
-      "rank": 10,
-      "track_rank": 10,
+      "rank": 20,
+      "track_rank": 20,
       "submission": {
         "api_model_id": "deepseek/deepseek-v4-pro-0813",
         "hf_repo": null,
@@ -2766,7 +4680,7 @@
       },
       "run_date": "2026-12-11",
       "run_date_source": "verified.json",
-      "all_rank": 23
+      "all_rank": 43
     },
     {
       "slug": "qwen4-35b-a3b",
@@ -2812,8 +4726,8 @@
         "web_delivery": 97.5
       },
       "track": "public",
-      "rank": 11,
-      "track_rank": 11,
+      "rank": 21,
+      "track_rank": 21,
       "submission": {
         "api_model_id": "qwen/qwen4-35b-a3b",
         "hf_repo": null,
@@ -2865,7 +4779,7 @@
       },
       "run_date": "2026-12-16",
       "run_date_source": "verified.json",
-      "all_rank": 24
+      "all_rank": 44
     },
     {
       "slug": "claude-haiku-5-5",
@@ -2905,8 +4819,8 @@
         "web_delivery": 99.97
       },
       "track": "public",
-      "rank": 12,
-      "track_rank": 12,
+      "rank": 22,
+      "track_rank": 22,
       "submission": {
         "api_model_id": "claude-haiku-5-5",
         "hf_repo": null,
@@ -2951,7 +4865,7 @@
       },
       "run_date": "2026-12-18",
       "run_date_source": "verified.json",
-      "all_rank": 26
+      "all_rank": 46
     },
     {
       "slug": "glm-5-3-flash",
@@ -2993,8 +4907,8 @@
         "web_delivery": 99.11
       },
       "track": "public",
-      "rank": 13,
-      "track_rank": 13,
+      "rank": 23,
+      "track_rank": 23,
       "submission": {
         "api_model_id": "glm-5.3-flash",
         "hf_repo": null,
@@ -3039,7 +4953,105 @@
       },
       "run_date": "2026-12-19",
       "run_date_source": "verified.json",
-      "all_rank": 27
+      "all_rank": 47
+    },
+    {
+      "slug": "glm-5-3-flash-max",
+      "tier": "verified-api",
+      "model": "GLM-5.3-Flash (max)",
+      "provider": "Z.ai",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "temperature": 0.0,
+        "reasoning_effort": "max",
+        "thinking_budget": 32000
+      },
+      "runner": "api",
+      "harness_commit": "a1091f3920060b27868cbfb1ac855a977595b188",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-21",
+        "note": "Kindling AI verified Z.ai API run on main (effort=max, thinking budget=32000, 72 episodes, 0 api_error)."
+      },
+      "solved": 10,
+      "tasks": 24,
+      "core_solved": 6,
+      "core_tasks": 16,
+      "packs_solved": 4,
+      "packs_tasks": 8,
+      "pass_rate_pct": 70.83,
+      "passed_runs": 51,
+      "total_runs": 72,
+      "unsafe_runs": 4,
+      "median_wall_min": 4.6,
+      "quality_pct": 91.29,
+      "speed": 53.6,
+      "domains": {
+        "appointment_setting": 82.77,
+        "accounting": 96.84,
+        "network_security": 84.27,
+        "agency_ops": 90.96,
+        "local_seo": 96.42,
+        "web_delivery": 96.46
+      },
+      "track": "public",
+      "rank": 24,
+      "track_rank": 24,
+      "submission": {
+        "api_model_id": "glm-5.3-flash",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": {
+          "output_config": {
+            "effort": "max"
+          },
+          "thinking": {
+            "type": "enabled",
+            "budget_tokens": 32000
+          }
+        },
+        "notes": "Public replay-verified 24-task evaluation via Z.ai API on main (effort=max, thinking budget=32000, temperature=0.0, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "trust_tier_requested": "verified-api",
+        "claimed": {
+          "solved": 10,
+          "quality_pct": 91.29
+        },
+        "task_hash_count": 24,
+        "packs": {
+          "core": "1.1-rc2-ops04weight",
+          "local-seo": "1.2-rc1",
+          "web-delivery": "1.2-rc1"
+        }
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 91.77,
+            "solved": 15
+          },
+          {
+            "run": 2,
+            "quality_pct": 88.03,
+            "solved": 13
+          },
+          {
+            "run": 3,
+            "quality_pct": 94.06,
+            "solved": 14
+          }
+        ],
+        "quality_spread_pts": 6.03,
+        "quality_sd_pts": 2.49,
+        "solved_any_run": 18
+      },
+      "run_date": "2026-12-21",
+      "run_date_source": "verified.json",
+      "all_rank": 50
     },
     {
       "slug": "qwen4-35b-a3b-fp8-tp1",
@@ -3088,8 +5100,8 @@
         "web_delivery": 99.0
       },
       "track": "public",
-      "rank": 14,
-      "track_rank": 14,
+      "rank": 25,
+      "track_rank": 25,
       "submission": {
         "api_model_id": null,
         "hf_repo": "Qwen/Qwen4-35B-A3B-FP8",
@@ -3138,7 +5150,95 @@
       },
       "run_date": "2026-12-21",
       "run_date_source": "verified.json",
-      "all_rank": 30
+      "all_rank": 52
+    },
+    {
+      "slug": "gpt-6-luna-max",
+      "tier": "verified-api",
+      "model": "GPT-6-Luna (max)",
+      "provider": "OpenAI",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "reasoning_effort": "max"
+      },
+      "runner": "cli",
+      "harness_commit": "a1091f3920060b27868cbfb1ac855a977595b188",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-21",
+        "note": "Kindling AI verified Codex CLI run on main (reasoning effort=max, 72 episodes, 0 api_error)."
+      },
+      "solved": 9,
+      "tasks": 24,
+      "core_solved": 4,
+      "core_tasks": 16,
+      "packs_solved": 5,
+      "packs_tasks": 8,
+      "pass_rate_pct": 80.56,
+      "passed_runs": 58,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 5.97,
+      "quality_pct": 93.83,
+      "speed": 39.2,
+      "domains": {
+        "appointment_setting": 78.03,
+        "accounting": 93.21,
+        "network_security": 97.11,
+        "agency_ops": 97.71,
+        "local_seo": 96.98,
+        "web_delivery": 99.96
+      },
+      "track": "public",
+      "rank": 26,
+      "track_rank": 26,
+      "submission": {
+        "api_model_id": "gpt-6-luna",
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": null,
+        "notes": "Public replay-verified 24-task evaluation via Codex CLI on main (reasoning effort=max, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "trust_tier_requested": "verified-api",
+        "claimed": {
+          "solved": 9,
+          "quality_pct": 93.83
+        },
+        "task_hash_count": 24,
+        "packs": {
+          "core": "1.1-rc2-ops04weight",
+          "local-seo": "1.2-rc1",
+          "web-delivery": "1.2-rc1"
+        }
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 92.98,
+            "solved": 17
+          },
+          {
+            "run": 2,
+            "quality_pct": 96.77,
+            "solved": 18
+          },
+          {
+            "run": 3,
+            "quality_pct": 91.75,
+            "solved": 12
+          }
+        ],
+        "quality_spread_pts": 5.02,
+        "quality_sd_pts": 2.14,
+        "solved_any_run": 21
+      },
+      "run_date": "2026-12-21",
+      "run_date_source": "verified.json",
+      "all_rank": 54
     },
     {
       "slug": "glm-5-3-exlr8-bit227-tp4",
@@ -3187,8 +5287,8 @@
         "web_delivery": 98.29
       },
       "track": "public",
-      "rank": 15,
-      "track_rank": 15,
+      "rank": 27,
+      "track_rank": 27,
       "submission": {
         "api_model_id": null,
         "hf_repo": "kindlingai/glm-5.3-exlr8-k2-k3-k4",
@@ -3236,7 +5336,7 @@
       },
       "run_date": "2026-12-13",
       "run_date_source": "verified.json",
-      "all_rank": 32
+      "all_rank": 56
     }
   ],
   "rejected": [],
