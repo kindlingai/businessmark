@@ -1460,6 +1460,79 @@
       }
     },
     {
+      "slug": "official-hy4-flash-exlr8-k4-tp1",
+      "track": "official",
+      "tier": "official",
+      "model": "Hy4-Flash EXLR8 K4 (1x DGX Spark)",
+      "provider": "Tencent / Kindling AI",
+      "access": "open-weights",
+      "api_model_id": null,
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.14",
+        "quant": "EXLR8 K4 1x DGX Spark TP=1"
+      },
+      "hardware": "1x DGX Spark (TP=1, EXLR8 K4, int4 KV)",
+      "sampling": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.05
+      },
+      "runner": "api",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-21",
+      "notes": "Kindling AI Official local 1x DGX Spark TP=1 run on tesserax 0.8.14 (kindlingai/Hy4-flash-exlr8-k2-k3-k4 manifest k4, int4 KV, MTP-5 adaptive speculative decoding, prefix caching, temperature=0.6, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 14,
+      "tasks": 24,
+      "core_solved": 0,
+      "core_tasks": 0,
+      "packs_solved": 14,
+      "packs_tasks": 24,
+      "pass_rate_pct": 88.89,
+      "passed_runs": 64,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 15.0,
+      "quality_pct": 97.14,
+      "quality_sd_pct": 0.82,
+      "speed": 16.5,
+      "domains": {
+        "appointment_setting": 91.62,
+        "accounting": 99.04,
+        "network_security": 97.15,
+        "agency_ops": 98.75,
+        "local_seo": 98.03,
+        "web_delivery": 98.25
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 96.84,
+            "solved": 17
+          },
+          {
+            "run": 2,
+            "quality_pct": 98.07,
+            "solved": 20
+          },
+          {
+            "run": 3,
+            "quality_pct": 96.51,
+            "solved": 19
+          }
+        ],
+        "quality_spread_pts": 1.56,
+        "quality_sd_pts": 0.67,
+        "solved_any_run": 22
+      }
+    },
+    {
       "slug": "official-deepseek-v4-pro-0813",
       "track": "official",
       "tier": "official",
