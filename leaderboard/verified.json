@@ -139,6 +139,11 @@
       "tier": "verified-local",
       "date": "2026-12-21",
       "note": "Kindling AI official local 1x DGX Spark TP=1 run on tesserax 0.8.14 (kindlingai/Hy4-flash-exlr8-k2-k3-k4 manifest k4, int4 KV, MTP-5 adaptive speculative decoding, base config, 72 episodes, 0 api_error)."
+    },
+    "qwen4-35b-a3b-bf16-tp1": {
+      "tier": "verified-local",
+      "date": "2026-12-21",
+      "note": "Kindling AI official local 1x DGX Spark TP=1 run on tesserax 0.8.14 (Qwen/Qwen4-35B-A3B BF16, FP8 KV, MTP-3 adaptive speculative decoding, base config, 72 episodes, 0 api_error)."
     }
   }
 }

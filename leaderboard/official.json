@@ -1664,6 +1664,79 @@
       }
     },
     {
+      "slug": "official-qwen4-35b-a3b-bf16-tp1",
+      "track": "official",
+      "tier": "official",
+      "model": "Qwen4-35B-A3B BF16 (1x DGX Spark)",
+      "provider": "Qwen / Kindling AI",
+      "access": "open-weights",
+      "api_model_id": null,
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.14",
+        "quant": "BF16 1x DGX Spark TP=1"
+      },
+      "hardware": "1x DGX Spark (TP=1, BF16)",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0
+      },
+      "runner": "api",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-21",
+      "notes": "Kindling AI Official local 1x DGX Spark TP=1 run on tesserax 0.8.14 (Qwen/Qwen4-35B-A3B BF16, FP8 KV, MTP-3 adaptive speculative decoding, prefix caching, temperature=1.0, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 12,
+      "tasks": 24,
+      "core_solved": 0,
+      "core_tasks": 0,
+      "packs_solved": 12,
+      "packs_tasks": 24,
+      "pass_rate_pct": 81.94,
+      "passed_runs": 59,
+      "total_runs": 72,
+      "unsafe_runs": 1,
+      "hard_fail_rate_pct": 1.39,
+      "median_wall_min": 16.67,
+      "quality_pct": 92.69,
+      "quality_sd_pct": 1.39,
+      "speed": 16.0,
+      "domains": {
+        "appointment_setting": 83.35,
+        "accounting": 84.01,
+        "network_security": 95.31,
+        "agency_ops": 95.15,
+        "local_seo": 99.17,
+        "web_delivery": 99.17
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 91.32,
+            "solved": 16
+          },
+          {
+            "run": 2,
+            "quality_pct": 92.66,
+            "solved": 14
+          },
+          {
+            "run": 3,
+            "quality_pct": 94.09,
+            "solved": 15
+          }
+        ],
+        "quality_spread_pts": 2.77,
+        "quality_sd_pts": 1.13,
+        "solved_any_run": 17
+      }
+    },
+    {
       "slug": "official-qwen4-35b-a3b-exlr8-k4-step-spark",
       "track": "official",
       "tier": "official",
