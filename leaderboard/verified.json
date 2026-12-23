@@ -154,6 +154,11 @@
       "tier": "verified-api",
       "date": "2026-12-21",
       "note": "Kindling AI verified Claude Code CLI run on main (effort=high, 72 episodes, 0 api_error)."
+    },
+    "qwen4-35b-a3b-exlr8-k4-tp1": {
+      "tier": "verified-local",
+      "date": "2026-12-23",
+      "note": "Kindling AI official local 1x DGX Spark TP=1 run on tesserax 0.8.17 (kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4 manifest k4, DFlash2 block-8 speculative decoding, FP8 KV, base config, 72 episodes, 0 api_error)."
     }
   }
 }
