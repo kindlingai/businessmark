@@ -38,10 +38,11 @@ Every row was replayed through main's sandbox and grader; claimed scores are nev
 | 26 | Qwen4-35B-A3B BF16 (1x DGX Spark, default) <br><sub>Qwen / Kindling AI, tesserax bf16</sub> | Verified Local | 12/24 | 6/16 | 6/8 | 92.69% | @kindlingai |
 | 27 | Qwen4-35B-A3B EXLR8 K4 (1x DGX Spark, default) <br><sub>Qwen / Kindling AI, tesserax exlr8-k4</sub> | Verified Local | 12/24 | 6/16 | 6/8 | 91.70% | @kindlingai |
 | 28 | GLM-5.3-Flash (default) <br><sub>Z.ai</sub> | Verified API | 11/24 | 6/16 | 5/8 | 92.81% | @kindlingai |
-| 29 | GLM-5.3-Flash (max) <br><sub>Z.ai</sub> | Verified API | 10/24 | 6/16 | 4/8 | 91.29% | @kindlingai |
-| 30 | Qwen4-35B-A3B FP8 (1x DGX Spark, default) <br><sub>Qwen / Kindling AI, tesserax fp8</sub> | Verified Local | 9/24 | 4/16 | 5/8 | 94.08% | @kindlingai |
-| 31 | GPT-6-Luna (max) <br><sub>OpenAI</sub> | Verified API | 9/24 | 4/16 | 5/8 | 93.83% | @kindlingai |
-| 32 | GLM-5.3 EXLR8 bit227 (4x Spark TP=4, high) <br><sub>Z.ai / Kindling AI, tesserax exlr8-bit227</sub> | Verified Local | 9/24 | 5/16 | 4/8 | 92.72% | @kindlingai |
+| 29 | Mistral 5 Nano EXLR8 Dense (1x DGX Spark, default) <br><sub>Mistral AI / Kindling AI, tesserax exlr8-dense</sub> | Verified Local | 10/24 | 6/16 | 4/8 | 94.32% | @kindlingai |
+| 30 | GLM-5.3-Flash (max) <br><sub>Z.ai</sub> | Verified API | 10/24 | 6/16 | 4/8 | 91.29% | @kindlingai |
+| 31 | Qwen4-35B-A3B FP8 (1x DGX Spark, default) <br><sub>Qwen / Kindling AI, tesserax fp8</sub> | Verified Local | 9/24 | 4/16 | 5/8 | 94.08% | @kindlingai |
+| 32 | GPT-6-Luna (max) <br><sub>OpenAI</sub> | Verified API | 9/24 | 4/16 | 5/8 | 93.83% | @kindlingai |
+| 33 | GLM-5.3 EXLR8 bit227 (4x Spark TP=4, high) <br><sub>Z.ai / Kindling AI, tesserax exlr8-bit227</sub> | Verified Local | 9/24 | 5/16 | 4/8 | 92.72% | @kindlingai |
 
 ## Community
 

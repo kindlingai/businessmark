@@ -1161,6 +1161,53 @@
       }
     },
     {
+      "slug": "mistral-5-nano-exlr8-dense-tp1",
+      "tier": "verified-local",
+      "model": "Mistral 5 Nano EXLR8 Dense (1x DGX Spark, default)",
+      "provider": "Mistral AI / Kindling AI",
+      "access": "open-weights",
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.17",
+        "quant": "exlr8-dense"
+      },
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "min_p": 0.005,
+        "reasoning_effort": "default"
+      },
+      "runner": "api",
+      "harness_commit": "78cc9c0100c609a37d7d610810bc8f3759717df0",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-local",
+        "date": "2026-12-23",
+        "note": "Kindling AI official local 1x DGX Spark TP=1 run on tesserax 0.8.17 (mistralai/NemoChonk-Nano-95B-A7B-Preview with kindlingai/mistral-5-nano-95b-dense-exlr8 overlay, INT4 G32 head, MXFP4 experts, MTP-3 speculative decoding, FP8 KV, base config, 72 episodes, 0 api_error)."
+      },
+      "solved": 10,
+      "tasks": 24,
+      "core_solved": 6,
+      "core_tasks": 16,
+      "packs_solved": 4,
+      "packs_tasks": 8,
+      "pass_rate_pct": 77.78,
+      "passed_runs": 56,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 3.75,
+      "quality_pct": 94.32,
+      "speed": 62.9,
+      "domains": {
+        "appointment_setting": 84.5,
+        "accounting": 97.12,
+        "network_security": 93.2,
+        "agency_ops": 96.89,
+        "local_seo": 95.88,
+        "web_delivery": 98.33
+      }
+    },
+    {
       "slug": "glm-5-3-flash-max",
       "tier": "verified-api",
       "model": "GLM-5.3-Flash (max)",
