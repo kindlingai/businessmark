@@ -1338,15 +1338,15 @@
       }
     },
     {
-      "slug": "glm-5-3-exlr8-bit227-tp4",
+      "slug": "glm-5-3-exlr8-tp4",
       "tier": "verified-local",
-      "model": "GLM-5.3 EXLR8 bit227 (4x Spark TP=4, high)",
+      "model": "GLM-5.3 EXLR8 (4x Spark TP=4, high)",
       "provider": "Z.ai / Kindling AI",
       "access": "open-weights",
       "engine": {
         "name": "tesserax",
         "version": "0.7.2",
-        "quant": "exlr8-bit227"
+        "quant": "exlr8"
       },
       "sampling": {
         "temperature": 0.8,
@@ -1360,7 +1360,7 @@
       "verified": {
         "tier": "verified-local",
         "date": "2026-12-13",
-        "note": "Kindling AI official local 4x DGX Spark TP=4 run on tesserax v0.7.2 (EXLR8 bit227, KFly + suffix, int4 KV, high effort, temp=0.8)."
+        "note": "Kindling AI official local 4x DGX Spark TP=4 run on tesserax v0.7.2 (EXLR8, speculative decoding, int4 KV, high effort, temp=0.8)."
       },
       "solved": 9,
       "tasks": 24,
@@ -1382,6 +1382,54 @@
         "agency_ops": 93.0,
         "local_seo": 95.54,
         "web_delivery": 98.29
+      }
+    },
+    {
+      "slug": "inkling-2-mini-exlr8-bit225-tp1",
+      "tier": "verified-local",
+      "model": "Inkling-2-Mini EXLR8 bit225 (1x DGX Spark, default)",
+      "provider": "Kindling AI",
+      "access": "open-weights",
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.17",
+        "quant": "exlr8-bit225"
+      },
+      "sampling": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.1,
+        "reasoning_effort": "default"
+      },
+      "runner": "api",
+      "harness_commit": "015287ee44f16da30245f91e6627efb5d45ce7c6",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-local",
+        "date": "2026-12-26",
+        "note": "Kindling AI official local 1x DGX Spark TP=1 run on tesserax 0.8.17 (kindlingai/inkling-2-mini-exlr8-bit225, DFlash block-8 speculative decoding, FP8 KV, prefix caching, base config, 72 episodes, 0 api_error)."
+      },
+      "solved": 7,
+      "tasks": 24,
+      "core_solved": 2,
+      "core_tasks": 16,
+      "packs_solved": 5,
+      "packs_tasks": 8,
+      "pass_rate_pct": 65.28,
+      "passed_runs": 47,
+      "total_runs": 72,
+      "unsafe_runs": 6,
+      "median_wall_min": 5.12,
+      "quality_pct": 83.95,
+      "speed": 39.3,
+      "domains": {
+        "appointment_setting": 77.79,
+        "accounting": 93.03,
+        "network_security": 56.78,
+        "agency_ops": 82.94,
+        "local_seo": 96.08,
+        "web_delivery": 97.09
       }
     }
   ],

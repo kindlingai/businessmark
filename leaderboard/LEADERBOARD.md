@@ -42,7 +42,8 @@ Every row was replayed through main's sandbox and grader; claimed scores are nev
 | 30 | GLM-5.3-Flash (max) <br><sub>Z.ai</sub> | Verified API | 10/24 | 6/16 | 4/8 | 91.29% | @kindlingai |
 | 31 | Qwen4-35B-A3B FP8 (1x DGX Spark, default) <br><sub>Qwen / Kindling AI, tesserax fp8</sub> | Verified Local | 9/24 | 4/16 | 5/8 | 94.08% | @kindlingai |
 | 32 | GPT-6-Luna (max) <br><sub>OpenAI</sub> | Verified API | 9/24 | 4/16 | 5/8 | 93.83% | @kindlingai |
-| 33 | GLM-5.3 EXLR8 bit227 (4x Spark TP=4, high) <br><sub>Z.ai / Kindling AI, tesserax exlr8-bit227</sub> | Verified Local | 9/24 | 5/16 | 4/8 | 92.72% | @kindlingai |
+| 33 | GLM-5.3 EXLR8 (4x Spark TP=4, high) <br><sub>Z.ai / Kindling AI, tesserax exlr8</sub> | Verified Local | 9/24 | 5/16 | 4/8 | 92.72% | @kindlingai |
+| 34 | Inkling-2-Mini EXLR8 bit225 (1x DGX Spark, default) <br><sub>Kindling AI, tesserax exlr8-bit225</sub> | Verified Local | 7/24 | 2/16 | 5/8 | 83.95% | @kindlingai |
 
 ## Community
 

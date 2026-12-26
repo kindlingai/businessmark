@@ -1,36 +1,38 @@
 {
+  "slug": "inkling-2-mini-exlr8-bit225-tp1",
   "model": {
-    "name": "GLM-5.3 EXLR8 bit227 (4x Spark TP=4, high)",
-    "provider": "Z.ai / Kindling AI",
+    "name": "Inkling-2-Mini EXLR8 bit225 (1x DGX Spark, default)",
+    "provider": "Kindling AI",
     "access": "open-weights",
-    "hf_repo": "kindlingai/glm-5.3-exlr8-k2-k3-k4",
-    "hf_commit": "6caa70189305b68df01eab77b343823aed4e9186"
+    "hf_repo": "kindlingai/inkling-2-mini-exlr8-bit225",
+    "hf_commit": "98e823b483cd0edaf7ed964300615d1625388f9b"
   },
   "engine": {
     "name": "tesserax",
-    "version": "0.7.2",
-    "quant": "exlr8-bit227"
+    "version": "0.8.17",
+    "quant": "exlr8-bit225"
   },
   "sampling": {
-    "temperature": 0.8,
+    "temperature": 0.6,
     "top_p": 0.95,
     "top_k": 20,
-    "reasoning_effort": "high"
+    "min_p": 0.1,
+    "reasoning_effort": "default"
   },
   "extra_body": {
-    "reasoning_effort": "high",
-    "top_k": 20
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.1
   },
   "runner": "api",
-  "harness_commit": "9739e2f3b83aca3ccafce4689417987805498f2f",
+  "trust_tier_requested": "verified-local",
   "submitter": {
     "github": "kindlingai"
   },
-  "trust_tier_requested": "verified-local",
-  "notes": "Official Kindling AI local 4x DGX Spark TP=4 run on tesserax v0.7.2 (EXLR8 bit227 manifest, KFly drafter + suffix, int4 KV, high effort, temp=0.8, k=3).",
+  "notes": "Kindling AI official local 1x DGX Spark TP=1 run on tesserax 0.8.17 (kindlingai/inkling-2-mini-exlr8-bit225, DFlash block-8 speculative decoding, FP8 KV cache, prefix caching, temperature=0.6, base config, k=3, 72 episodes, 0 api_error).",
+  "harness_commit": "015287ee44f16da30245f91e6627efb5d45ce7c6",
   "schema_version": 1,
   "credit": "Chuck - AdaptAISystems - KindlingAI",
-  "slug": "glm-5-3-exlr8-bit227-tp4",
   "runs": 3,
   "config": "base",
   "packs": {
@@ -65,7 +67,7 @@
     "bm-web-04": "fd6b4d5c3c779141bcd05b6f725cfb6c09c3d2843be1f8bfc9b57903bb8591c9"
   },
   "claimed": {
-    "solved": 9,
-    "quality_pct": 92.72
+    "solved": 7,
+    "quality_pct": 83.95
   }
 }
