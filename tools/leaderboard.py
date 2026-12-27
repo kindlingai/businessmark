@@ -178,15 +178,19 @@ def validate_metadata(meta: Any, slug: Optional[str] = None) -> list[str]:
         errs.append("engine must be an object")
     samp = _req(meta, "sampling", dict, "submission", errs)
     runner = meta.get("runner")
+    extra_body = meta.get("extra_body") if isinstance(meta.get("extra_body"), dict) else {}
+    thinking_cfg = extra_body.get("thinking")
+    thinking_strips_temp = isinstance(thinking_cfg, dict) and thinking_cfg.get("type") in ("enabled", "adaptive")
+    allow_null_temp = (runner == "cli") or thinking_strips_temp
     if samp is not None:
         temp = samp.get("temperature")
-        if runner != "cli":
+        if not allow_null_temp:
             if not isinstance(temp, (int, float)) or isinstance(temp, bool):
                 errs.append("sampling.temperature: required number")
         elif temp is not None and (not isinstance(temp, (int, float)) or isinstance(temp, bool)):
-            errs.append("sampling.temperature: must be a number or null for cli runs")
+            errs.append("sampling.temperature: must be a number or null for cli or extended-thinking runs")
         for k, v in samp.items():
-            if k == "temperature" and runner == "cli" and v is None:
+            if k == "temperature" and allow_null_temp and v is None:
                 continue
             if not isinstance(v, (int, float, str, bool)) or isinstance(v, str) and len(v) > 200:
                 errs.append(f"sampling.{k}: must be a number, short string or boolean")
@@ -586,6 +590,8 @@ def cmd_prepare(a: argparse.Namespace) -> int:
         samp: dict[str, Any] = {}
         if isinstance(run_meta.get("temperature"), (int, float)) and not isinstance(run_meta.get("temperature"), bool):
             samp["temperature"] = run_meta["temperature"]
+        elif "temperature" in run_meta and run_meta.get("temperature") is None and meta.get("runner") != "cli":
+            samp["temperature"] = None
         if isinstance(run_meta.get("effort"), str) and run_meta["effort"].strip():
             samp["effort"] = run_meta["effort"].strip()
         meta["sampling"] = samp

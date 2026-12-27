@@ -7,7 +7,7 @@
     "api_model_id": "glm-5.3"
   },
   "sampling": {
-    "temperature": 0.0,
+    "temperature": null,
     "reasoning_effort": "max",
     "thinking_budget": 32000
   },
@@ -16,7 +16,7 @@
   "submitter": {
     "github": "kindlingai"
   },
-  "notes": "Public replay-verified 24-task evaluation via Z.ai API on main (effort=max, thinking budget=32000, temperature=0.0, base config, k=3, 72 episodes, 0 api_error).",
+  "notes": "Public replay-verified 24-task evaluation via Z.ai API on main (effort=max, thinking budget=32000, temperature omitted on wire under extended thinking (server default), base config, k=3, 72 episodes, 0 api_error).",
   "extra_body": {
     "output_config": {
       "effort": "max"

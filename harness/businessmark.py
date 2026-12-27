@@ -404,6 +404,20 @@ class AnthropicClient(BaseModelClient):
         self.max_retries = max_retries
         self.anthropic_version = anthropic_version
 
+    @property
+    def thinking_enabled(self) -> bool:
+        thinking_cfg = self.extra_body.get("thinking")
+        return isinstance(thinking_cfg, dict) and thinking_cfg.get("type") in ("enabled", "adaptive")
+
+    @property
+    def effective_temperature(self) -> Optional[float]:
+        """Effective wire temperature (None when stripped by Anthropic extended thinking)."""
+        if "temperature" in self.extra_body:
+            return self.extra_body["temperature"]
+        if self.thinking_enabled:
+            return None
+        return self.temperature
+
     @staticmethod
     def _convert_messages(messages: list[dict[str, Any]]) -> tuple[str, list[dict[str, Any]]]:
         system_parts: list[str] = []
@@ -481,9 +495,7 @@ class AnthropicClient(BaseModelClient):
         if an_tools:
             body["tools"] = an_tools
         # H1: Anthropic rejects temperature when extended thinking is enabled unless explicitly set in extra_body
-        thinking_cfg = self.extra_body.get("thinking")
-        thinking_enabled = isinstance(thinking_cfg, dict) and thinking_cfg.get("type") in ("enabled", "adaptive")
-        if not thinking_enabled:
+        if not self.thinking_enabled:
             body["temperature"] = self.temperature
         if system_str:
             body["system"] = system_str
@@ -1031,7 +1043,10 @@ def run_suite(
                 results.append(res)
 
     results.sort(key=lambda r: (r["task_id"], r["run_index"]))
-    return aggregate_suite_results(results, metadata)
+    run_metadata = dict(metadata)
+    if isinstance(client, AnthropicClient) and "temperature" in run_metadata:
+        run_metadata["temperature"] = client.effective_temperature
+    return aggregate_suite_results(results, run_metadata)
 
 
 # ---------------------------------------------------------------------------
@@ -1332,13 +1347,16 @@ def main(argv: Optional[list[str]] = None) -> int:
         reviewer = stub_reviewer() if args.provider in ("oracle", "broken") else api_reviewer(client)
         run_config = make_config(args.config, reviewer, attempt_parallel=max(1, args.attempt_parallel))
 
+    recorded_temperature: Optional[float] = (
+        client.effective_temperature if isinstance(client, AnthropicClient) else args.temperature
+    )
     metadata = {
         "model": model_label,
         "config": args.config,
         "endpoint": args.endpoint,
         "provider": args.provider,
         "api_format": api_format if args.provider == "live" else "trajectory",
-        "temperature": args.temperature,
+        "temperature": recorded_temperature,
         "seed": args.seed,
         "stream": args.stream,
         "extra_body": extra_body,

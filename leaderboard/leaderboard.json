@@ -735,7 +735,7 @@
       "access": "api",
       "engine": null,
       "sampling": {
-        "temperature": 0.0,
+        "temperature": null,
         "reasoning_effort": "max",
         "thinking_budget": 32000
       },
@@ -818,7 +818,7 @@
       "access": "api",
       "engine": null,
       "sampling": {
-        "temperature": 0.0,
+        "temperature": null,
         "reasoning_effort": "max",
         "thinking_budget": 32000
       },
@@ -1257,7 +1257,7 @@
       "access": "open-weights",
       "engine": {
         "name": "tesserax",
-        "version": "0.8.24",
+        "version": "pre-0.8.24 (26bf6f510)",
         "quant": "exlr8"
       },
       "sampling": {
@@ -1274,7 +1274,7 @@
       "verified": {
         "tier": "verified-local",
         "date": "2026-12-26",
-        "note": "Kindling AI official local 4x DGX Spark TP=4 run on tesserax 0.8.24 (kindlingai/glm-5.4-exlr8, DFlash2 block-8 speculative decoding, 393K FP8 KV, high effort, base config, 72 episodes, 0 api_error)."
+        "note": "Kindling AI official local 4x DGX Spark TP=4 run on tesserax pre-0.8.24 (commit 26bf6f510, kindlingai/glm-5.4-exlr8, DFlash2 block-8 speculative decoding, 393K FP8 KV, high effort, base config, 72 episodes, 0 api_error; note: rank-0 host recorded 352.5 MiB VmSwap at boot)."
       },
       "solved": 10,
       "tasks": 24,
@@ -1306,7 +1306,7 @@
       "access": "api",
       "engine": null,
       "sampling": {
-        "temperature": 0.0,
+        "temperature": null,
         "reasoning_effort": "max",
         "thinking_budget": 32000
       },

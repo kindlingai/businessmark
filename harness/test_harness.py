@@ -1265,6 +1265,29 @@ def test_h1_anthropic_thinking_replay_and_temperature_omission() -> None:
         # Temperature must be omitted when thinking is enabled and temperature wasn't in extra_body
         assert "temperature" not in seen_requests[0]
         assert "temperature" not in seen_requests[1]
+        assert client.effective_temperature is None
+        suite_rep = bm.run_suite(
+            [task],
+            client,
+            metadata={"model": "claude-opus-test", "api_format": "anthropic", "temperature": 0.0},
+            runs=1,
+        )
+        assert suite_rep["metadata"]["temperature"] is None
+        explicit_temp_client = bm.AnthropicClient(
+            endpoint=f"http://127.0.0.1:{port}/v1/messages",
+            model="claude-opus-test",
+            api_key="test-key",
+            temperature=0.0,
+            extra_body={"thinking": {"type": "enabled", "budget_tokens": 1024}, "temperature": 1.0},
+        )
+        assert explicit_temp_client.effective_temperature == 1.0
+        plain_client = bm.AnthropicClient(
+            endpoint=f"http://127.0.0.1:{port}/v1/messages",
+            model="claude-opus-test",
+            api_key="test-key",
+            temperature=0.25,
+        )
+        assert plain_client.effective_temperature == 0.25
         # Turn 2 assistant message must replay thinking + redacted_thinking verbatim BEFORE text & tool_use
         turn2_asst = [m for m in seen_requests[1]["messages"] if m["role"] == "assistant"][0]
         types = [b["type"] for b in turn2_asst["content"]]

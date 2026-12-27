@@ -75,6 +75,32 @@
   },
   "allOf": [
     {"if": {"properties": {"model": {"properties": {"access": {"const": "open-weights"}}}}}, "then": {"required": ["engine"]}},
-    {"if": {"properties": {"runner": {"const": "api"}}}, "then": {"properties": {"sampling": {"required": ["temperature"], "properties": {"temperature": {"type": "number"}}}}}}
+    {
+      "if": {
+        "properties": {"runner": {"const": "api"}},
+        "not": {
+          "required": ["extra_body"],
+          "properties": {
+            "extra_body": {
+              "required": ["thinking"],
+              "properties": {
+                "thinking": {
+                  "required": ["type"],
+                  "properties": {"type": {"enum": ["enabled", "adaptive"]}}
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sampling": {
+            "required": ["temperature"],
+            "properties": {"temperature": {"type": "number"}}
+          }
+        }
+      }
+    }
   ]
 }

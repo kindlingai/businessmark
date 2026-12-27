@@ -9,7 +9,7 @@
   },
   "engine": {
     "name": "tesserax",
-    "version": "0.8.24",
+    "version": "pre-0.8.24 (26bf6f510)",
     "quant": "exlr8"
   },
   "sampling": {
@@ -32,7 +32,7 @@
   "submitter": {
     "github": "kindlingai"
   },
-  "notes": "Kindling AI official local 4x DGX Spark TP=4 run on tesserax 0.8.24 (kindlingai/glm-5.4-exlr8, DFlash2 block-8 speculative decoding, 393K FP8 KV cache, prefix caching, high effort, temperature=0.8, base config, k=3, 72 episodes, 0 api_error).",
+  "notes": "Kindling AI official local 4x DGX Spark TP=4 run on tesserax pre-0.8.24 (commit 26bf6f510, kindlingai/glm-5.4-exlr8, DFlash2 block-8 speculative decoding, 393K FP8 KV cache, prefix caching, high effort, temperature=0.8, base config, k=3, 72 episodes, 0 api_error; note: rank-0 host recorded 352.5 MiB VmSwap at boot).",
   "harness_commit": "623084510ea6dc427ed0c0ed498072d6bd8f214b",
   "schema_version": 1,
   "credit": "Chuck - AdaptAISystems - KindlingAI",

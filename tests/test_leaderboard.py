@@ -138,6 +138,13 @@ def test_cli_runner_allows_omitted_or_null_temperature_while_api_requires_number
     with pytest.raises(jsonschema.ValidationError):
         jsonschema.validate(api_missing, schema)
 
+    api_thinking_null = copy.deepcopy(base)
+    api_thinking_null["runner"] = "api"
+    api_thinking_null["sampling"] = {"temperature": None, "reasoning_effort": "max", "thinking_budget": 32000}
+    api_thinking_null["extra_body"] = {"thinking": {"type": "enabled", "budget_tokens": 32000}}
+    assert lb.validate_metadata(api_thinking_null, slug=honest.name) == []
+    jsonschema.validate(api_thinking_null, schema)
+
 
 def test_accepts_any_valid_40_char_harness_commit_and_populates_summary_metrics(bundle):
     edit_meta(bundle, lambda m: m.update(harness_commit="9739e2f3b83aca3ccafce4689417987805498f2f"))

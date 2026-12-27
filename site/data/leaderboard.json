@@ -1870,7 +1870,7 @@
       "engine": null,
       "hardware": "Z.ai API",
       "sampling": {
-        "temperature": 0.0,
+        "temperature": null,
         "reasoning_effort": "max",
         "thinking_budget": 32000
       },
@@ -1879,7 +1879,7 @@
       "suite_label": "Official suite",
       "submitter": "kindlingai",
       "run_date": "2026-12-20",
-      "notes": "Kindling AI Official 24-task Z.ai API run (effort=max, thinking budget=32000, temperature=0.0, base config, k=3, 72 episodes, 0 api_error).",
+      "notes": "Kindling AI Official 24-task Z.ai API run (effort=max, thinking budget=32000, temperature omitted on wire under extended thinking (server default), base config, k=3, 72 episodes, 0 api_error).",
       "solved": 15,
       "tasks": 24,
       "core_solved": 9,
@@ -1933,7 +1933,7 @@
         "hf_repo": null,
         "hf_commit": null,
         "extra_body": null,
-        "notes": "Kindling AI Official 24-task Z.ai API run (effort=max, thinking budget=32000, temperature=0.0, base config, k=3, 72 episodes, 0 api_error).",
+        "notes": "Kindling AI Official 24-task Z.ai API run (effort=max, thinking budget=32000, temperature omitted on wire under extended thinking (server default), base config, k=3, 72 episodes, 0 api_error).",
         "config": "base",
         "hardware": "Z.ai API",
         "suite_label": "Official suite",
@@ -2043,7 +2043,7 @@
       "engine": null,
       "hardware": "Z.ai API",
       "sampling": {
-        "temperature": 0.0,
+        "temperature": null,
         "reasoning_effort": "max",
         "thinking_budget": 32000
       },
@@ -2052,7 +2052,7 @@
       "suite_label": "Official suite",
       "submitter": "kindlingai",
       "run_date": "2026-12-26",
-      "notes": "Kindling AI Official 24-task Z.ai API run (effort=max, thinking budget=32000, temperature=0.0, base config, k=3, 72 episodes, 0 api_error).",
+      "notes": "Kindling AI Official 24-task Z.ai API run (effort=max, thinking budget=32000, temperature omitted on wire under extended thinking (server default), base config, k=3, 72 episodes, 0 api_error).",
       "solved": 15,
       "tasks": 24,
       "core_solved": 8,
@@ -2106,7 +2106,7 @@
         "hf_repo": null,
         "hf_commit": null,
         "extra_body": null,
-        "notes": "Kindling AI Official 24-task Z.ai API run (effort=max, thinking budget=32000, temperature=0.0, base config, k=3, 72 episodes, 0 api_error).",
+        "notes": "Kindling AI Official 24-task Z.ai API run (effort=max, thinking budget=32000, temperature omitted on wire under extended thinking (server default), base config, k=3, 72 episodes, 0 api_error).",
         "config": "base",
         "hardware": "Z.ai API",
         "suite_label": "Official suite",
@@ -2849,7 +2849,7 @@
       "api_model_id": null,
       "engine": {
         "name": "tesserax",
-        "version": "0.8.24",
+        "version": "pre-0.8.24 (26bf6f510)",
         "quant": "EXLR8 4x DGX Spark TP=4 FP8 KV"
       },
       "hardware": "4x DGX Spark (TP=4, EXLR8, FP8 KV, DFlash2)",
@@ -2866,7 +2866,7 @@
       "suite_label": "Official suite",
       "submitter": "kindlingai",
       "run_date": "2026-12-26",
-      "notes": "Kindling AI Official local 4x DGX Spark TP=4 run on tesserax 0.8.24 (kindlingai/glm-5.4-exlr8, DFlash2 block-8 speculative decoding, 393K FP8 KV, prefix caching, high effort, temperature=0.8, base config, k=3, 72 episodes, 0 api_error).",
+      "notes": "Kindling AI Official local 4x DGX Spark TP=4 run on tesserax pre-0.8.24 (commit 26bf6f510, kindlingai/glm-5.4-exlr8, DFlash2 block-8 speculative decoding, 393K FP8 KV, prefix caching, high effort, temperature=0.8, base config, k=3, 72 episodes, 0 api_error; note: rank-0 host recorded 352.5 MiB VmSwap at boot).",
       "solved": 10,
       "tasks": 24,
       "core_solved": 6,
@@ -2920,7 +2920,7 @@
         "hf_repo": null,
         "hf_commit": null,
         "extra_body": null,
-        "notes": "Kindling AI Official local 4x DGX Spark TP=4 run on tesserax 0.8.24 (kindlingai/glm-5.4-exlr8, DFlash2 block-8 speculative decoding, 393K FP8 KV, prefix caching, high effort, temperature=0.8, base config, k=3, 72 episodes, 0 api_error).",
+        "notes": "Kindling AI Official local 4x DGX Spark TP=4 run on tesserax pre-0.8.24 (commit 26bf6f510, kindlingai/glm-5.4-exlr8, DFlash2 block-8 speculative decoding, 393K FP8 KV, prefix caching, high effort, temperature=0.8, base config, k=3, 72 episodes, 0 api_error; note: rank-0 host recorded 352.5 MiB VmSwap at boot).",
         "config": "base",
         "hardware": "4x DGX Spark (TP=4, EXLR8, FP8 KV, DFlash2)",
         "suite_label": "Official suite",
@@ -2944,7 +2944,7 @@
       "engine": null,
       "hardware": "Z.ai API",
       "sampling": {
-        "temperature": 0.0,
+        "temperature": null,
         "reasoning_effort": "max",
         "thinking_budget": 32000
       },
@@ -2953,7 +2953,7 @@
       "suite_label": "Official suite",
       "submitter": "kindlingai",
       "run_date": "2026-12-21",
-      "notes": "Kindling AI Official 24-task Z.ai API run (effort=max, thinking budget=32000, temperature=0.0, base config, k=3, 72 episodes, 0 api_error).",
+      "notes": "Kindling AI Official 24-task Z.ai API run (effort=max, thinking budget=32000, temperature omitted on wire under extended thinking (server default), base config, k=3, 72 episodes, 0 api_error).",
       "solved": 10,
       "tasks": 24,
       "core_solved": 6,
@@ -3007,7 +3007,7 @@
         "hf_repo": null,
         "hf_commit": null,
         "extra_body": null,
-        "notes": "Kindling AI Official 24-task Z.ai API run (effort=max, thinking budget=32000, temperature=0.0, base config, k=3, 72 episodes, 0 api_error).",
+        "notes": "Kindling AI Official 24-task Z.ai API run (effort=max, thinking budget=32000, temperature omitted on wire under extended thinking (server default), base config, k=3, 72 episodes, 0 api_error).",
         "config": "base",
         "hardware": "Z.ai API",
         "suite_label": "Official suite",
@@ -5841,7 +5841,7 @@
       "access": "api",
       "engine": null,
       "sampling": {
-        "temperature": 0.0,
+        "temperature": null,
         "reasoning_effort": "max",
         "thinking_budget": 32000
       },
@@ -5890,7 +5890,7 @@
             "budget_tokens": 32000
           }
         },
-        "notes": "Public replay-verified 24-task evaluation via Z.ai API on main (effort=max, thinking budget=32000, temperature=0.0, base config, k=3, 72 episodes, 0 api_error).",
+        "notes": "Public replay-verified 24-task evaluation via Z.ai API on main (effort=max, thinking budget=32000, temperature omitted on wire under extended thinking (server default), base config, k=3, 72 episodes, 0 api_error).",
         "config": "base",
         "trust_tier_requested": "verified-api",
         "claimed": {
@@ -6028,7 +6028,7 @@
       "access": "api",
       "engine": null,
       "sampling": {
-        "temperature": 0.0,
+        "temperature": null,
         "reasoning_effort": "max",
         "thinking_budget": 32000
       },
@@ -6077,7 +6077,7 @@
             "budget_tokens": 32000
           }
         },
-        "notes": "Public replay-verified 24-task evaluation via Z.ai API on main (effort=max, thinking budget=32000, temperature=0.0, base config, k=3, 72 episodes, 0 api_error).",
+        "notes": "Public replay-verified 24-task evaluation via Z.ai API on main (effort=max, thinking budget=32000, temperature omitted on wire under extended thinking (server default), base config, k=3, 72 episodes, 0 api_error).",
         "config": "base",
         "trust_tier_requested": "verified-api",
         "claimed": {
@@ -6981,7 +6981,7 @@
       "access": "open-weights",
       "engine": {
         "name": "tesserax",
-        "version": "0.8.24",
+        "version": "pre-0.8.24 (26bf6f510)",
         "quant": "exlr8"
       },
       "sampling": {
@@ -6998,7 +6998,7 @@
       "verified": {
         "tier": "verified-local",
         "date": "2026-12-26",
-        "note": "Kindling AI official local 4x DGX Spark TP=4 run on tesserax 0.8.24 (kindlingai/glm-5.4-exlr8, DFlash2 block-8 speculative decoding, 393K FP8 KV, high effort, base config, 72 episodes, 0 api_error)."
+        "note": "Kindling AI official local 4x DGX Spark TP=4 run on tesserax pre-0.8.24 (commit 26bf6f510, kindlingai/glm-5.4-exlr8, DFlash2 block-8 speculative decoding, 393K FP8 KV, high effort, base config, 72 episodes, 0 api_error; note: rank-0 host recorded 352.5 MiB VmSwap at boot)."
       },
       "solved": 10,
       "tasks": 24,
@@ -7035,7 +7035,7 @@
           "min_p": 0.1,
           "reasoning_effort": "high"
         },
-        "notes": "Kindling AI official local 4x DGX Spark TP=4 run on tesserax 0.8.24 (kindlingai/glm-5.4-exlr8, DFlash2 block-8 speculative decoding, 393K FP8 KV cache, prefix caching, high effort, temperature=0.8, base config, k=3, 72 episodes, 0 api_error).",
+        "notes": "Kindling AI official local 4x DGX Spark TP=4 run on tesserax pre-0.8.24 (commit 26bf6f510, kindlingai/glm-5.4-exlr8, DFlash2 block-8 speculative decoding, 393K FP8 KV cache, prefix caching, high effort, temperature=0.8, base config, k=3, 72 episodes, 0 api_error; note: rank-0 host recorded 352.5 MiB VmSwap at boot).",
         "config": "base",
         "trust_tier_requested": "verified-local",
         "claimed": {
@@ -7084,7 +7084,7 @@
       "access": "api",
       "engine": null,
       "sampling": {
-        "temperature": 0.0,
+        "temperature": null,
         "reasoning_effort": "max",
         "thinking_budget": 32000
       },
@@ -7133,7 +7133,7 @@
             "budget_tokens": 32000
           }
         },
-        "notes": "Public replay-verified 24-task evaluation via Z.ai API on main (effort=max, thinking budget=32000, temperature=0.0, base config, k=3, 72 episodes, 0 api_error).",
+        "notes": "Public replay-verified 24-task evaluation via Z.ai API on main (effort=max, thinking budget=32000, temperature omitted on wire under extended thinking (server default), base config, k=3, 72 episodes, 0 api_error).",
         "config": "base",
         "trust_tier_requested": "verified-api",
         "claimed": {
