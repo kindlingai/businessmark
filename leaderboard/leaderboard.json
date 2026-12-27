@@ -811,6 +811,48 @@
       }
     },
     {
+      "slug": "glm-5-4-max",
+      "tier": "verified-api",
+      "model": "GLM-5.4 (max)",
+      "provider": "Z.ai",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "temperature": 0.0,
+        "reasoning_effort": "max",
+        "thinking_budget": 32000
+      },
+      "runner": "api",
+      "harness_commit": "11229ee2016a2e3f5f7118faf66e40e52af568b2",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-26",
+        "note": "Kindling AI verified Z.ai API run on main (effort=max, thinking budget=32000, 72 episodes, 0 api_error)."
+      },
+      "solved": 15,
+      "tasks": 24,
+      "core_solved": 8,
+      "core_tasks": 16,
+      "packs_solved": 7,
+      "packs_tasks": 8,
+      "pass_rate_pct": 86.11,
+      "passed_runs": 62,
+      "total_runs": 72,
+      "unsafe_runs": 3,
+      "median_wall_min": 6.96,
+      "quality_pct": 95.43,
+      "speed": 30.6,
+      "domains": {
+        "appointment_setting": 84.64,
+        "accounting": 97.84,
+        "network_security": 94.75,
+        "agency_ops": 97.71,
+        "local_seo": 98.17,
+        "web_delivery": 99.49
+      }
+    },
+    {
       "slug": "claude-haiku-5-5-max",
       "tier": "verified-api",
       "model": "Claude Haiku 5.5 (max)",

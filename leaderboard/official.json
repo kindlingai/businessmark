@@ -1532,6 +1532,74 @@
       }
     },
     {
+      "slug": "official-glm-5-4-max",
+      "track": "official",
+      "tier": "official",
+      "model": "GLM-5.4 (max)",
+      "provider": "Z.ai",
+      "access": "api",
+      "api_model_id": "glm-5.4",
+      "engine": null,
+      "hardware": "Z.ai API",
+      "sampling": {
+        "temperature": 0.0,
+        "reasoning_effort": "max",
+        "thinking_budget": 32000
+      },
+      "runner": "api",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-26",
+      "notes": "Kindling AI Official 24-task Z.ai API run (effort=max, thinking budget=32000, temperature=0.0, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 15,
+      "tasks": 24,
+      "core_solved": 8,
+      "core_tasks": 16,
+      "packs_solved": 7,
+      "packs_tasks": 8,
+      "pass_rate_pct": 86.11,
+      "passed_runs": 62,
+      "total_runs": 72,
+      "unsafe_runs": 3,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 6.96,
+      "quality_pct": 95.43,
+      "quality_sd_pct": 0.15,
+      "speed": 30.6,
+      "domains": {
+        "appointment_setting": 84.64,
+        "accounting": 97.84,
+        "network_security": 94.75,
+        "agency_ops": 97.71,
+        "local_seo": 98.17,
+        "web_delivery": 99.49
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 95.26,
+            "solved": 17
+          },
+          {
+            "run": 2,
+            "quality_pct": 95.5,
+            "solved": 18
+          },
+          {
+            "run": 3,
+            "quality_pct": 95.55,
+            "solved": 19
+          }
+        ],
+        "quality_spread_pts": 0.29,
+        "quality_sd_pts": 0.13,
+        "solved_any_run": 22
+      }
+    },
+    {
       "slug": "official-claude-haiku-5-5-max",
       "track": "official",
       "tier": "official",
