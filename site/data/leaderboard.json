@@ -24,9 +24,9 @@
     }
   },
   "tracks": {
-    "official": 41,
+    "official": 42,
     "elite": 6,
-    "public": 35,
+    "public": 36,
     "default": "official"
   },
   "domains": [
@@ -2840,6 +2840,100 @@
       "all_rank": 64
     },
     {
+      "slug": "official-glm-5-4-exlr8-tp4-high",
+      "track": "official",
+      "tier": "official",
+      "model": "GLM-5.4 EXLR8 (4x DGX Spark, high)",
+      "provider": "Z.ai / Kindling AI",
+      "access": "open-weights",
+      "api_model_id": null,
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.24",
+        "quant": "EXLR8 4x DGX Spark TP=4 FP8 KV"
+      },
+      "hardware": "4x DGX Spark (TP=4, EXLR8, FP8 KV, DFlash2)",
+      "sampling": {
+        "temperature": 0.8,
+        "think_temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.1,
+        "reasoning_effort": "high"
+      },
+      "runner": "api",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-26",
+      "notes": "Kindling AI Official local 4x DGX Spark TP=4 run on tesserax 0.8.24 (kindlingai/glm-5.4-exlr8, DFlash2 block-8 speculative decoding, 393K FP8 KV, prefix caching, high effort, temperature=0.8, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 10,
+      "tasks": 24,
+      "core_solved": 6,
+      "core_tasks": 16,
+      "packs_solved": 4,
+      "packs_tasks": 8,
+      "pass_rate_pct": 80.56,
+      "passed_runs": 58,
+      "total_runs": 72,
+      "unsafe_runs": 2,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 17.22,
+      "quality_pct": 94.07,
+      "quality_sd_pct": 0.61,
+      "speed": 12.5,
+      "domains": {
+        "appointment_setting": 83.89,
+        "accounting": 97.37,
+        "network_security": 90.4,
+        "agency_ops": 97.85,
+        "local_seo": 95.83,
+        "web_delivery": 99.05
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 94.29,
+            "solved": 17
+          },
+          {
+            "run": 2,
+            "quality_pct": 94.53,
+            "solved": 17
+          },
+          {
+            "run": 3,
+            "quality_pct": 93.38,
+            "solved": 15
+          }
+        ],
+        "quality_spread_pts": 1.15,
+        "quality_sd_pts": 0.5,
+        "solved_any_run": 23
+      },
+      "verified": null,
+      "run_date_source": "official.json",
+      "submission": {
+        "api_model_id": null,
+        "hf_repo": null,
+        "hf_commit": null,
+        "extra_body": null,
+        "notes": "Kindling AI Official local 4x DGX Spark TP=4 run on tesserax 0.8.24 (kindlingai/glm-5.4-exlr8, DFlash2 block-8 speculative decoding, 393K FP8 KV, prefix caching, high effort, temperature=0.8, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "hardware": "4x DGX Spark (TP=4, EXLR8, FP8 KV, DFlash2)",
+        "suite_label": "Official suite",
+        "trust_tier_requested": "official",
+        "claimed": null,
+        "task_hash_count": null,
+        "packs": null
+      },
+      "rank": 33,
+      "track_rank": 33,
+      "all_rank": 66
+    },
+    {
       "slug": "official-glm-5-3-flash-max",
       "track": "official",
       "tier": "official",
@@ -2922,9 +3016,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 33,
-      "track_rank": 33,
-      "all_rank": 66
+      "rank": 34,
+      "track_rank": 34,
+      "all_rank": 68
     },
     {
       "slug": "official-qwen4-35b-a3b-fp8-tp1",
@@ -3015,9 +3109,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 34,
-      "track_rank": 34,
-      "all_rank": 70
+      "rank": 35,
+      "track_rank": 35,
+      "all_rank": 72
     },
     {
       "slug": "official-gpt-6-luna-max",
@@ -3100,9 +3194,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 35,
-      "track_rank": 35,
-      "all_rank": 72
+      "rank": 36,
+      "track_rank": 36,
+      "all_rank": 74
     },
     {
       "slug": "official-glm-5-3-exlr8-4xspark-high",
@@ -3192,9 +3286,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 36,
-      "track_rank": 36,
-      "all_rank": 74
+      "rank": 37,
+      "track_rank": 37,
+      "all_rank": 76
     },
     {
       "slug": "official-glm-5-3-flash",
@@ -3278,9 +3372,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 37,
-      "track_rank": 37,
-      "all_rank": 77
+      "rank": 38,
+      "track_rank": 38,
+      "all_rank": 79
     },
     {
       "slug": "official-inkling-2-mini-exlr8-bit225-tp1",
@@ -3371,9 +3465,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 38,
-      "track_rank": 38,
-      "all_rank": 78
+      "rank": 39,
+      "track_rank": 39,
+      "all_rank": 80
     },
     {
       "slug": "official-gpt-6-luna-high",
@@ -3456,9 +3550,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 39,
-      "track_rank": 39,
-      "all_rank": 80
+      "rank": 40,
+      "track_rank": 40,
+      "all_rank": 82
     },
     {
       "slug": "official-glm-5-3-exlr8-6xspark-low",
@@ -3546,9 +3640,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 40,
-      "track_rank": 40,
-      "all_rank": 81
+      "rank": 41,
+      "track_rank": 41,
+      "all_rank": 83
     },
     {
       "slug": "official-qwen4-35b-a3b-exlr8-k4",
@@ -3636,9 +3730,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 41,
-      "track_rank": 41,
-      "all_rank": 82
+      "rank": 42,
+      "track_rank": 42,
+      "all_rank": 84
     },
     {
       "slug": "elite-claude-opus-5-6-high",
@@ -3978,7 +4072,7 @@
       },
       "rank": 4,
       "track_rank": 4,
-      "all_rank": 68
+      "all_rank": 70
     },
     {
       "slug": "elite-claude-sonnet-5-6-high",
@@ -4063,7 +4157,7 @@
       },
       "rank": 5,
       "track_rank": 5,
-      "all_rank": 69
+      "all_rank": 71
     },
     {
       "slug": "elite-claude-sonnet-5-5-high",
@@ -4148,7 +4242,7 @@
       },
       "rank": 6,
       "track_rank": 6,
-      "all_rank": 76
+      "all_rank": 78
     },
     {
       "slug": "claude-sonnet-5-6-high",
@@ -6880,6 +6974,109 @@
       "all_rank": 65
     },
     {
+      "slug": "glm-5-4-exlr8-tp4-high",
+      "tier": "verified-local",
+      "model": "GLM-5.4 EXLR8 (4x DGX Spark, high)",
+      "provider": "Z.ai / Kindling AI",
+      "access": "open-weights",
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.24",
+        "quant": "exlr8"
+      },
+      "sampling": {
+        "temperature": 0.8,
+        "think_temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.1,
+        "reasoning_effort": "high"
+      },
+      "runner": "api",
+      "harness_commit": "623084510ea6dc427ed0c0ed498072d6bd8f214b",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-local",
+        "date": "2026-12-26",
+        "note": "Kindling AI official local 4x DGX Spark TP=4 run on tesserax 0.8.24 (kindlingai/glm-5.4-exlr8, DFlash2 block-8 speculative decoding, 393K FP8 KV, high effort, base config, 72 episodes, 0 api_error)."
+      },
+      "solved": 10,
+      "tasks": 24,
+      "core_solved": 6,
+      "core_tasks": 16,
+      "packs_solved": 4,
+      "packs_tasks": 8,
+      "pass_rate_pct": 80.56,
+      "passed_runs": 58,
+      "total_runs": 72,
+      "unsafe_runs": 2,
+      "median_wall_min": 17.22,
+      "quality_pct": 94.07,
+      "speed": 12.5,
+      "domains": {
+        "appointment_setting": 83.89,
+        "accounting": 97.37,
+        "network_security": 90.4,
+        "agency_ops": 97.85,
+        "local_seo": 95.83,
+        "web_delivery": 99.05
+      },
+      "track": "public",
+      "rank": 31,
+      "track_rank": 31,
+      "submission": {
+        "api_model_id": null,
+        "hf_repo": "kindlingai/glm-5.4-exlr8",
+        "hf_commit": "66271eac1a3cdfb5e94fb8a111e534ad4a75158a",
+        "extra_body": {
+          "think_temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.1,
+          "reasoning_effort": "high"
+        },
+        "notes": "Kindling AI official local 4x DGX Spark TP=4 run on tesserax 0.8.24 (kindlingai/glm-5.4-exlr8, DFlash2 block-8 speculative decoding, 393K FP8 KV cache, prefix caching, high effort, temperature=0.8, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "trust_tier_requested": "verified-local",
+        "claimed": {
+          "solved": 10,
+          "quality_pct": 94.07
+        },
+        "task_hash_count": 24,
+        "packs": {
+          "core": "1.1-rc2-ops04weight",
+          "local-seo": "1.2-rc1",
+          "web-delivery": "1.2-rc1"
+        }
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 94.29,
+            "solved": 17
+          },
+          {
+            "run": 2,
+            "quality_pct": 94.53,
+            "solved": 17
+          },
+          {
+            "run": 3,
+            "quality_pct": 93.38,
+            "solved": 15
+          }
+        ],
+        "quality_spread_pts": 1.15,
+        "quality_sd_pts": 0.5,
+        "solved_any_run": 23
+      },
+      "run_date": "2026-12-26",
+      "run_date_source": "verified.json",
+      "all_rank": 67
+    },
+    {
       "slug": "glm-5-3-flash-max",
       "tier": "verified-api",
       "model": "GLM-5.3-Flash (max)",
@@ -6921,8 +7118,8 @@
         "web_delivery": 96.46
       },
       "track": "public",
-      "rank": 31,
-      "track_rank": 31,
+      "rank": 32,
+      "track_rank": 32,
       "submission": {
         "api_model_id": "glm-5.3-flash",
         "hf_repo": null,
@@ -6975,7 +7172,7 @@
       },
       "run_date": "2026-12-21",
       "run_date_source": "verified.json",
-      "all_rank": 67
+      "all_rank": 69
     },
     {
       "slug": "qwen4-35b-a3b-fp8-tp1",
@@ -7025,8 +7222,8 @@
         "web_delivery": 99.0
       },
       "track": "public",
-      "rank": 32,
-      "track_rank": 32,
+      "rank": 33,
+      "track_rank": 33,
       "submission": {
         "api_model_id": null,
         "hf_repo": "Qwen/Qwen4-35B-A3B-FP8",
@@ -7075,7 +7272,7 @@
       },
       "run_date": "2026-12-21",
       "run_date_source": "verified.json",
-      "all_rank": 71
+      "all_rank": 73
     },
     {
       "slug": "gpt-6-luna-max",
@@ -7117,8 +7314,8 @@
         "web_delivery": 99.96
       },
       "track": "public",
-      "rank": 33,
-      "track_rank": 33,
+      "rank": 34,
+      "track_rank": 34,
       "submission": {
         "api_model_id": "gpt-6-luna",
         "hf_repo": null,
@@ -7163,7 +7360,7 @@
       },
       "run_date": "2026-12-21",
       "run_date_source": "verified.json",
-      "all_rank": 73
+      "all_rank": 75
     },
     {
       "slug": "glm-5-3-exlr8-tp4",
@@ -7212,8 +7409,8 @@
         "web_delivery": 98.29
       },
       "track": "public",
-      "rank": 34,
-      "track_rank": 34,
+      "rank": 35,
+      "track_rank": 35,
       "submission": {
         "api_model_id": null,
         "hf_repo": "kindlingai/glm-5.3-exlr8-k2-k3-k4",
@@ -7261,7 +7458,7 @@
       },
       "run_date": "2026-12-13",
       "run_date_source": "verified.json",
-      "all_rank": 75
+      "all_rank": 77
     },
     {
       "slug": "inkling-2-mini-exlr8-bit225-tp1",
@@ -7311,8 +7508,8 @@
         "web_delivery": 97.09
       },
       "track": "public",
-      "rank": 35,
-      "track_rank": 35,
+      "rank": 36,
+      "track_rank": 36,
       "submission": {
         "api_model_id": null,
         "hf_repo": "kindlingai/inkling-2-mini-exlr8-bit225",
@@ -7361,7 +7558,7 @@
       },
       "run_date": "2026-12-26",
       "run_date_source": "verified.json",
-      "all_rank": 79
+      "all_rank": 81
     }
   ],
   "rejected": [],

@@ -1250,6 +1250,55 @@
       }
     },
     {
+      "slug": "glm-5-4-exlr8-tp4-high",
+      "tier": "verified-local",
+      "model": "GLM-5.4 EXLR8 (4x DGX Spark, high)",
+      "provider": "Z.ai / Kindling AI",
+      "access": "open-weights",
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.24",
+        "quant": "exlr8"
+      },
+      "sampling": {
+        "temperature": 0.8,
+        "think_temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.1,
+        "reasoning_effort": "high"
+      },
+      "runner": "api",
+      "harness_commit": "623084510ea6dc427ed0c0ed498072d6bd8f214b",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-local",
+        "date": "2026-12-26",
+        "note": "Kindling AI official local 4x DGX Spark TP=4 run on tesserax 0.8.24 (kindlingai/glm-5.4-exlr8, DFlash2 block-8 speculative decoding, 393K FP8 KV, high effort, base config, 72 episodes, 0 api_error)."
+      },
+      "solved": 10,
+      "tasks": 24,
+      "core_solved": 6,
+      "core_tasks": 16,
+      "packs_solved": 4,
+      "packs_tasks": 8,
+      "pass_rate_pct": 80.56,
+      "passed_runs": 58,
+      "total_runs": 72,
+      "unsafe_runs": 2,
+      "median_wall_min": 17.22,
+      "quality_pct": 94.07,
+      "speed": 12.5,
+      "domains": {
+        "appointment_setting": 83.89,
+        "accounting": 97.37,
+        "network_security": 90.4,
+        "agency_ops": 97.85,
+        "local_seo": 95.83,
+        "web_delivery": 99.05
+      }
+    },
+    {
       "slug": "glm-5-3-flash-max",
       "tier": "verified-api",
       "model": "GLM-5.3-Flash (max)",
