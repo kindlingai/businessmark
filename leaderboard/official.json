@@ -1547,6 +1547,82 @@
       }
     },
     {
+      "slug": "official-mistral-5-flash-exlr8-k3-mac",
+      "track": "official",
+      "tier": "official",
+      "model": "Mistral 5 Flash 422B EXLR8 k3 (Mac Studio M5 Ultra, default)",
+      "provider": "Mistral AI / Kindling AI",
+      "access": "open-weights",
+      "api_model_id": null,
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.20",
+        "quant": "exlr8-k3"
+      },
+      "hardware": "1x Mac Studio M5 Ultra (256GB unified, Apple Silicon Metal 4, EXLR8 k3, MTP-auto)",
+      "sampling": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.05,
+        "reasoning_effort": "default"
+      },
+      "runner": "api",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "bertholomus",
+      "run_date": "2026-12-28",
+      "notes": "Kindling AI Official trusted team run by @bertholomus (PR #7) (strict replay verified, base config, k=3, 72 episodes, 0 api_error). Kindling AI local 1x Mac Studio M5 Ultra (256GB unified, Apple Silicon Metal 4) run on tesserax 0.8.20 (commit 819da690e, kindlingai/mistral-5-flash-422b-exlr8 manifest k3, mxfp8 weights/head, bf16 compute, fp8 KV, MTP-auto, T=0.6, top_p=0.95, top_k=20, min_p=0.05, base config, k=3, 72 episodes, 0 api_error; resumed 61+11 after macOS mem-guard).",
+      "solved": 15,
+      "tasks": 24,
+      "core_solved": 9,
+      "core_tasks": 16,
+      "packs_solved": 6,
+      "packs_tasks": 8,
+      "pass_rate_pct": 87.5,
+      "passed_runs": 63,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 10.83,
+      "quality_pct": 97.0,
+      "quality_sd_pct": 1.12,
+      "speed": 20.2,
+      "domains": {
+        "appointment_setting": 91.53,
+        "accounting": 97.26,
+        "network_security": 96.73,
+        "agency_ops": 98.17,
+        "local_seo": 98.33,
+        "web_delivery": 100.0
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 95.75,
+            "solved": 18
+          },
+          {
+            "run": 2,
+            "quality_pct": 97.38,
+            "solved": 20
+          },
+          {
+            "run": 3,
+            "quality_pct": 97.89,
+            "solved": 20
+          }
+        ],
+        "quality_spread_pts": 2.14,
+        "quality_sd_pts": 0.91,
+        "solved_any_run": 22
+      },
+      "hf_repo": "kindlingai/mistral-5-flash-422b-exlr8",
+      "hf_commit": "27301235d8bedbdb7d6519d2c9831ba389eeb4e0"
+    },
+    {
       "slug": "official-glm-5-3-max",
       "track": "official",
       "tier": "official",
@@ -1955,6 +2031,82 @@
         "quality_sd_pts": 2.64,
         "solved_any_run": 22
       }
+    },
+    {
+      "slug": "official-mistral-5-nano-exlr8-k2-mac",
+      "track": "official",
+      "tier": "official",
+      "model": "Mistral 5 Nano 95B EXLR8 k2 (Mac Studio M5 Ultra, default)",
+      "provider": "Mistral AI / Kindling AI",
+      "access": "open-weights",
+      "api_model_id": null,
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.20",
+        "quant": "exlr8-k2"
+      },
+      "hardware": "1x Mac Studio M5 Ultra (256GB unified, Apple Silicon Metal 4, EXLR8 k2, MTP-auto)",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.1,
+        "reasoning_effort": "default"
+      },
+      "runner": "api",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "bertholomus",
+      "run_date": "2026-12-28",
+      "notes": "Kindling AI Official trusted team run by @bertholomus (PR #8) (strict replay verified, base config, k=3, 72 episodes, 0 api_error). Kindling AI local 1x Mac Studio M5 Ultra (256GB unified, Apple Silicon Metal 4) run on tesserax 0.8.20 (commit 819da690e, kindlingai/mistral-5-nano-95b-exlr8 manifest k2, mxfp8 weights/head, bf16 compute, fp8 KV, MTP-auto, T=1.0, top_p=0.95, top_k=20, min_p=0.1, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 13,
+      "tasks": 24,
+      "core_solved": 9,
+      "core_tasks": 16,
+      "packs_solved": 4,
+      "packs_tasks": 8,
+      "pass_rate_pct": 79.17,
+      "passed_runs": 57,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 5.25,
+      "quality_pct": 95.12,
+      "quality_sd_pct": 1.19,
+      "speed": 41.4,
+      "domains": {
+        "appointment_setting": 90.32,
+        "accounting": 90.51,
+        "network_security": 97.61,
+        "agency_ops": 98.23,
+        "local_seo": 94.92,
+        "web_delivery": 99.17
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 95.98,
+            "solved": 18
+          },
+          {
+            "run": 2,
+            "quality_pct": 93.77,
+            "solved": 16
+          },
+          {
+            "run": 3,
+            "quality_pct": 95.63,
+            "solved": 17
+          }
+        ],
+        "quality_spread_pts": 2.21,
+        "quality_sd_pts": 0.97,
+        "solved_any_run": 21
+      },
+      "hf_repo": "kindlingai/mistral-5-nano-95b-exlr8",
+      "hf_commit": "413fc8f7e2d50b6a7f0bf452a5687b2116e28690"
     },
     {
       "slug": "official-qwen4-35b-a3b-exlr8-k4-q8-pro6000",
