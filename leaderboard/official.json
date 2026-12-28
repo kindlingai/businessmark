@@ -1061,6 +1061,82 @@
       }
     },
     {
+      "slug": "official-hy4-1-flash-exlr8-bit350-pro6000",
+      "track": "official",
+      "tier": "official",
+      "model": "Hy4.1-Flash EXLR8 bit350 (1x RTX PRO 6000, high)",
+      "provider": "Tencent / Kindling AI",
+      "access": "open-weights",
+      "api_model_id": null,
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.25+ (8538ed292)",
+        "quant": "exlr8-bit350"
+      },
+      "hardware": "1x RTX PRO 6000 Blackwell (TP=1, EXLR8 bit350, int4 KV, MTP-7)",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "reasoning_effort": "high"
+      },
+      "runner": "api",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "bertholomus",
+      "run_date": "2026-12-28",
+      "notes": "Kindling AI Official trusted team run by @bertholomus (PR #4) (strict replay verified, base config, k=3, 72 episodes, 0 api_error). Kindling AI local 1x RTX PRO 6000 Blackwell TP=1 run on tesserax (commit 8538ed292, kindlingai/hy4.1-flash-exlr8 manifest bit350, int4 KV cache 3M tokens, MTP-7 speculative decoding, prefix caching, high effort, temperature=0.7, top_p=0.95, top_k=20, min_p=0.0, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 19,
+      "tasks": 24,
+      "core_solved": 13,
+      "core_tasks": 16,
+      "packs_solved": 6,
+      "packs_tasks": 8,
+      "pass_rate_pct": 94.44,
+      "passed_runs": 68,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 7.15,
+      "quality_pct": 98.7,
+      "quality_sd_pct": 0.64,
+      "speed": 33.6,
+      "domains": {
+        "appointment_setting": 96.26,
+        "accounting": 98.3,
+        "network_security": 99.31,
+        "agency_ops": 100.0,
+        "local_seo": 99.17,
+        "web_delivery": 99.17
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 98.53,
+            "solved": 22
+          },
+          {
+            "run": 2,
+            "quality_pct": 98.16,
+            "solved": 21
+          },
+          {
+            "run": 3,
+            "quality_pct": 99.41,
+            "solved": 23
+          }
+        ],
+        "quality_spread_pts": 1.25,
+        "quality_sd_pts": 0.52,
+        "solved_any_run": 24
+      },
+      "hf_repo": "kindlingai/hy4.1-flash-exlr8",
+      "hf_commit": "f4ff97a79f6b06836e47e764fc57e565c5f674bd"
+    },
+    {
       "slug": "official-deepseek-v4-1-flash-1214",
       "track": "official",
       "tier": "official",
@@ -1394,6 +1470,80 @@
         "quality_spread_pts": 2.85,
         "quality_sd_pts": 1.31,
         "solved_any_run": 21
+      }
+    },
+    {
+      "slug": "official-muse-glimmer-1-5-30b-exlr8-k4-tp1",
+      "track": "official",
+      "tier": "official",
+      "model": "Muse Glimmer 1.5 30B EXLR8 K4 (1x DGX Spark, default)",
+      "provider": "Muse / Kindling AI",
+      "access": "open-weights",
+      "api_model_id": null,
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.25",
+        "quant": "EXLR8 K4 1x DGX Spark TP=1"
+      },
+      "hardware": "1x DGX Spark (TP=1, EXLR8 K4, DFlash2)",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.05,
+        "reasoning_effort": "default"
+      },
+      "runner": "api",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-28",
+      "notes": "Kindling AI Official local 1x DGX Spark TP=1 run on tesserax 0.8.25 (kindlingai/muse-glimmer-1.5-30b-exlr8 manifest k4, INT4 DFlash-2 speculative decoding, 1M BF16 KV cache, prefix caching, temperature=1.0, top_p=0.95, top_k=20, min_p=0.05, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 15,
+      "tasks": 24,
+      "core_solved": 10,
+      "core_tasks": 16,
+      "packs_solved": 5,
+      "packs_tasks": 8,
+      "pass_rate_pct": 90.28,
+      "passed_runs": 65,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 6.72,
+      "quality_pct": 97.7,
+      "quality_sd_pct": 0.89,
+      "speed": 35.5,
+      "domains": {
+        "appointment_setting": 92.62,
+        "accounting": 97.45,
+        "network_security": 99.06,
+        "agency_ops": 99.59,
+        "local_seo": 98.33,
+        "web_delivery": 99.17
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 97.81,
+            "solved": 20
+          },
+          {
+            "run": 2,
+            "quality_pct": 96.76,
+            "solved": 21
+          },
+          {
+            "run": 3,
+            "quality_pct": 98.54,
+            "solved": 20
+          }
+        ],
+        "quality_spread_pts": 1.78,
+        "quality_sd_pts": 0.73,
+        "solved_any_run": 24
       }
     },
     {
@@ -1805,6 +1955,82 @@
         "quality_sd_pts": 2.64,
         "solved_any_run": 22
       }
+    },
+    {
+      "slug": "official-qwen4-35b-a3b-exlr8-k4-q8-pro6000",
+      "track": "official",
+      "tier": "official",
+      "model": "Qwen4-35B-A3B EXLR8 K4-Q8 (1x RTX PRO 6000, default)",
+      "provider": "Qwen / Kindling AI",
+      "access": "open-weights",
+      "api_model_id": null,
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.25",
+        "quant": "exlr8-k4-q8"
+      },
+      "hardware": "1x RTX PRO 6000 Blackwell (TP=1, EXLR8 K4-Q8, DFlash2)",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.15,
+        "reasoning_effort": "default"
+      },
+      "runner": "api",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "bertholomus",
+      "run_date": "2026-12-28",
+      "notes": "Kindling AI Official trusted team run by @bertholomus (PR #5) (strict replay verified, base config, k=3, 72 episodes, 0 api_error). Kindling AI local 1x RTX PRO 6000 Blackwell TP=1 run on tesserax 0.8.25 (commit 5268c9824, kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4 manifest k4 (variant k4-q8), native Q8_0 dense/head, BF16 PLE, DFlash2 speculative decoding, prefix caching, temperature=1.0, top_p=0.95, top_k=20, min_p=0.15, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 12,
+      "tasks": 24,
+      "core_solved": 6,
+      "core_tasks": 16,
+      "packs_solved": 6,
+      "packs_tasks": 8,
+      "pass_rate_pct": 86.11,
+      "passed_runs": 62,
+      "total_runs": 72,
+      "unsafe_runs": 1,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 1.31,
+      "quality_pct": 94.49,
+      "quality_sd_pct": 0.4,
+      "speed": 189.6,
+      "domains": {
+        "appointment_setting": 88.61,
+        "accounting": 91.68,
+        "network_security": 96.24,
+        "agency_ops": 94.02,
+        "local_seo": 96.39,
+        "web_delivery": 100.0
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 94.31,
+            "solved": 16
+          },
+          {
+            "run": 2,
+            "quality_pct": 94.2,
+            "solved": 16
+          },
+          {
+            "run": 3,
+            "quality_pct": 94.95,
+            "solved": 14
+          }
+        ],
+        "quality_spread_pts": 0.75,
+        "quality_sd_pts": 0.33,
+        "solved_any_run": 18
+      },
+      "hf_repo": "kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4",
+      "hf_commit": "05f3b69a6f4b5f8b6a36c4aa1f6a45463507e9ac"
     },
     {
       "slug": "official-claude-haiku-5-5",
@@ -2241,6 +2467,82 @@
         "quality_sd_pts": 0.5,
         "solved_any_run": 23
       }
+    },
+    {
+      "slug": "official-qwen4-35b-a3b-exlr8-v3-48g-mac",
+      "track": "official",
+      "tier": "official",
+      "model": "Qwen4-35B-A3B EXLR8 v3-48g (Mac Studio M5 Ultra, default)",
+      "provider": "Qwen / Kindling AI",
+      "access": "open-weights",
+      "api_model_id": null,
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.25",
+        "quant": "exlr8-v3-48g"
+      },
+      "hardware": "1x Mac Studio M5 Ultra (Apple Silicon Metal 4, EXLR8 v3-48g, DFlash2)",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.1,
+        "reasoning_effort": "default"
+      },
+      "runner": "api",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "bertholomus",
+      "run_date": "2026-12-28",
+      "notes": "Kindling AI Official trusted team run by @bertholomus (PR #6) (strict replay verified, base config, k=3, 72 episodes, 0 api_error). Kindling AI local 1x Mac Studio M5 Ultra (Apple Silicon Metal 4) run on tesserax 0.8.25 (commit 5268c9824, kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4 manifest v3-48g, DFlash2 speculative decoding, prefix caching, temperature=0.7, top_p=0.95, top_k=20, min_p=0.1, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 10,
+      "tasks": 24,
+      "core_solved": 6,
+      "core_tasks": 16,
+      "packs_solved": 4,
+      "packs_tasks": 8,
+      "pass_rate_pct": 76.39,
+      "passed_runs": 55,
+      "total_runs": 72,
+      "unsafe_runs": 3,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 5.61,
+      "quality_pct": 92.63,
+      "quality_sd_pct": 3.54,
+      "speed": 46.2,
+      "domains": {
+        "appointment_setting": 81.08,
+        "accounting": 94.71,
+        "network_security": 88.15,
+        "agency_ops": 96.24,
+        "local_seo": 97.26,
+        "web_delivery": 98.33
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 94.56,
+            "solved": 17
+          },
+          {
+            "run": 2,
+            "quality_pct": 88.54,
+            "solved": 13
+          },
+          {
+            "run": 3,
+            "quality_pct": 94.79,
+            "solved": 19
+          }
+        ],
+        "quality_spread_pts": 6.25,
+        "quality_sd_pts": 2.89,
+        "solved_any_run": 21
+      },
+      "hf_repo": "kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4",
+      "hf_commit": "05f3b69a6f4b5f8b6a36c4aa1f6a45463507e9ac"
     },
     {
       "slug": "official-qwen4-35b-a3b-exlr8-v3-48g-tp1",

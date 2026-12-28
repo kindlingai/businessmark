@@ -184,6 +184,21 @@
       "tier": "verified-local",
       "date": "2026-12-28",
       "note": "Kindling AI official local 1x DGX Spark TP=1 run on tesserax 0.8.25 (kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4 manifest v3-48g, DFlash2 block-8 speculative decoding, FP8 KV, base config, 72 episodes, 0 api_error)."
+    },
+    "hy4-1-flash-exlr8-bit350-pro6000": {
+      "tier": "verified-local",
+      "date": "2026-12-28",
+      "note": "Kindling AI Official trusted team run by @bertholomus (PR #4) (strict replay verified, base config, 72 episodes, 0 api_error; promoted under S87)."
+    },
+    "qwen4-35b-a3b-exlr8-k4-q8-pro6000": {
+      "tier": "verified-local",
+      "date": "2026-12-28",
+      "note": "Kindling AI Official trusted team run by @bertholomus (PR #5) (strict replay verified, base config, 72 episodes, 0 api_error; promoted under S87)."
+    },
+    "qwen4-35b-a3b-exlr8-v3-48g-mac": {
+      "tier": "verified-local",
+      "date": "2026-12-28",
+      "note": "Kindling AI Official trusted team run by @bertholomus (PR #6) (strict replay verified, base config, 72 episodes, 0 api_error; promoted under S87)."
     }
   }
 }

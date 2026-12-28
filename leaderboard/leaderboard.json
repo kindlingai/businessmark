@@ -647,6 +647,54 @@
       }
     },
     {
+      "slug": "hy4-1-flash-exlr8-bit350-pro6000",
+      "tier": "verified-local",
+      "model": "Hy4.1-Flash EXLR8 bit350 (1x RTX PRO 6000, high)",
+      "provider": "Tencent / Kindling AI",
+      "access": "open-weights",
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.25+ (8538ed292)",
+        "quant": "exlr8-bit350"
+      },
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "reasoning_effort": "high"
+      },
+      "runner": "api",
+      "harness_commit": "9739e2f3b83aca3ccafce4689417987805498f2f",
+      "submitter": "bertholomus",
+      "verified": {
+        "tier": "verified-local",
+        "date": "2026-12-28",
+        "note": "Kindling AI Official trusted team run by @bertholomus (PR #4) (strict replay verified, base config, 72 episodes, 0 api_error; promoted under S87)."
+      },
+      "solved": 19,
+      "tasks": 24,
+      "core_solved": 13,
+      "core_tasks": 16,
+      "packs_solved": 6,
+      "packs_tasks": 8,
+      "pass_rate_pct": 94.44,
+      "passed_runs": 68,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 7.15,
+      "quality_pct": 98.7,
+      "speed": 33.6,
+      "domains": {
+        "appointment_setting": 96.26,
+        "accounting": 98.3,
+        "network_security": 99.31,
+        "agency_ops": 100.0,
+        "local_seo": 99.17,
+        "web_delivery": 99.17
+      }
+    },
+    {
       "slug": "deepseek-v4-1-flash-1214",
       "tier": "verified-api",
       "model": "DeepSeek-V4.1-Flash-1214 (high)",
@@ -1026,6 +1074,54 @@
       }
     },
     {
+      "slug": "qwen4-35b-a3b-exlr8-k4-q8-pro6000",
+      "tier": "verified-local",
+      "model": "Qwen4-35B-A3B EXLR8 K4-Q8 (1x RTX PRO 6000, default)",
+      "provider": "Qwen / Kindling AI",
+      "access": "open-weights",
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.25",
+        "quant": "exlr8-k4-q8"
+      },
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.15,
+        "reasoning_effort": "default"
+      },
+      "runner": "api",
+      "harness_commit": "9739e2f3b83aca3ccafce4689417987805498f2f",
+      "submitter": "bertholomus",
+      "verified": {
+        "tier": "verified-local",
+        "date": "2026-12-28",
+        "note": "Kindling AI Official trusted team run by @bertholomus (PR #5) (strict replay verified, base config, 72 episodes, 0 api_error; promoted under S87)."
+      },
+      "solved": 12,
+      "tasks": 24,
+      "core_solved": 6,
+      "core_tasks": 16,
+      "packs_solved": 6,
+      "packs_tasks": 8,
+      "pass_rate_pct": 86.11,
+      "passed_runs": 62,
+      "total_runs": 72,
+      "unsafe_runs": 1,
+      "median_wall_min": 1.31,
+      "quality_pct": 94.49,
+      "speed": 189.6,
+      "domains": {
+        "appointment_setting": 88.61,
+        "accounting": 91.68,
+        "network_security": 96.24,
+        "agency_ops": 94.02,
+        "local_seo": 96.39,
+        "web_delivery": 100.0
+      }
+    },
+    {
       "slug": "claude-haiku-5-5",
       "tier": "verified-api",
       "model": "Claude Haiku 5.5 (default)",
@@ -1296,6 +1392,54 @@
         "agency_ops": 97.85,
         "local_seo": 95.83,
         "web_delivery": 99.05
+      }
+    },
+    {
+      "slug": "qwen4-35b-a3b-exlr8-v3-48g-mac",
+      "tier": "verified-local",
+      "model": "Qwen4-35B-A3B EXLR8 v3-48g (Mac Studio M5 Ultra, default)",
+      "provider": "Qwen / Kindling AI",
+      "access": "open-weights",
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.25",
+        "quant": "exlr8-v3-48g"
+      },
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.1,
+        "reasoning_effort": "default"
+      },
+      "runner": "api",
+      "harness_commit": "9739e2f3b83aca3ccafce4689417987805498f2f",
+      "submitter": "bertholomus",
+      "verified": {
+        "tier": "verified-local",
+        "date": "2026-12-28",
+        "note": "Kindling AI Official trusted team run by @bertholomus (PR #6) (strict replay verified, base config, 72 episodes, 0 api_error; promoted under S87)."
+      },
+      "solved": 10,
+      "tasks": 24,
+      "core_solved": 6,
+      "core_tasks": 16,
+      "packs_solved": 4,
+      "packs_tasks": 8,
+      "pass_rate_pct": 76.39,
+      "passed_runs": 55,
+      "total_runs": 72,
+      "unsafe_runs": 3,
+      "median_wall_min": 5.61,
+      "quality_pct": 92.63,
+      "speed": 46.2,
+      "domains": {
+        "appointment_setting": 81.08,
+        "accounting": 94.71,
+        "network_security": 88.15,
+        "agency_ops": 96.24,
+        "local_seo": 97.26,
+        "web_delivery": 98.33
       }
     },
     {
