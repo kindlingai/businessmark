@@ -29,7 +29,7 @@
     "github": "bertholomus"
   },
   "trust_tier_requested": "verified-local",
-  "notes": "Kindling AI local 1x RTX PRO 6000 Blackwell TP=1 run on tesserax 0.8.25 (commit 5268c9824, kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4 manifest k4-q8, native Q8_0 dense/head, BF16 PLE, DFlash2 speculative decoding, prefix caching, temperature=1.0, top_p=0.95, top_k=20, min_p=0.15, base config, k=3, 72 episodes, 0 api_error).",
+  "notes": "Kindling AI local 1x RTX PRO 6000 Blackwell TP=1 run on tesserax 0.8.25 (commit 5268c9824, kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4 manifest k4 (variant k4-q8), native Q8_0 dense/head, BF16 PLE, DFlash2 speculative decoding, prefix caching, temperature=1.0, top_p=0.95, top_k=20, min_p=0.15, base config, k=3, 72 episodes, 0 api_error).",
   "schema_version": 1,
   "credit": "Chuck - AdaptAISystems - KindlingAI",
   "slug": "qwen4-35b-a3b-exlr8-k4-q8-pro6000",
