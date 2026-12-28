@@ -13,6 +13,8 @@ on:
     paths:
       - "leaderboard/leaderboard.json"
       - "leaderboard/verified.json"
+      - "leaderboard/official.json"
+      - "leaderboard/elite.json"
       - "tools/build_site.py"
       - "assets/**"
       - "site/**"

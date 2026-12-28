@@ -10,6 +10,8 @@ on:
     paths:
       - "leaderboard/submissions/**"
       - "leaderboard/verified.json"
+      - "leaderboard/official.json"
+      - "leaderboard/elite.json"
       - "packs/**"
       - "harness/**"
       - "tools/leaderboard.py"
