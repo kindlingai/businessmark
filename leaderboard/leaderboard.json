@@ -776,6 +776,54 @@
       }
     },
     {
+      "slug": "muse-glimmer-1-5-30b-exlr8-k4-tp1",
+      "tier": "verified-local",
+      "model": "Muse Glimmer 1.5 30B EXLR8 K4 (1x DGX Spark, default)",
+      "provider": "Muse / Kindling AI",
+      "access": "open-weights",
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.25",
+        "quant": "exlr8-k4"
+      },
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.05,
+        "reasoning_effort": "default"
+      },
+      "runner": "api",
+      "harness_commit": "c28163b79c11138060c49e2d60dc94f20f68f686",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-local",
+        "date": "2026-12-28",
+        "note": "Kindling AI official local 1x DGX Spark TP=1 run on tesserax 0.8.25 (kindlingai/muse-glimmer-1.5-30b-exlr8 manifest k4, INT4 DFlash-2 speculative decoding, 1M BF16 KV cache, base config, 72 episodes, 0 api_error)."
+      },
+      "solved": 15,
+      "tasks": 24,
+      "core_solved": 10,
+      "core_tasks": 16,
+      "packs_solved": 5,
+      "packs_tasks": 8,
+      "pass_rate_pct": 90.28,
+      "passed_runs": 65,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 6.72,
+      "quality_pct": 97.7,
+      "speed": 35.5,
+      "domains": {
+        "appointment_setting": 92.62,
+        "accounting": 97.45,
+        "network_security": 99.06,
+        "agency_ops": 99.59,
+        "local_seo": 98.33,
+        "web_delivery": 99.17
+      }
+    },
+    {
       "slug": "glm-5-3-max",
       "tier": "verified-api",
       "model": "GLM-5.3 (max)",

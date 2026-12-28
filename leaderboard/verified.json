@@ -199,6 +199,11 @@
       "tier": "verified-local",
       "date": "2026-12-28",
       "note": "Kindling AI Official trusted team run by @bertholomus (PR #6) (strict replay verified, base config, 72 episodes, 0 api_error; promoted under S87)."
+    },
+    "muse-glimmer-1-5-30b-exlr8-k4-tp1": {
+      "tier": "verified-local",
+      "date": "2026-12-28",
+      "note": "Kindling AI official local 1x DGX Spark TP=1 run on tesserax 0.8.25 (kindlingai/muse-glimmer-1.5-30b-exlr8 manifest k4, INT4 DFlash-2 speculative decoding, 1M BF16 KV cache, base config, 72 episodes, 0 api_error)."
     }
   }
 }
