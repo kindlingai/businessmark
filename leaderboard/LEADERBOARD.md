@@ -51,13 +51,12 @@ Every row was replayed through main's sandbox and grader; claimed scores are nev
 | 39 | GLM-5.3-Flash (max) <br><sub>Z.ai</sub> | Verified API | 10/24 | 6/16 | 4/8 | 91.29% | @kindlingai |
 | 40 | Qwen4-35B-A3B FP8 (1x DGX Spark, default) <br><sub>Qwen / Kindling AI, tesserax fp8</sub> | Verified Local | 9/24 | 4/16 | 5/8 | 94.08% | @kindlingai |
 | 41 | GPT-6-Luna (max) <br><sub>OpenAI</sub> | Verified API | 9/24 | 4/16 | 5/8 | 93.83% | @kindlingai |
-| 42 | GLM-5.3 EXLR8 (4x Spark TP=4, high) <br><sub>Z.ai / Kindling AI, tesserax exlr8</sub> | Verified Local | 9/24 | 5/16 | 4/8 | 92.72% | @kindlingai |
-| 43 | Inkling-2-Mini EXLR8 bit225 (1x DGX Spark, default) <br><sub>Kindling AI, tesserax exlr8-bit225</sub> | Verified Local | 7/24 | 2/16 | 5/8 | 83.95% | @kindlingai |
+| 42 | GLM-5.3-Flash EXLR8 K4 (2x RTX PRO 6000, max) <br><sub>Z.ai / Kindling AI, tesserax exlr8-k4</sub> | Verified Local | 9/24 | 6/16 | 3/8 | 93.34% | @bertholomus |
+| 43 | GLM-5.3 EXLR8 (4x Spark TP=4, high) <br><sub>Z.ai / Kindling AI, tesserax exlr8</sub> | Verified Local | 9/24 | 5/16 | 4/8 | 92.72% | @kindlingai |
+| 44 | Inkling-2-Mini EXLR8 bit225 (1x DGX Spark, default) <br><sub>Kindling AI, tesserax exlr8-bit225</sub> | Verified Local | 7/24 | 2/16 | 5/8 | 83.95% | @kindlingai |
 
 ## Community
 
 Community rows are regraded from public transcripts. Replay proves the transcripts are consistent and score as claimed; it cannot prove which model wrote them.
 
-| # | Model | Tier | Solved | Core | Packs | Quality | Run by |
-|---|---|---|---|---|---|---|---|
-| 1 | GLM-5.3-Flash EXLR8 K4 (2x RTX PRO 6000, max) <br><sub>Z.ai / Kindling AI, tesserax exlr8-k4</sub> | Community | 9/24 | 6/16 | 3/8 | 93.34% | @bertholomus |
+_None yet._

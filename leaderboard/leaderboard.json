@@ -1766,6 +1766,54 @@
       }
     },
     {
+      "slug": "glm-5-3-flash-exlr8-k4-pro6000-2x",
+      "tier": "verified-local",
+      "model": "GLM-5.3-Flash EXLR8 K4 (2x RTX PRO 6000, max)",
+      "provider": "Z.ai / Kindling AI",
+      "access": "open-weights",
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.25+ (d4f88fdc2)",
+        "quant": "exlr8-k4"
+      },
+      "sampling": {
+        "temperature": 0.8,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.1,
+        "reasoning_effort": "max"
+      },
+      "runner": "api",
+      "harness_commit": "a3f8583e917de4dbfc500376b1a17705fd86c283",
+      "submitter": "bertholomus",
+      "verified": {
+        "tier": "verified-local",
+        "date": "2026-12-28",
+        "note": "Kindling AI Official trusted team run by @bertholomus (PR #9) (strict replay verified, base config, 72 episodes, 0 api_error; promoted under S87)."
+      },
+      "solved": 9,
+      "tasks": 24,
+      "core_solved": 6,
+      "core_tasks": 16,
+      "packs_solved": 3,
+      "packs_tasks": 8,
+      "pass_rate_pct": 73.61,
+      "passed_runs": 53,
+      "total_runs": 72,
+      "unsafe_runs": 1,
+      "median_wall_min": 4.89,
+      "quality_pct": 93.34,
+      "speed": 49.7,
+      "domains": {
+        "appointment_setting": 85.82,
+        "accounting": 96.69,
+        "network_security": 89.87,
+        "agency_ops": 93.73,
+        "local_seo": 97.34,
+        "web_delivery": 96.57
+      }
+    },
+    {
       "slug": "glm-5-3-exlr8-tp4",
       "tier": "verified-local",
       "model": "GLM-5.3 EXLR8 (4x Spark TP=4, high)",
@@ -1858,50 +1906,6 @@
         "agency_ops": 82.94,
         "local_seo": 96.08,
         "web_delivery": 97.09
-      }
-    },
-    {
-      "slug": "glm-5-3-flash-exlr8-k4-pro6000-2x",
-      "tier": "community",
-      "model": "GLM-5.3-Flash EXLR8 K4 (2x RTX PRO 6000, max)",
-      "provider": "Z.ai / Kindling AI",
-      "access": "open-weights",
-      "engine": {
-        "name": "tesserax",
-        "version": "0.8.25+ (d4f88fdc2)",
-        "quant": "exlr8-k4"
-      },
-      "sampling": {
-        "temperature": 0.8,
-        "top_p": 0.95,
-        "top_k": 20,
-        "min_p": 0.1,
-        "reasoning_effort": "max"
-      },
-      "runner": "api",
-      "harness_commit": "a3f8583e917de4dbfc500376b1a17705fd86c283",
-      "submitter": "bertholomus",
-      "verified": null,
-      "solved": 9,
-      "tasks": 24,
-      "core_solved": 6,
-      "core_tasks": 16,
-      "packs_solved": 3,
-      "packs_tasks": 8,
-      "pass_rate_pct": 73.61,
-      "passed_runs": 53,
-      "total_runs": 72,
-      "unsafe_runs": 1,
-      "median_wall_min": 4.89,
-      "quality_pct": 93.34,
-      "speed": 49.7,
-      "domains": {
-        "appointment_setting": 85.82,
-        "accounting": 96.69,
-        "network_security": 89.87,
-        "agency_ops": 93.73,
-        "local_seo": 97.34,
-        "web_delivery": 96.57
       }
     }
   ],

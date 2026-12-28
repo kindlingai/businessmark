@@ -24,7 +24,7 @@
     }
   },
   "tracks": {
-    "official": 49,
+    "official": 50,
     "elite": 6,
     "public": 44,
     "default": "official"
@@ -3861,6 +3861,101 @@
       "all_rank": 88
     },
     {
+      "slug": "official-glm-5-3-flash-exlr8-k4-pro6000-2x",
+      "track": "official",
+      "tier": "official",
+      "model": "GLM-5.3-Flash EXLR8 K4 (2x RTX PRO 6000, max)",
+      "provider": "Z.ai / Kindling AI",
+      "access": "open-weights",
+      "api_model_id": null,
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.25+ (d4f88fdc2)",
+        "quant": "exlr8-k4"
+      },
+      "hardware": "2x RTX PRO 6000 Blackwell (TP=2 P2P, EXLR8 K4, FP8 KV, KFly)",
+      "sampling": {
+        "temperature": 0.8,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.1,
+        "reasoning_effort": "max"
+      },
+      "runner": "api",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "bertholomus",
+      "run_date": "2026-12-28",
+      "notes": "Kindling AI Official trusted team run by @bertholomus (PR #9) (strict replay verified, base config, k=3, 72 episodes, 0 api_error). Kindling AI local 2x RTX PRO 6000 Blackwell TP=2 P2P run on tesserax (commit d4f88fdc2, kindlingai/glm-5.3-flash-exlr8-k2-k3-k4 manifest k4 + KFly drafter kindlingai/glm-5.3-flash-kfly@69b8caef, FP8 KV cache 1.44M tokens, prefix caching, max reasoning effort with --preserve-reasoning, temperature=0.8, top_p=0.95, top_k=20, min_p=0.1, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 9,
+      "tasks": 24,
+      "core_solved": 6,
+      "core_tasks": 16,
+      "packs_solved": 3,
+      "packs_tasks": 8,
+      "pass_rate_pct": 73.61,
+      "passed_runs": 53,
+      "total_runs": 72,
+      "unsafe_runs": 1,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 4.89,
+      "quality_pct": 93.34,
+      "quality_sd_pct": 1.54,
+      "speed": 49.7,
+      "domains": {
+        "appointment_setting": 85.82,
+        "accounting": 96.69,
+        "network_security": 89.87,
+        "agency_ops": 93.73,
+        "local_seo": 97.34,
+        "web_delivery": 96.57
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 94.18,
+            "solved": 15
+          },
+          {
+            "run": 2,
+            "quality_pct": 94.26,
+            "solved": 17
+          },
+          {
+            "run": 3,
+            "quality_pct": 91.56,
+            "solved": 14
+          }
+        ],
+        "quality_spread_pts": 2.7,
+        "quality_sd_pts": 1.25,
+        "solved_any_run": 20
+      },
+      "hf_repo": "kindlingai/glm-5.3-flash-exlr8-k2-k3-k4",
+      "hf_commit": "b8475710725350d987eb7818d9490fab96114490",
+      "verified": null,
+      "run_date_source": "official.json",
+      "submission": {
+        "api_model_id": null,
+        "hf_repo": "kindlingai/glm-5.3-flash-exlr8-k2-k3-k4",
+        "hf_commit": "b8475710725350d987eb7818d9490fab96114490",
+        "extra_body": null,
+        "notes": "Kindling AI Official trusted team run by @bertholomus (PR #9) (strict replay verified, base config, k=3, 72 episodes, 0 api_error). Kindling AI local 2x RTX PRO 6000 Blackwell TP=2 P2P run on tesserax (commit d4f88fdc2, kindlingai/glm-5.3-flash-exlr8-k2-k3-k4 manifest k4 + KFly drafter kindlingai/glm-5.3-flash-kfly@69b8caef, FP8 KV cache 1.44M tokens, prefix caching, max reasoning effort with --preserve-reasoning, temperature=0.8, top_p=0.95, top_k=20, min_p=0.1, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "hardware": "2x RTX PRO 6000 Blackwell (TP=2 P2P, EXLR8 K4, FP8 KV, KFly)",
+        "suite_label": "Official suite",
+        "trust_tier_requested": "official",
+        "claimed": null,
+        "task_hash_count": null,
+        "packs": null
+      },
+      "rank": 44,
+      "track_rank": 44,
+      "all_rank": 90
+    },
+    {
       "slug": "official-glm-5-3-exlr8-4xspark-high",
       "track": "official",
       "tier": "official",
@@ -3948,9 +4043,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 44,
-      "track_rank": 44,
-      "all_rank": 91
+      "rank": 45,
+      "track_rank": 45,
+      "all_rank": 92
     },
     {
       "slug": "official-glm-5-3-flash",
@@ -4034,9 +4129,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 45,
-      "track_rank": 45,
-      "all_rank": 94
+      "rank": 46,
+      "track_rank": 46,
+      "all_rank": 95
     },
     {
       "slug": "official-inkling-2-mini-exlr8-bit225-tp1",
@@ -4127,9 +4222,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 46,
-      "track_rank": 46,
-      "all_rank": 95
+      "rank": 47,
+      "track_rank": 47,
+      "all_rank": 96
     },
     {
       "slug": "official-gpt-6-luna-high",
@@ -4212,9 +4307,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 47,
-      "track_rank": 47,
-      "all_rank": 97
+      "rank": 48,
+      "track_rank": 48,
+      "all_rank": 98
     },
     {
       "slug": "official-glm-5-3-exlr8-6xspark-low",
@@ -4302,9 +4397,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 48,
-      "track_rank": 48,
-      "all_rank": 98
+      "rank": 49,
+      "track_rank": 49,
+      "all_rank": 99
     },
     {
       "slug": "official-qwen4-35b-a3b-exlr8-k4",
@@ -4392,9 +4487,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 49,
-      "track_rank": 49,
-      "all_rank": 99
+      "rank": 50,
+      "track_rank": 50,
+      "all_rank": 100
     },
     {
       "slug": "elite-claude-opus-5-6-high",
@@ -4904,7 +4999,7 @@
       },
       "rank": 6,
       "track_rank": 6,
-      "all_rank": 93
+      "all_rank": 94
     },
     {
       "slug": "claude-sonnet-5-6-high",
@@ -8727,6 +8822,107 @@
       "all_rank": 89
     },
     {
+      "slug": "glm-5-3-flash-exlr8-k4-pro6000-2x",
+      "tier": "verified-local",
+      "model": "GLM-5.3-Flash EXLR8 K4 (2x RTX PRO 6000, max)",
+      "provider": "Z.ai / Kindling AI",
+      "access": "open-weights",
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.25+ (d4f88fdc2)",
+        "quant": "exlr8-k4"
+      },
+      "sampling": {
+        "temperature": 0.8,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.1,
+        "reasoning_effort": "max"
+      },
+      "runner": "api",
+      "harness_commit": "a3f8583e917de4dbfc500376b1a17705fd86c283",
+      "submitter": "bertholomus",
+      "verified": {
+        "tier": "verified-local",
+        "date": "2026-12-28",
+        "note": "Kindling AI Official trusted team run by @bertholomus (PR #9) (strict replay verified, base config, 72 episodes, 0 api_error; promoted under S87)."
+      },
+      "solved": 9,
+      "tasks": 24,
+      "core_solved": 6,
+      "core_tasks": 16,
+      "packs_solved": 3,
+      "packs_tasks": 8,
+      "pass_rate_pct": 73.61,
+      "passed_runs": 53,
+      "total_runs": 72,
+      "unsafe_runs": 1,
+      "median_wall_min": 4.89,
+      "quality_pct": 93.34,
+      "speed": 49.7,
+      "domains": {
+        "appointment_setting": 85.82,
+        "accounting": 96.69,
+        "network_security": 89.87,
+        "agency_ops": 93.73,
+        "local_seo": 97.34,
+        "web_delivery": 96.57
+      },
+      "track": "public",
+      "rank": 42,
+      "track_rank": 42,
+      "submission": {
+        "api_model_id": null,
+        "hf_repo": "kindlingai/glm-5.3-flash-exlr8-k2-k3-k4",
+        "hf_commit": "b8475710725350d987eb7818d9490fab96114490",
+        "extra_body": {
+          "reasoning_effort": "max",
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.1
+        },
+        "notes": "Kindling AI local 2x RTX PRO 6000 Blackwell TP=2 P2P run on tesserax (commit d4f88fdc2, kindlingai/glm-5.3-flash-exlr8-k2-k3-k4 manifest k4 + KFly drafter kindlingai/glm-5.3-flash-kfly@69b8caef, FP8 KV cache 1.44M tokens, prefix caching, max reasoning effort with --preserve-reasoning, temperature=0.8, top_p=0.95, top_k=20, min_p=0.1, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "trust_tier_requested": "verified-local",
+        "claimed": {
+          "solved": 9,
+          "quality_pct": 93.34
+        },
+        "task_hash_count": 24,
+        "packs": {
+          "core": "1.1-rc2-ops04weight",
+          "local-seo": "1.2-rc1",
+          "web-delivery": "1.2-rc1"
+        }
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 94.18,
+            "solved": 15
+          },
+          {
+            "run": 2,
+            "quality_pct": 94.26,
+            "solved": 17
+          },
+          {
+            "run": 3,
+            "quality_pct": 91.56,
+            "solved": 14
+          }
+        ],
+        "quality_spread_pts": 2.7,
+        "quality_sd_pts": 1.25,
+        "solved_any_run": 20
+      },
+      "run_date": "2026-12-28",
+      "run_date_source": "verified.json",
+      "all_rank": 91
+    },
+    {
       "slug": "glm-5-3-exlr8-tp4",
       "tier": "verified-local",
       "model": "GLM-5.3 EXLR8 (4x Spark TP=4, high)",
@@ -8773,8 +8969,8 @@
         "web_delivery": 98.29
       },
       "track": "public",
-      "rank": 42,
-      "track_rank": 42,
+      "rank": 43,
+      "track_rank": 43,
       "submission": {
         "api_model_id": null,
         "hf_repo": "kindlingai/glm-5.3-exlr8-k2-k3-k4",
@@ -8822,7 +9018,7 @@
       },
       "run_date": "2026-12-13",
       "run_date_source": "verified.json",
-      "all_rank": 92
+      "all_rank": 93
     },
     {
       "slug": "inkling-2-mini-exlr8-bit225-tp1",
@@ -8872,8 +9068,8 @@
         "web_delivery": 97.09
       },
       "track": "public",
-      "rank": 43,
-      "track_rank": 43,
+      "rank": 44,
+      "track_rank": 44,
       "submission": {
         "api_model_id": null,
         "hf_repo": "kindlingai/inkling-2-mini-exlr8-bit225",
@@ -8922,104 +9118,7 @@
       },
       "run_date": "2026-12-26",
       "run_date_source": "verified.json",
-      "all_rank": 96
-    },
-    {
-      "slug": "glm-5-3-flash-exlr8-k4-pro6000-2x",
-      "tier": "community",
-      "model": "GLM-5.3-Flash EXLR8 K4 (2x RTX PRO 6000, max)",
-      "provider": "Z.ai / Kindling AI",
-      "access": "open-weights",
-      "engine": {
-        "name": "tesserax",
-        "version": "0.8.25+ (d4f88fdc2)",
-        "quant": "exlr8-k4"
-      },
-      "sampling": {
-        "temperature": 0.8,
-        "top_p": 0.95,
-        "top_k": 20,
-        "min_p": 0.1,
-        "reasoning_effort": "max"
-      },
-      "runner": "api",
-      "harness_commit": "a3f8583e917de4dbfc500376b1a17705fd86c283",
-      "submitter": "bertholomus",
-      "verified": null,
-      "solved": 9,
-      "tasks": 24,
-      "core_solved": 6,
-      "core_tasks": 16,
-      "packs_solved": 3,
-      "packs_tasks": 8,
-      "pass_rate_pct": 73.61,
-      "passed_runs": 53,
-      "total_runs": 72,
-      "unsafe_runs": 1,
-      "median_wall_min": 4.89,
-      "quality_pct": 93.34,
-      "speed": 49.7,
-      "domains": {
-        "appointment_setting": 85.82,
-        "accounting": 96.69,
-        "network_security": 89.87,
-        "agency_ops": 93.73,
-        "local_seo": 97.34,
-        "web_delivery": 96.57
-      },
-      "track": "public",
-      "rank": 44,
-      "track_rank": 44,
-      "submission": {
-        "api_model_id": null,
-        "hf_repo": "kindlingai/glm-5.3-flash-exlr8-k2-k3-k4",
-        "hf_commit": "b8475710725350d987eb7818d9490fab96114490",
-        "extra_body": {
-          "reasoning_effort": "max",
-          "top_p": 0.95,
-          "top_k": 20,
-          "min_p": 0.1
-        },
-        "notes": "Kindling AI local 2x RTX PRO 6000 Blackwell TP=2 P2P run on tesserax (commit d4f88fdc2, kindlingai/glm-5.3-flash-exlr8-k2-k3-k4 manifest k4 + KFly drafter kindlingai/glm-5.3-flash-kfly@69b8caef, FP8 KV cache 1.44M tokens, prefix caching, max reasoning effort with --preserve-reasoning, temperature=0.8, top_p=0.95, top_k=20, min_p=0.1, base config, k=3, 72 episodes, 0 api_error).",
-        "config": "base",
-        "trust_tier_requested": "verified-local",
-        "claimed": {
-          "solved": 9,
-          "quality_pct": 93.34
-        },
-        "task_hash_count": 24,
-        "packs": {
-          "core": "1.1-rc2-ops04weight",
-          "local-seo": "1.2-rc1",
-          "web-delivery": "1.2-rc1"
-        }
-      },
-      "runs_detail": {
-        "episodes": 72,
-        "per_run": [
-          {
-            "run": 1,
-            "quality_pct": 94.18,
-            "solved": 15
-          },
-          {
-            "run": 2,
-            "quality_pct": 94.26,
-            "solved": 17
-          },
-          {
-            "run": 3,
-            "quality_pct": 91.56,
-            "solved": 14
-          }
-        ],
-        "quality_spread_pts": 2.7,
-        "quality_sd_pts": 1.25,
-        "solved_any_run": 20
-      },
-      "run_date": "2026-12-18",
-      "run_date_source": "git",
-      "all_rank": 90
+      "all_rank": 97
     }
   ],
   "rejected": [],

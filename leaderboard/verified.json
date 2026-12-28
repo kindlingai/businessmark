@@ -214,6 +214,11 @@
       "tier": "verified-local",
       "date": "2026-12-28",
       "note": "Kindling AI Official trusted team run by @bertholomus (PR #8) (strict replay verified, base config, 72 episodes, 0 api_error; promoted under S87)."
+    },
+    "glm-5-3-flash-exlr8-k4-pro6000-2x": {
+      "tier": "verified-local",
+      "date": "2026-12-28",
+      "note": "Kindling AI Official trusted team run by @bertholomus (PR #9) (strict replay verified, base config, 72 episodes, 0 api_error; promoted under S87)."
     }
   }
 }
