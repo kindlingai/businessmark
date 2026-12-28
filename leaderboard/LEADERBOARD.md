@@ -58,4 +58,6 @@ Every row was replayed through main's sandbox and grader; claimed scores are nev
 
 Community rows are regraded from public transcripts. Replay proves the transcripts are consistent and score as claimed; it cannot prove which model wrote them.
 
-_None yet._
+| # | Model | Tier | Solved | Core | Packs | Quality | Run by |
+|---|---|---|---|---|---|---|---|
+| 1 | GLM-5.3-Flash EXLR8 K4 (2x RTX PRO 6000, max) <br><sub>Z.ai / Kindling AI, tesserax exlr8-k4</sub> | Community | 9/24 | 6/16 | 3/8 | 93.34% | @bertholomus |
