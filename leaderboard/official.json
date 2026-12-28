@@ -2243,6 +2243,81 @@
       }
     },
     {
+      "slug": "official-qwen4-35b-a3b-exlr8-v3-48g-tp1",
+      "track": "official",
+      "tier": "official",
+      "model": "Qwen4-35B-A3B EXLR8 v3-48g (1x DGX Spark, default)",
+      "provider": "Qwen / Kindling AI",
+      "access": "open-weights",
+      "api_model_id": null,
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.25",
+        "quant": "EXLR8 v3-48g 1x DGX Spark TP=1"
+      },
+      "hardware": "1x DGX Spark (TP=1, EXLR8 v3-48g, DFlash2)",
+      "sampling": {
+        "temperature": 0.8,
+        "think_temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.05,
+        "reasoning_effort": "default"
+      },
+      "runner": "api",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-28",
+      "notes": "Kindling AI Official local 1x DGX Spark TP=1 run on tesserax 0.8.25 (kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4 manifest v3-48g, DFlash2 block-8 speculative decoding, 1M FP8 KV cache, prefix caching, temperature=0.8, think_temperature=1.0, top_p=0.95, top_k=20, min_p=0.05, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 10,
+      "tasks": 24,
+      "core_solved": 5,
+      "core_tasks": 16,
+      "packs_solved": 5,
+      "packs_tasks": 8,
+      "pass_rate_pct": 75.0,
+      "passed_runs": 54,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 5.56,
+      "quality_pct": 91.86,
+      "quality_sd_pct": 2.68,
+      "speed": 46.5,
+      "domains": {
+        "appointment_setting": 84.66,
+        "accounting": 93.43,
+        "network_security": 82.28,
+        "agency_ops": 95.27,
+        "local_seo": 96.51,
+        "web_delivery": 99.01
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 94.23,
+            "solved": 15
+          },
+          {
+            "run": 2,
+            "quality_pct": 92.4,
+            "solved": 14
+          },
+          {
+            "run": 3,
+            "quality_pct": 88.95,
+            "solved": 13
+          }
+        ],
+        "quality_spread_pts": 5.28,
+        "quality_sd_pts": 2.19,
+        "solved_any_run": 16
+      }
+    },
+    {
       "slug": "official-glm-5-3-flash-max",
       "track": "official",
       "tier": "official",
