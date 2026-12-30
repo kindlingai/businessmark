@@ -239,6 +239,11 @@
       "tier": "verified-api",
       "date": "2026-12-30",
       "note": "Kindling AI Official API evaluation of MARI Checkpoint 4.5 (Mistral 5 Flash 422B fine-tune preview API, reasoning_effort=high, server default temperature, x-mari-affinity per-episode cache routing, base config, k=3, 72 episodes, 0 api_error)."
+    },
+    "mistral-5-flash-high": {
+      "tier": "verified-api",
+      "date": "2026-12-30",
+      "note": "Kindling AI Official API evaluation of Mistral 5 Flash base (422B MoE, Mistral standard provider, reasoning_effort=high, temperature=1.0, streaming, base config, k=3, 72 episodes, 0 api_error)."
     }
   }
 }

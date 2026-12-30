@@ -872,6 +872,47 @@
       }
     },
     {
+      "slug": "mistral-5-flash-high",
+      "tier": "verified-api",
+      "model": "Mistral 5 Flash (high)",
+      "provider": "Mistral AI",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "temperature": 1.0,
+        "reasoning_effort": "high"
+      },
+      "runner": "api",
+      "harness_commit": "e9c1dfb2ef7dcbdddff4f3235864eddb8c79456e",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-30",
+        "note": "Kindling AI Official API evaluation of Mistral 5 Flash base (422B MoE, Mistral standard provider, reasoning_effort=high, temperature=1.0, streaming, base config, k=3, 72 episodes, 0 api_error)."
+      },
+      "solved": 15,
+      "tasks": 24,
+      "core_solved": 9,
+      "core_tasks": 16,
+      "packs_solved": 6,
+      "packs_tasks": 8,
+      "pass_rate_pct": 86.11,
+      "passed_runs": 62,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 1.75,
+      "quality_pct": 97.12,
+      "speed": 129.0,
+      "domains": {
+        "appointment_setting": 92.15,
+        "accounting": 96.3,
+        "network_security": 98.03,
+        "agency_ops": 98.96,
+        "local_seo": 98.14,
+        "web_delivery": 99.17
+      }
+    },
+    {
       "slug": "mistral-5-flash-exlr8-k3-mac",
       "tier": "verified-local",
       "model": "Mistral 5 Flash 422B EXLR8 k3 (Mac Studio M5 Ultra, default)",

@@ -1621,6 +1621,73 @@
       }
     },
     {
+      "slug": "official-mistral-5-flash-high",
+      "track": "official",
+      "tier": "official",
+      "model": "Mistral 5 Flash (high)",
+      "provider": "Mistral AI",
+      "access": "api",
+      "api_model_id": "mistral-5-flash",
+      "engine": null,
+      "hardware": "Mistral API (standard provider)",
+      "sampling": {
+        "temperature": 1.0,
+        "reasoning_effort": "high"
+      },
+      "runner": "api",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-30",
+      "notes": "Kindling AI Official API evaluation of Mistral 5 Flash base (422B MoE, Mistral standard provider, reasoning_effort=high, temperature=1.0, streaming, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 15,
+      "tasks": 24,
+      "core_solved": 9,
+      "core_tasks": 16,
+      "packs_solved": 6,
+      "packs_tasks": 8,
+      "pass_rate_pct": 86.11,
+      "passed_runs": 62,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 1.75,
+      "quality_pct": 97.12,
+      "quality_sd_pct": 1.6,
+      "speed": 129.0,
+      "domains": {
+        "appointment_setting": 92.15,
+        "accounting": 96.3,
+        "network_security": 98.03,
+        "agency_ops": 98.96,
+        "local_seo": 98.14,
+        "web_delivery": 99.17
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 97.8,
+            "solved": 20
+          },
+          {
+            "run": 2,
+            "quality_pct": 95.3,
+            "solved": 15
+          },
+          {
+            "run": 3,
+            "quality_pct": 98.27,
+            "solved": 20
+          }
+        ],
+        "quality_spread_pts": 2.97,
+        "quality_sd_pts": 1.3,
+        "solved_any_run": 22
+      }
+    },
+    {
       "slug": "official-mistral-5-flash-exlr8-k3-mac",
       "track": "official",
       "tier": "official",
