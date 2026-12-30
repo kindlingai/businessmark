@@ -219,6 +219,11 @@
       "tier": "verified-local",
       "date": "2026-12-28",
       "note": "Kindling AI Official trusted team run by @bertholomus (PR #9) (strict replay verified, base config, 72 episodes, 0 api_error; promoted under S87)."
+    },
+    "mistral-5-nano-mxfp8-tp1": {
+      "tier": "verified-local",
+      "date": "2026-12-29",
+      "note": "Kindling AI official local 1x DGX Spark TP=1 run on tesserax 0.8.25 (mistralai/NemoChonk-Nano-95B-A7B-Preview, load-time MXFP8 dense and LM head over native MXFP4 MoE experts, BF16 KV cache, prefix caching, base config, 72 episodes, 0 api_error)."
     }
   }
 }

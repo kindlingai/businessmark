@@ -1174,6 +1174,53 @@
       }
     },
     {
+      "slug": "mistral-5-nano-mxfp8-tp1",
+      "tier": "verified-local",
+      "model": "Mistral 5 Nano MXFP8 (1x DGX Spark, default)",
+      "provider": "Mistral AI / Kindling AI",
+      "access": "open-weights",
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.25",
+        "quant": "mxfp8"
+      },
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "min_p": 0.005,
+        "reasoning_effort": "default"
+      },
+      "runner": "api",
+      "harness_commit": "0448200617634a3906209be260c3b2b8e2a1d033",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-local",
+        "date": "2026-12-29",
+        "note": "Kindling AI official local 1x DGX Spark TP=1 run on tesserax 0.8.25 (mistralai/NemoChonk-Nano-95B-A7B-Preview, load-time MXFP8 dense and LM head over native MXFP4 MoE experts, BF16 KV cache, prefix caching, base config, 72 episodes, 0 api_error)."
+      },
+      "solved": 12,
+      "tasks": 24,
+      "core_solved": 8,
+      "core_tasks": 16,
+      "packs_solved": 4,
+      "packs_tasks": 8,
+      "pass_rate_pct": 90.28,
+      "passed_runs": 65,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 9.25,
+      "quality_pct": 96.32,
+      "speed": 25.9,
+      "domains": {
+        "appointment_setting": 91.32,
+        "accounting": 97.11,
+        "network_security": 98.06,
+        "agency_ops": 94.99,
+        "local_seo": 96.44,
+        "web_delivery": 100.0
+      }
+    },
+    {
       "slug": "qwen4-35b-a3b",
       "tier": "verified-api",
       "model": "Qwen4-35B-A3B (xhigh)",
