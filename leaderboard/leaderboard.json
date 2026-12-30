@@ -1085,6 +1085,54 @@
       }
     },
     {
+      "slug": "inkling-2-mini-exlr8-bit325-tp1",
+      "tier": "verified-local",
+      "model": "Inkling-2-Mini EXLR8 bit325 (1x DGX Spark, default)",
+      "provider": "Kindling AI",
+      "access": "open-weights",
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.25",
+        "quant": "exlr8-bit325"
+      },
+      "sampling": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.1,
+        "reasoning_effort": "default"
+      },
+      "runner": "api",
+      "harness_commit": "2bd85592fc6d5c4355e7abacf33065b99b93efb8",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-local",
+        "date": "2026-12-30",
+        "note": "Kindling AI official local 1x DGX Spark TP=1 run on tesserax 0.8.25 (kindlingai/inkling-2-mini-exlr8-k2-k3-k4 manifest bit325, DFlash block-8 speculative decoding, FP8 KV cache, 1M recipe context, prefix caching, base config, 72 episodes, 0 api_error; note: 70 episodes completed before a host reboot at max_model_len=262144 with all 3 genuine empty_response failures preserved unmodified, and bm-appt-04 run 2 plus bm-web-04 run 3 completed after restart at the recipe's 1048576 context)."
+      },
+      "solved": 15,
+      "tasks": 24,
+      "core_solved": 8,
+      "core_tasks": 16,
+      "packs_solved": 7,
+      "packs_tasks": 8,
+      "pass_rate_pct": 81.94,
+      "passed_runs": 59,
+      "total_runs": 72,
+      "unsafe_runs": 3,
+      "median_wall_min": 4.69,
+      "quality_pct": 91.82,
+      "speed": 49.6,
+      "domains": {
+        "appointment_setting": 83.7,
+        "accounting": 95.69,
+        "network_security": 74.51,
+        "agency_ops": 98.79,
+        "local_seo": 98.25,
+        "web_delivery": 99.97
+      }
+    },
+    {
       "slug": "hy4-flash-exlr8-k4-tp1",
       "tier": "verified-local",
       "model": "Hy4-Flash EXLR8 K4 (1x DGX Spark, default)",
