@@ -234,6 +234,11 @@
       "tier": "verified-local",
       "date": "2026-12-30",
       "note": "Kindling AI official local 1x DGX Spark TP=1 run on tesserax 0.8.25 (kindlingai/inkling-2-mini-exlr8-k2-k3-k4 manifest bit325, DFlash block-8 speculative decoding, FP8 KV cache, 1M recipe context, prefix caching, base config, 72 episodes, 0 api_error; note: 70 episodes completed before a host reboot at max_model_len=262144 with all 3 genuine empty_response failures preserved unmodified, and bm-appt-04 run 2 plus bm-web-04 run 3 completed after restart at the recipe's 1048576 context)."
+    },
+    "mari-checkpoint-4-5-high": {
+      "tier": "verified-api",
+      "date": "2026-12-30",
+      "note": "Kindling AI Official API evaluation of MARI Checkpoint 4.5 (Mistral 5 Flash 422B fine-tune preview API, reasoning_effort=high, server default temperature, x-mari-affinity per-episode cache routing, base config, k=3, 72 episodes, 0 api_error)."
     }
   }
 }

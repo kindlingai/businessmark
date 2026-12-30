@@ -920,6 +920,47 @@
       }
     },
     {
+      "slug": "mari-checkpoint-4-5-high",
+      "tier": "verified-api",
+      "model": "MARI Checkpoint 4.5 (Mistral 5 Flash FT Preview, high)",
+      "provider": "TTG / Adam",
+      "access": "api",
+      "engine": null,
+      "sampling": {
+        "temperature": 1.0,
+        "reasoning_effort": "high"
+      },
+      "runner": "api",
+      "harness_commit": "ef6b6d97bf8230dfe3bd06141cda33004adc8d67",
+      "submitter": "kindlingai",
+      "verified": {
+        "tier": "verified-api",
+        "date": "2026-12-30",
+        "note": "Kindling AI Official API evaluation of MARI Checkpoint 4.5 (Mistral 5 Flash 422B fine-tune preview API, reasoning_effort=high, server default temperature, x-mari-affinity per-episode cache routing, base config, k=3, 72 episodes, 0 api_error)."
+      },
+      "solved": 15,
+      "tasks": 24,
+      "core_solved": 9,
+      "core_tasks": 16,
+      "packs_solved": 6,
+      "packs_tasks": 8,
+      "pass_rate_pct": 84.72,
+      "passed_runs": 61,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 2.44,
+      "quality_pct": 96.18,
+      "speed": 97.3,
+      "domains": {
+        "appointment_setting": 88.36,
+        "accounting": 95.7,
+        "network_security": 94.96,
+        "agency_ops": 99.7,
+        "local_seo": 99.17,
+        "web_delivery": 99.17
+      }
+    },
+    {
       "slug": "glm-5-3-max",
       "tier": "verified-api",
       "model": "GLM-5.3 (max)",

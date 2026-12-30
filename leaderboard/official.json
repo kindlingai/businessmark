@@ -1697,6 +1697,73 @@
       "hf_commit": "27301235d8bedbdb7d6519d2c9831ba389eeb4e0"
     },
     {
+      "slug": "official-mari-checkpoint-4-5-high",
+      "track": "official",
+      "tier": "official",
+      "model": "MARI Checkpoint 4.5 (Mistral 5 Flash FT Preview, high)",
+      "provider": "TTG / Adam",
+      "access": "api",
+      "api_model_id": "MARI",
+      "engine": null,
+      "hardware": "Preview API (Mistral 5 Flash 422B FT)",
+      "sampling": {
+        "temperature": 1.0,
+        "reasoning_effort": "high"
+      },
+      "runner": "api",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-30",
+      "notes": "Kindling AI Official API evaluation of MARI Checkpoint 4.5 (Mistral 5 Flash 422B fine-tune preview API, reasoning_effort=high, server default temperature, x-mari-affinity per-episode cache routing, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 15,
+      "tasks": 24,
+      "core_solved": 9,
+      "core_tasks": 16,
+      "packs_solved": 6,
+      "packs_tasks": 8,
+      "pass_rate_pct": 84.72,
+      "passed_runs": 61,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 2.44,
+      "quality_pct": 96.18,
+      "quality_sd_pct": 1.53,
+      "speed": 97.3,
+      "domains": {
+        "appointment_setting": 88.36,
+        "accounting": 95.7,
+        "network_security": 94.96,
+        "agency_ops": 99.7,
+        "local_seo": 99.17,
+        "web_delivery": 99.17
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 95.28,
+            "solved": 18
+          },
+          {
+            "run": 2,
+            "quality_pct": 97.94,
+            "solved": 22
+          },
+          {
+            "run": 3,
+            "quality_pct": 95.3,
+            "solved": 16
+          }
+        ],
+        "quality_spread_pts": 2.66,
+        "quality_sd_pts": 1.25,
+        "solved_any_run": 22
+      }
+    },
+    {
       "slug": "official-glm-5-3-max",
       "track": "official",
       "tier": "official",
