@@ -964,7 +964,7 @@
       "slug": "mari-checkpoint-4-5-high",
       "tier": "verified-api",
       "model": "MARI Checkpoint 4.5 (Mistral 5 Flash FT Preview, high)",
-      "provider": "TTG / Adam",
+      "provider": "TTG AI",
       "access": "api",
       "engine": null,
       "sampling": {

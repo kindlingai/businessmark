@@ -33,7 +33,7 @@ Every row was replayed through main's sandbox and grader; claimed scores are nev
 | 21 | Muse Glimmer 1.5 30B EXLR8 K4 (1x DGX Spark, default) <br><sub>Muse / Kindling AI, tesserax exlr8-k4</sub> | Verified Local | 15/24 | 10/16 | 5/8 | 97.70% | @kindlingai |
 | 22 | Mistral 5 Flash (high) <br><sub>Mistral AI</sub> | Verified API | 15/24 | 9/16 | 6/8 | 97.12% | @kindlingai |
 | 23 | Mistral 5 Flash 422B EXLR8 k3 (Mac Studio M5 Ultra, default) <br><sub>Mistral AI / Kindling AI, tesserax exlr8-k3</sub> | Verified Local | 15/24 | 9/16 | 6/8 | 97.00% | @bertholomus |
-| 24 | MARI Checkpoint 4.5 (Mistral 5 Flash FT Preview, high) <br><sub>TTG / Adam</sub> | Verified API | 15/24 | 9/16 | 6/8 | 96.18% | @kindlingai |
+| 24 | MARI Checkpoint 4.5 (Mistral 5 Flash FT Preview, high) <br><sub>TTG AI</sub> | Verified API | 15/24 | 9/16 | 6/8 | 96.18% | @kindlingai |
 | 25 | GLM-5.3 (max) <br><sub>Z.ai</sub> | Verified API | 15/24 | 9/16 | 6/8 | 95.93% | @kindlingai |
 | 26 | GLM-5.3 (default) <br><sub>Z.ai</sub> | Verified API | 15/24 | 8/16 | 7/8 | 95.44% | @kindlingai |
 | 27 | GLM-5.4 (max) <br><sub>Z.ai</sub> | Verified API | 15/24 | 8/16 | 7/8 | 95.43% | @kindlingai |
