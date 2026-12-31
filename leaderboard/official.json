@@ -1061,6 +1061,82 @@
       }
     },
     {
+      "slug": "official-deepseek-v4-1-flash-1214-mxfp4-tp4",
+      "track": "official",
+      "tier": "official",
+      "model": "DeepSeek-V4.1-Flash-1214 MXFP4/FP8 (4x DGX Spark, low)",
+      "provider": "DeepSeek / Kindling AI",
+      "access": "open-weights",
+      "api_model_id": null,
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.26 (0f7f0a84c048)",
+        "quant": "mxfp4-fp8"
+      },
+      "hardware": "4x DGX Spark (TP=4, MXFP4/FP8, 3L MTP, 20.97M NVFP4 KV)",
+      "sampling": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.05,
+        "reasoning_effort": "low"
+      },
+      "runner": "api",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "bertholomus",
+      "run_date": "2026-12-31",
+      "notes": "Kindling AI Official trusted team run by @bertholomus (PR #13) (strict replay verified, base config, k=3, 72 episodes, 0 api_error). Kindling AI official local 4x DGX Spark TP=4 run on tesserax 0.8.26 (commit 0f7f0a84c048, deepseek-ai/DeepSeek-V4.1-Flash-1214 native MXFP4/MXFP8 weights with int4_g32_bf16 LM head, 3L MTP speculative decoding, 20.97M NVFP4 KV cache, 128 slots, prefix caching, server default reasoning_effort=low with --preserve-reasoning, temperature=0.6, top_p=0.95, top_k=20, min_p=0.05, base config, k=3, 72 episodes, 0 api_error; note: 2 episodes bm-appt-01 r2 and bm-appt-04 r3 hit the 90m episode timeout at C=8 and are retained unmodified).",
+      "solved": 20,
+      "tasks": 24,
+      "core_solved": 12,
+      "core_tasks": 16,
+      "packs_solved": 8,
+      "packs_tasks": 8,
+      "pass_rate_pct": 87.5,
+      "passed_runs": 63,
+      "total_runs": 72,
+      "unsafe_runs": 1,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 25.74,
+      "quality_pct": 93.63,
+      "quality_sd_pct": 1.22,
+      "speed": 8.8,
+      "domains": {
+        "appointment_setting": 87.3,
+        "accounting": 99.78,
+        "network_security": 74.89,
+        "agency_ops": 99.82,
+        "local_seo": 100.0,
+        "web_delivery": 100.0
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 93.98,
+            "solved": 21
+          },
+          {
+            "run": 2,
+            "quality_pct": 92.27,
+            "solved": 20
+          },
+          {
+            "run": 3,
+            "quality_pct": 94.65,
+            "solved": 21
+          }
+        ],
+        "quality_spread_pts": 2.38,
+        "quality_sd_pts": 1.0,
+        "solved_any_run": 21
+      },
+      "hf_repo": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "hf_commit": "1589ebaad349c28fa53ee02584ff0b48c1728522"
+    },
+    {
       "slug": "official-hy4-1-flash-exlr8-bit350-pro6000",
       "track": "official",
       "tier": "official",
