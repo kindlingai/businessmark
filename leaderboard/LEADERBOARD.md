@@ -68,4 +68,6 @@ Every row was replayed through main's sandbox and grader; claimed scores are nev
 
 Community rows are regraded from public transcripts. Replay proves the transcripts are consistent and score as claimed; it cannot prove which model wrote them.
 
-_None yet._
+| # | Model | Tier | Solved | Core | Packs | Quality | Run by |
+|---|---|---|---|---|---|---|---|
+| 1 | Muse Glimmer 1.5 30B EXLR8 K4 (1x RTX PRO 6000, xhigh) <br><sub>Muse / Kindling AI, tesserax exlr8-k4</sub> | Community | 17/24 | 9/16 | 8/8 | 95.56% | @bertholomus |
