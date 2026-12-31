@@ -254,6 +254,11 @@
       "tier": "verified-local",
       "date": "2026-12-31",
       "note": "Kindling AI Official trusted team run by @bertholomus (PR #11) (strict replay verified, base config, 72 episodes, 0 api_error; promoted under S87)."
+    },
+    "qwen4-35b-a3b-exlr8-bit325-k4d-tp1": {
+      "tier": "verified-local",
+      "date": "2026-12-31",
+      "note": "Kindling AI Official trusted team run by @bertholomus (PR #12) (strict replay verified, base config, 72 episodes, 0 api_error; promoted under S87)."
     }
   }
 }

@@ -1908,6 +1908,55 @@
       }
     },
     {
+      "slug": "qwen4-35b-a3b-exlr8-bit325-k4d-tp1",
+      "tier": "verified-local",
+      "model": "Qwen4-35B-A3B EXLR8 bit325-k4d (1x DGX Spark, default)",
+      "provider": "Qwen / Kindling AI",
+      "access": "open-weights",
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.26 (0f7f0a84c048)",
+        "quant": "exlr8-bit325-k4d"
+      },
+      "sampling": {
+        "temperature": 0.7,
+        "think_temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.12,
+        "reasoning_effort": "default"
+      },
+      "runner": "api",
+      "harness_commit": "40384e4a53da378be838cd508617a75006c18066",
+      "submitter": "bertholomus",
+      "verified": {
+        "tier": "verified-local",
+        "date": "2026-12-31",
+        "note": "Kindling AI Official trusted team run by @bertholomus (PR #12) (strict replay verified, base config, 72 episodes, 0 api_error; promoted under S87)."
+      },
+      "solved": 10,
+      "tasks": 24,
+      "core_solved": 5,
+      "core_tasks": 16,
+      "packs_solved": 5,
+      "packs_tasks": 8,
+      "pass_rate_pct": 75.0,
+      "passed_runs": 54,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 4.37,
+      "quality_pct": 91.93,
+      "speed": 55.1,
+      "domains": {
+        "appointment_setting": 84.36,
+        "accounting": 94.45,
+        "network_security": 83.86,
+        "agency_ops": 93.32,
+        "local_seo": 95.61,
+        "web_delivery": 100.0
+      }
+    },
+    {
       "slug": "qwen4-35b-a3b-exlr8-v3-48g-tp1",
       "tier": "verified-local",
       "model": "Qwen4-35B-A3B EXLR8 v3-48g (1x DGX Spark, default)",

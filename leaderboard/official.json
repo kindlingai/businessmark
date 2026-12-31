@@ -3204,6 +3204,83 @@
       "hf_commit": "05f3b69a6f4b5f8b6a36c4aa1f6a45463507e9ac"
     },
     {
+      "slug": "official-qwen4-35b-a3b-exlr8-bit325-k4d-tp1",
+      "track": "official",
+      "tier": "official",
+      "model": "Qwen4-35B-A3B EXLR8 bit325-k4d (1x DGX Spark, default)",
+      "provider": "Qwen / Kindling AI",
+      "access": "open-weights",
+      "api_model_id": null,
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.26 (0f7f0a84c048)",
+        "quant": "exlr8-bit325-k4d"
+      },
+      "hardware": "1x DGX Spark (TP=1, EXLR8 bit325-k4d, INT8 act, MXFP8 DFlash-2, 6.29M FP8 KV)",
+      "sampling": {
+        "temperature": 0.7,
+        "think_temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.12,
+        "reasoning_effort": "default"
+      },
+      "runner": "api",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "bertholomus",
+      "run_date": "2026-12-31",
+      "notes": "Kindling AI Official trusted team run by @bertholomus (PR #12) (strict replay verified, base config, k=3, 72 episodes, 0 api_error). Kindling AI official local 1x DGX Spark TP=1 run on tesserax 0.8.26 (commit 0f7f0a84c048, kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4 manifest bit325-k4d, INT8 activations act_dtype=int8, DFlash2 block-8 MXFP8 speculative decoding, 6.29M FP8 KV cache, 16 slots, prefix caching, default reasoning effort with --preserve-reasoning, temperature=0.7, think_temperature=1.0, top_p=0.95, top_k=20, min_p=0.12, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 10,
+      "tasks": 24,
+      "core_solved": 5,
+      "core_tasks": 16,
+      "packs_solved": 5,
+      "packs_tasks": 8,
+      "pass_rate_pct": 75.0,
+      "passed_runs": 54,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 4.37,
+      "quality_pct": 91.93,
+      "quality_sd_pct": 2.89,
+      "speed": 55.1,
+      "domains": {
+        "appointment_setting": 84.36,
+        "accounting": 94.45,
+        "network_security": 83.86,
+        "agency_ops": 93.32,
+        "local_seo": 95.61,
+        "web_delivery": 100.0
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 88.84,
+            "solved": 14
+          },
+          {
+            "run": 2,
+            "quality_pct": 94.56,
+            "solved": 16
+          },
+          {
+            "run": 3,
+            "quality_pct": 92.39,
+            "solved": 14
+          }
+        ],
+        "quality_spread_pts": 5.72,
+        "quality_sd_pts": 2.36,
+        "solved_any_run": 20
+      },
+      "hf_repo": "kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4",
+      "hf_commit": "05f3b69a6f4b5f8b6a36c4aa1f6a45463507e9ac"
+    },
+    {
       "slug": "official-qwen4-35b-a3b-exlr8-v3-48g-tp1",
       "track": "official",
       "tier": "official",

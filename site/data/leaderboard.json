@@ -24,9 +24,9 @@
     }
   },
   "tracks": {
-    "official": 57,
+    "official": 58,
     "elite": 6,
-    "public": 51,
+    "public": 52,
     "default": "official"
   },
   "domains": [
@@ -4142,6 +4142,102 @@
       "all_rank": 92
     },
     {
+      "slug": "official-qwen4-35b-a3b-exlr8-bit325-k4d-tp1",
+      "track": "official",
+      "tier": "official",
+      "model": "Qwen4-35B-A3B EXLR8 bit325-k4d (1x DGX Spark, default)",
+      "provider": "Qwen / Kindling AI",
+      "access": "open-weights",
+      "api_model_id": null,
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.26 (0f7f0a84c048)",
+        "quant": "exlr8-bit325-k4d"
+      },
+      "hardware": "1x DGX Spark (TP=1, EXLR8 bit325-k4d, INT8 act, MXFP8 DFlash-2, 6.29M FP8 KV)",
+      "sampling": {
+        "temperature": 0.7,
+        "think_temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.12,
+        "reasoning_effort": "default"
+      },
+      "runner": "api",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "bertholomus",
+      "run_date": "2026-12-31",
+      "notes": "Kindling AI Official trusted team run by @bertholomus (PR #12) (strict replay verified, base config, k=3, 72 episodes, 0 api_error). Kindling AI official local 1x DGX Spark TP=1 run on tesserax 0.8.26 (commit 0f7f0a84c048, kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4 manifest bit325-k4d, INT8 activations act_dtype=int8, DFlash2 block-8 MXFP8 speculative decoding, 6.29M FP8 KV cache, 16 slots, prefix caching, default reasoning effort with --preserve-reasoning, temperature=0.7, think_temperature=1.0, top_p=0.95, top_k=20, min_p=0.12, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 10,
+      "tasks": 24,
+      "core_solved": 5,
+      "core_tasks": 16,
+      "packs_solved": 5,
+      "packs_tasks": 8,
+      "pass_rate_pct": 75.0,
+      "passed_runs": 54,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 4.37,
+      "quality_pct": 91.93,
+      "quality_sd_pct": 2.89,
+      "speed": 55.1,
+      "domains": {
+        "appointment_setting": 84.36,
+        "accounting": 94.45,
+        "network_security": 83.86,
+        "agency_ops": 93.32,
+        "local_seo": 95.61,
+        "web_delivery": 100.0
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 88.84,
+            "solved": 14
+          },
+          {
+            "run": 2,
+            "quality_pct": 94.56,
+            "solved": 16
+          },
+          {
+            "run": 3,
+            "quality_pct": 92.39,
+            "solved": 14
+          }
+        ],
+        "quality_spread_pts": 5.72,
+        "quality_sd_pts": 2.36,
+        "solved_any_run": 20
+      },
+      "hf_repo": "kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4",
+      "hf_commit": "05f3b69a6f4b5f8b6a36c4aa1f6a45463507e9ac",
+      "verified": null,
+      "run_date_source": "official.json",
+      "submission": {
+        "api_model_id": null,
+        "hf_repo": "kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4",
+        "hf_commit": "05f3b69a6f4b5f8b6a36c4aa1f6a45463507e9ac",
+        "extra_body": null,
+        "notes": "Kindling AI Official trusted team run by @bertholomus (PR #12) (strict replay verified, base config, k=3, 72 episodes, 0 api_error). Kindling AI official local 1x DGX Spark TP=1 run on tesserax 0.8.26 (commit 0f7f0a84c048, kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4 manifest bit325-k4d, INT8 activations act_dtype=int8, DFlash2 block-8 MXFP8 speculative decoding, 6.29M FP8 KV cache, 16 slots, prefix caching, default reasoning effort with --preserve-reasoning, temperature=0.7, think_temperature=1.0, top_p=0.95, top_k=20, min_p=0.12, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "hardware": "1x DGX Spark (TP=1, EXLR8 bit325-k4d, INT8 act, MXFP8 DFlash-2, 6.29M FP8 KV)",
+        "suite_label": "Official suite",
+        "trust_tier_requested": "official",
+        "claimed": null,
+        "task_hash_count": null,
+        "packs": null
+      },
+      "rank": 47,
+      "track_rank": 47,
+      "all_rank": 94
+    },
+    {
       "slug": "official-qwen4-35b-a3b-exlr8-v3-48g-tp1",
       "track": "official",
       "tier": "official",
@@ -4231,9 +4327,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 47,
-      "track_rank": 47,
-      "all_rank": 94
+      "rank": 48,
+      "track_rank": 48,
+      "all_rank": 96
     },
     {
       "slug": "official-glm-5-3-flash-max",
@@ -4318,9 +4414,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 48,
-      "track_rank": 48,
-      "all_rank": 96
+      "rank": 49,
+      "track_rank": 49,
+      "all_rank": 98
     },
     {
       "slug": "official-qwen4-35b-a3b-fp8-tp1",
@@ -4411,9 +4507,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 49,
-      "track_rank": 49,
-      "all_rank": 100
+      "rank": 50,
+      "track_rank": 50,
+      "all_rank": 102
     },
     {
       "slug": "official-gpt-6-luna-max",
@@ -4496,9 +4592,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 50,
-      "track_rank": 50,
-      "all_rank": 102
+      "rank": 51,
+      "track_rank": 51,
+      "all_rank": 104
     },
     {
       "slug": "official-glm-5-3-flash-exlr8-k4-pro6000-2x",
@@ -4591,9 +4687,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 51,
-      "track_rank": 51,
-      "all_rank": 104
+      "rank": 52,
+      "track_rank": 52,
+      "all_rank": 106
     },
     {
       "slug": "official-glm-5-3-exlr8-4xspark-high",
@@ -4683,9 +4779,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 52,
-      "track_rank": 52,
-      "all_rank": 106
+      "rank": 53,
+      "track_rank": 53,
+      "all_rank": 108
     },
     {
       "slug": "official-glm-5-3-flash",
@@ -4769,9 +4865,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 53,
-      "track_rank": 53,
-      "all_rank": 109
+      "rank": 54,
+      "track_rank": 54,
+      "all_rank": 111
     },
     {
       "slug": "official-inkling-2-mini-exlr8-bit225-tp1",
@@ -4862,9 +4958,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 54,
-      "track_rank": 54,
-      "all_rank": 110
+      "rank": 55,
+      "track_rank": 55,
+      "all_rank": 112
     },
     {
       "slug": "official-gpt-6-luna-high",
@@ -4947,9 +5043,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 55,
-      "track_rank": 55,
-      "all_rank": 112
+      "rank": 56,
+      "track_rank": 56,
+      "all_rank": 114
     },
     {
       "slug": "official-glm-5-3-exlr8-6xspark-low",
@@ -5037,9 +5133,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 56,
-      "track_rank": 56,
-      "all_rank": 113
+      "rank": 57,
+      "track_rank": 57,
+      "all_rank": 115
     },
     {
       "slug": "official-qwen4-35b-a3b-exlr8-k4",
@@ -5127,9 +5223,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 57,
-      "track_rank": 57,
-      "all_rank": 114
+      "rank": 58,
+      "track_rank": 58,
+      "all_rank": 116
     },
     {
       "slug": "elite-claude-opus-5-6-high",
@@ -5469,7 +5565,7 @@
       },
       "rank": 4,
       "track_rank": 4,
-      "all_rank": 98
+      "all_rank": 100
     },
     {
       "slug": "elite-claude-sonnet-5-6-high",
@@ -5554,7 +5650,7 @@
       },
       "rank": 5,
       "track_rank": 5,
-      "all_rank": 99
+      "all_rank": 101
     },
     {
       "slug": "elite-claude-sonnet-5-5-high",
@@ -5639,7 +5735,7 @@
       },
       "rank": 6,
       "track_rank": 6,
-      "all_rank": 108
+      "all_rank": 110
     },
     {
       "slug": "claude-sonnet-5-6-high",
@@ -9757,6 +9853,108 @@
       "all_rank": 93
     },
     {
+      "slug": "qwen4-35b-a3b-exlr8-bit325-k4d-tp1",
+      "tier": "verified-local",
+      "model": "Qwen4-35B-A3B EXLR8 bit325-k4d (1x DGX Spark, default)",
+      "provider": "Qwen / Kindling AI",
+      "access": "open-weights",
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.26 (0f7f0a84c048)",
+        "quant": "exlr8-bit325-k4d"
+      },
+      "sampling": {
+        "temperature": 0.7,
+        "think_temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.12,
+        "reasoning_effort": "default"
+      },
+      "runner": "api",
+      "harness_commit": "40384e4a53da378be838cd508617a75006c18066",
+      "submitter": "bertholomus",
+      "verified": {
+        "tier": "verified-local",
+        "date": "2026-12-31",
+        "note": "Kindling AI Official trusted team run by @bertholomus (PR #12) (strict replay verified, base config, 72 episodes, 0 api_error; promoted under S87)."
+      },
+      "solved": 10,
+      "tasks": 24,
+      "core_solved": 5,
+      "core_tasks": 16,
+      "packs_solved": 5,
+      "packs_tasks": 8,
+      "pass_rate_pct": 75.0,
+      "passed_runs": 54,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 4.37,
+      "quality_pct": 91.93,
+      "speed": 55.1,
+      "domains": {
+        "appointment_setting": 84.36,
+        "accounting": 94.45,
+        "network_security": 83.86,
+        "agency_ops": 93.32,
+        "local_seo": 95.61,
+        "web_delivery": 100.0
+      },
+      "track": "public",
+      "rank": 45,
+      "track_rank": 45,
+      "submission": {
+        "api_model_id": null,
+        "hf_repo": "kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4",
+        "hf_commit": "05f3b69a6f4b5f8b6a36c4aa1f6a45463507e9ac",
+        "extra_body": {
+          "think_temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.12
+        },
+        "notes": "Kindling AI official local 1x DGX Spark TP=1 run on tesserax 0.8.26 (commit 0f7f0a84c048, kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4 manifest bit325-k4d, INT8 activations act_dtype=int8, DFlash2 block-8 MXFP8 speculative decoding, 6.29M FP8 KV cache, 16 slots, prefix caching, default reasoning effort with --preserve-reasoning, temperature=0.7, think_temperature=1.0, top_p=0.95, top_k=20, min_p=0.12, base config, k=3, 72 episodes, 0 api_error).",
+        "config": "base",
+        "trust_tier_requested": "verified-local",
+        "claimed": {
+          "solved": 10,
+          "quality_pct": 91.93
+        },
+        "task_hash_count": 24,
+        "packs": {
+          "core": "1.1-rc2-ops04weight",
+          "local-seo": "1.2-rc1",
+          "web-delivery": "1.2-rc1"
+        }
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 88.84,
+            "solved": 14
+          },
+          {
+            "run": 2,
+            "quality_pct": 94.56,
+            "solved": 16
+          },
+          {
+            "run": 3,
+            "quality_pct": 92.39,
+            "solved": 14
+          }
+        ],
+        "quality_spread_pts": 5.72,
+        "quality_sd_pts": 2.36,
+        "solved_any_run": 20
+      },
+      "run_date": "2026-12-31",
+      "run_date_source": "verified.json",
+      "all_rank": 95
+    },
+    {
       "slug": "qwen4-35b-a3b-exlr8-v3-48g-tp1",
       "tier": "verified-local",
       "model": "Qwen4-35B-A3B EXLR8 v3-48g (1x DGX Spark, default)",
@@ -9805,8 +10003,8 @@
         "web_delivery": 99.01
       },
       "track": "public",
-      "rank": 45,
-      "track_rank": 45,
+      "rank": 46,
+      "track_rank": 46,
       "submission": {
         "api_model_id": null,
         "hf_repo": "kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4",
@@ -9856,7 +10054,7 @@
       },
       "run_date": "2026-12-28",
       "run_date_source": "verified.json",
-      "all_rank": 95
+      "all_rank": 97
     },
     {
       "slug": "glm-5-3-flash-max",
@@ -9900,8 +10098,8 @@
         "web_delivery": 96.46
       },
       "track": "public",
-      "rank": 46,
-      "track_rank": 46,
+      "rank": 47,
+      "track_rank": 47,
       "submission": {
         "api_model_id": "glm-5.3-flash",
         "hf_repo": null,
@@ -9954,7 +10152,7 @@
       },
       "run_date": "2026-12-21",
       "run_date_source": "verified.json",
-      "all_rank": 97
+      "all_rank": 99
     },
     {
       "slug": "qwen4-35b-a3b-fp8-tp1",
@@ -10004,8 +10202,8 @@
         "web_delivery": 99.0
       },
       "track": "public",
-      "rank": 47,
-      "track_rank": 47,
+      "rank": 48,
+      "track_rank": 48,
       "submission": {
         "api_model_id": null,
         "hf_repo": "Qwen/Qwen4-35B-A3B-FP8",
@@ -10054,7 +10252,7 @@
       },
       "run_date": "2026-12-21",
       "run_date_source": "verified.json",
-      "all_rank": 101
+      "all_rank": 103
     },
     {
       "slug": "gpt-6-luna-max",
@@ -10096,8 +10294,8 @@
         "web_delivery": 99.96
       },
       "track": "public",
-      "rank": 48,
-      "track_rank": 48,
+      "rank": 49,
+      "track_rank": 49,
       "submission": {
         "api_model_id": "gpt-6-luna",
         "hf_repo": null,
@@ -10142,7 +10340,7 @@
       },
       "run_date": "2026-12-21",
       "run_date_source": "verified.json",
-      "all_rank": 103
+      "all_rank": 105
     },
     {
       "slug": "glm-5-3-flash-exlr8-k4-pro6000-2x",
@@ -10192,8 +10390,8 @@
         "web_delivery": 96.57
       },
       "track": "public",
-      "rank": 49,
-      "track_rank": 49,
+      "rank": 50,
+      "track_rank": 50,
       "submission": {
         "api_model_id": null,
         "hf_repo": "kindlingai/glm-5.3-flash-exlr8-k2-k3-k4",
@@ -10243,7 +10441,7 @@
       },
       "run_date": "2026-12-28",
       "run_date_source": "verified.json",
-      "all_rank": 105
+      "all_rank": 107
     },
     {
       "slug": "glm-5-3-exlr8-tp4",
@@ -10292,8 +10490,8 @@
         "web_delivery": 98.29
       },
       "track": "public",
-      "rank": 50,
-      "track_rank": 50,
+      "rank": 51,
+      "track_rank": 51,
       "submission": {
         "api_model_id": null,
         "hf_repo": "kindlingai/glm-5.3-exlr8-k2-k3-k4",
@@ -10341,7 +10539,7 @@
       },
       "run_date": "2026-12-13",
       "run_date_source": "verified.json",
-      "all_rank": 107
+      "all_rank": 109
     },
     {
       "slug": "inkling-2-mini-exlr8-bit225-tp1",
@@ -10391,8 +10589,8 @@
         "web_delivery": 97.09
       },
       "track": "public",
-      "rank": 51,
-      "track_rank": 51,
+      "rank": 52,
+      "track_rank": 52,
       "submission": {
         "api_model_id": null,
         "hf_repo": "kindlingai/inkling-2-mini-exlr8-bit225",
@@ -10441,7 +10639,7 @@
       },
       "run_date": "2026-12-26",
       "run_date_source": "verified.json",
-      "all_rank": 111
+      "all_rank": 113
     }
   ],
   "rejected": [],
