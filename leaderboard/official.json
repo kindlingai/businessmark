@@ -1213,6 +1213,73 @@
       "hf_commit": "f4ff97a79f6b06836e47e764fc57e565c5f674bd"
     },
     {
+      "slug": "official-deepseek-v4-1-flash-1214-vbw",
+      "track": "official",
+      "tier": "official",
+      "model": "DeepSeek-V4.1-Flash-1214 (VBW, high)",
+      "provider": "DeepSeek",
+      "access": "api",
+      "api_model_id": "deepseek/deepseek-v4.1-flash-1214",
+      "engine": null,
+      "hardware": "Cloud API (FP8)",
+      "sampling": {
+        "temperature": 1.0,
+        "reasoning_effort": "high"
+      },
+      "runner": "api",
+      "config": "verify-before-write",
+      "suite_label": "Official suite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-31",
+      "notes": "Kindling AI Official 24-task Cloud API run with verify-before-write system prompt (FP8, temperature=1.0, reasoning effort=high, streaming, k=3, 72 episodes, 0 api_error).",
+      "solved": 19,
+      "tasks": 24,
+      "core_solved": 11,
+      "core_tasks": 16,
+      "packs_solved": 8,
+      "packs_tasks": 8,
+      "pass_rate_pct": 95.83,
+      "passed_runs": 69,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 1.34,
+      "quality_pct": 97.78,
+      "quality_sd_pct": 0.8,
+      "speed": 187.3,
+      "domains": {
+        "appointment_setting": 94.91,
+        "accounting": 98.84,
+        "network_security": 93.23,
+        "agency_ops": 99.78,
+        "local_seo": 100.0,
+        "web_delivery": 99.93
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 98.65,
+            "solved": 22
+          },
+          {
+            "run": 2,
+            "quality_pct": 97.62,
+            "solved": 20
+          },
+          {
+            "run": 3,
+            "quality_pct": 97.08,
+            "solved": 22
+          }
+        ],
+        "quality_spread_pts": 1.57,
+        "quality_sd_pts": 0.65,
+        "solved_any_run": 23
+      }
+    },
+    {
       "slug": "official-deepseek-v4-1-flash-1214",
       "track": "official",
       "tier": "official",
