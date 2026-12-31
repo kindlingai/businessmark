@@ -264,6 +264,11 @@
       "tier": "verified-local",
       "date": "2026-12-31",
       "note": "Kindling AI Official trusted team run by @bertholomus (PR #13) (strict replay verified, base config, 72 episodes, 0 api_error; promoted under S87)."
+    },
+    "muse-glimmer-1-5-30b-exlr8-k4-pro6000": {
+      "tier": "verified-local",
+      "date": "2026-12-31",
+      "note": "Kindling AI Official trusted team run by @bertholomus (PR #14) (strict replay verified, base config, 72 episodes, 0 api_error; promoted under S87)."
     }
   }
 }

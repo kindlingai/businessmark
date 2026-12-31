@@ -880,6 +880,54 @@
       }
     },
     {
+      "slug": "muse-glimmer-1-5-30b-exlr8-k4-pro6000",
+      "tier": "verified-local",
+      "model": "Muse Glimmer 1.5 30B EXLR8 K4 (1x RTX PRO 6000, xhigh)",
+      "provider": "Muse / Kindling AI",
+      "access": "open-weights",
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.26 (0f7f0a84c048)",
+        "quant": "exlr8-k4"
+      },
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.05,
+        "reasoning_effort": "xhigh"
+      },
+      "runner": "api",
+      "harness_commit": "92413571157f60d8122a4aef562b3681e87b21ee",
+      "submitter": "bertholomus",
+      "verified": {
+        "tier": "verified-local",
+        "date": "2026-12-31",
+        "note": "Kindling AI Official trusted team run by @bertholomus (PR #14) (strict replay verified, base config, 72 episodes, 0 api_error; promoted under S87)."
+      },
+      "solved": 17,
+      "tasks": 24,
+      "core_solved": 9,
+      "core_tasks": 16,
+      "packs_solved": 8,
+      "packs_tasks": 8,
+      "pass_rate_pct": 88.89,
+      "passed_runs": 64,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 3.52,
+      "quality_pct": 95.56,
+      "speed": 66.7,
+      "domains": {
+        "appointment_setting": 81.84,
+        "accounting": 97.41,
+        "network_security": 99.14,
+        "agency_ops": 94.96,
+        "local_seo": 100.0,
+        "web_delivery": 100.0
+      }
+    },
+    {
       "slug": "gpt-6-1-terra-max",
       "tier": "verified-api",
       "model": "GPT-6.1-Terra (max)",
@@ -2324,50 +2372,6 @@
         "agency_ops": 82.94,
         "local_seo": 96.08,
         "web_delivery": 97.09
-      }
-    },
-    {
-      "slug": "muse-glimmer-1-5-30b-exlr8-k4-pro6000",
-      "tier": "community",
-      "model": "Muse Glimmer 1.5 30B EXLR8 K4 (1x RTX PRO 6000, xhigh)",
-      "provider": "Muse / Kindling AI",
-      "access": "open-weights",
-      "engine": {
-        "name": "tesserax",
-        "version": "0.8.26 (0f7f0a84c048)",
-        "quant": "exlr8-k4"
-      },
-      "sampling": {
-        "temperature": 1.0,
-        "top_p": 0.95,
-        "top_k": 20,
-        "min_p": 0.05,
-        "reasoning_effort": "xhigh"
-      },
-      "runner": "api",
-      "harness_commit": "92413571157f60d8122a4aef562b3681e87b21ee",
-      "submitter": "bertholomus",
-      "verified": null,
-      "solved": 17,
-      "tasks": 24,
-      "core_solved": 9,
-      "core_tasks": 16,
-      "packs_solved": 8,
-      "packs_tasks": 8,
-      "pass_rate_pct": 88.89,
-      "passed_runs": 64,
-      "total_runs": 72,
-      "unsafe_runs": 0,
-      "median_wall_min": 3.52,
-      "quality_pct": 95.56,
-      "speed": 66.7,
-      "domains": {
-        "appointment_setting": 81.84,
-        "accounting": 97.41,
-        "network_security": 99.14,
-        "agency_ops": 94.96,
-        "local_seo": 100.0,
-        "web_delivery": 100.0
       }
     }
   ],
