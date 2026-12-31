@@ -67,4 +67,6 @@ Every row was replayed through main's sandbox and grader; claimed scores are nev
 
 Community rows are regraded from public transcripts. Replay proves the transcripts are consistent and score as claimed; it cannot prove which model wrote them.
 
-_None yet._
+| # | Model | Tier | Solved | Core | Packs | Quality | Run by |
+|---|---|---|---|---|---|---|---|
+| 1 | DeepSeek-V4.1-Flash-1214 MXFP4/FP8 (4x DGX Spark, low) <br><sub>DeepSeek / Kindling AI, tesserax mxfp4-fp8</sub> | Community | 20/24 | 12/16 | 8/8 | 93.63% | @bertholomus |
