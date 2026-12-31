@@ -2248,6 +2248,82 @@
       }
     },
     {
+      "slug": "official-muse-glimmer-1-5-30b-exlr8-k3-tp1",
+      "track": "official",
+      "tier": "official",
+      "model": "Muse Glimmer 1.5 30B EXLR8 K3 (1x DGX Spark, xhigh)",
+      "provider": "Muse / Kindling AI",
+      "access": "open-weights",
+      "api_model_id": null,
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.26 (711d35061)",
+        "quant": "exlr8-k3"
+      },
+      "hardware": "1x DGX Spark (TP=1, EXLR8 K3, INT4 DFlash-2, 14.16M FP8 KV)",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.05,
+        "reasoning_effort": "xhigh"
+      },
+      "runner": "api",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "bertholomus",
+      "run_date": "2026-12-31",
+      "notes": "Kindling AI Official trusted team run by @bertholomus (PR #10) (strict replay verified, base config, k=3, 72 episodes, 0 api_error). Kindling AI official local 1x DGX Spark TP=1 run on tesserax 0.8.26 (commit 711d35061, kindlingai/muse-glimmer-1.5-30b-exlr8 manifest k3 + INT4 DFlash-2 speculative decoding meta-models/Muse-Glimmer-1.5-30B-assistant@f8417c12, 14.16M FP8 KV cache, 16 slots, dense=int8, prefix caching, reasoning_effort=xhigh with --preserve-reasoning, temperature=1.0, top_p=0.95, top_k=20, min_p=0.05, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 14,
+      "tasks": 24,
+      "core_solved": 9,
+      "core_tasks": 16,
+      "packs_solved": 5,
+      "packs_tasks": 8,
+      "pass_rate_pct": 86.11,
+      "passed_runs": 62,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 10.32,
+      "quality_pct": 96.59,
+      "quality_sd_pct": 0.9,
+      "speed": 22.8,
+      "domains": {
+        "appointment_setting": 88.78,
+        "accounting": 96.2,
+        "network_security": 99.24,
+        "agency_ops": 99.57,
+        "local_seo": 95.76,
+        "web_delivery": 100.0
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 95.95,
+            "solved": 19
+          },
+          {
+            "run": 2,
+            "quality_pct": 97.62,
+            "solved": 19
+          },
+          {
+            "run": 3,
+            "quality_pct": 96.2,
+            "solved": 18
+          }
+        ],
+        "quality_spread_pts": 1.67,
+        "quality_sd_pts": 0.74,
+        "solved_any_run": 22
+      },
+      "hf_repo": "kindlingai/muse-glimmer-1.5-30b-exlr8",
+      "hf_commit": "b29834a44f8ca7c15b0863c9fcc7ce7112391bf1"
+    },
+    {
       "slug": "official-deepseek-v4-pro-0813",
       "track": "official",
       "tier": "official",

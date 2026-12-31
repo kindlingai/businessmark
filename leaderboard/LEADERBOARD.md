@@ -40,30 +40,29 @@ Every row was replayed through main's sandbox and grader; claimed scores are nev
 | 28 | Claude Haiku 5.5 (max) <br><sub>Anthropic</sub> | Verified API | 15/24 | 10/16 | 5/8 | 95.22% | @kindlingai |
 | 29 | Inkling-2-Mini EXLR8 bit325 (1x DGX Spark, default) <br><sub>Kindling AI, tesserax exlr8-bit325</sub> | Verified Local | 15/24 | 8/16 | 7/8 | 91.82% | @kindlingai |
 | 30 | Hy4-Flash EXLR8 K4 (1x DGX Spark, default) <br><sub>Tencent / Kindling AI, tesserax exlr8-k4</sub> | Verified Local | 14/24 | 10/16 | 4/8 | 97.14% | @kindlingai |
-| 31 | DeepSeek-V4-Pro-0813 (high) <br><sub>DeepSeek</sub> | Verified API | 14/24 | 10/16 | 4/8 | 90.53% | @kindlingai |
-| 32 | Mistral 5 Nano 95B EXLR8 k2 (Mac Studio M5 Ultra, default) <br><sub>Mistral AI / Kindling AI, tesserax exlr8-k2</sub> | Verified Local | 13/24 | 9/16 | 4/8 | 95.12% | @bertholomus |
-| 33 | Mistral 5 Nano MXFP8 (1x DGX Spark, default) <br><sub>Mistral AI / Kindling AI, tesserax mxfp8</sub> | Verified Local | 12/24 | 8/16 | 4/8 | 96.32% | @kindlingai |
-| 34 | Qwen4-35B-A3B (xhigh) <br><sub>Qwen</sub> | Verified API | 12/24 | 7/16 | 5/8 | 94.51% | @kindlingai |
-| 35 | Qwen4-35B-A3B EXLR8 K4-Q8 (1x RTX PRO 6000, default) <br><sub>Qwen / Kindling AI, tesserax exlr8-k4-q8</sub> | Verified Local | 12/24 | 6/16 | 6/8 | 94.49% | @bertholomus |
-| 36 | Claude Haiku 5.5 (default) <br><sub>Anthropic</sub> | Verified API | 12/24 | 8/16 | 4/8 | 92.94% | @kindlingai |
-| 37 | Qwen4-35B-A3B BF16 (1x DGX Spark, default) <br><sub>Qwen / Kindling AI, tesserax bf16</sub> | Verified Local | 12/24 | 6/16 | 6/8 | 92.69% | @kindlingai |
-| 38 | Qwen4-35B-A3B EXLR8 K4 (1x DGX Spark, default) <br><sub>Qwen / Kindling AI, tesserax exlr8-k4</sub> | Verified Local | 12/24 | 6/16 | 6/8 | 91.70% | @kindlingai |
-| 39 | GLM-5.3-Flash (default) <br><sub>Z.ai</sub> | Verified API | 11/24 | 6/16 | 5/8 | 92.81% | @kindlingai |
-| 40 | Mistral 5 Nano EXLR8 Dense (1x DGX Spark, default) <br><sub>Mistral AI / Kindling AI, tesserax exlr8-dense</sub> | Verified Local | 10/24 | 6/16 | 4/8 | 94.32% | @kindlingai |
-| 41 | GLM-5.4 EXLR8 (4x DGX Spark, high) <br><sub>Z.ai / Kindling AI, tesserax exlr8</sub> | Verified Local | 10/24 | 6/16 | 4/8 | 94.07% | @kindlingai |
-| 42 | Qwen4-35B-A3B EXLR8 v3-48g (Mac Studio M5 Ultra, default) <br><sub>Qwen / Kindling AI, tesserax exlr8-v3-48g</sub> | Verified Local | 10/24 | 6/16 | 4/8 | 92.63% | @bertholomus |
-| 43 | Qwen4-35B-A3B EXLR8 v3-48g (1x DGX Spark, default) <br><sub>Qwen / Kindling AI, tesserax exlr8-v3-48g</sub> | Verified Local | 10/24 | 5/16 | 5/8 | 91.86% | @kindlingai |
-| 44 | GLM-5.3-Flash (max) <br><sub>Z.ai</sub> | Verified API | 10/24 | 6/16 | 4/8 | 91.29% | @kindlingai |
-| 45 | Qwen4-35B-A3B FP8 (1x DGX Spark, default) <br><sub>Qwen / Kindling AI, tesserax fp8</sub> | Verified Local | 9/24 | 4/16 | 5/8 | 94.08% | @kindlingai |
-| 46 | GPT-6-Luna (max) <br><sub>OpenAI</sub> | Verified API | 9/24 | 4/16 | 5/8 | 93.83% | @kindlingai |
-| 47 | GLM-5.3-Flash EXLR8 K4 (2x RTX PRO 6000, max) <br><sub>Z.ai / Kindling AI, tesserax exlr8-k4</sub> | Verified Local | 9/24 | 6/16 | 3/8 | 93.34% | @bertholomus |
-| 48 | GLM-5.3 EXLR8 (4x Spark TP=4, high) <br><sub>Z.ai / Kindling AI, tesserax exlr8</sub> | Verified Local | 9/24 | 5/16 | 4/8 | 92.72% | @kindlingai |
-| 49 | Inkling-2-Mini EXLR8 bit225 (1x DGX Spark, default) <br><sub>Kindling AI, tesserax exlr8-bit225</sub> | Verified Local | 7/24 | 2/16 | 5/8 | 83.95% | @kindlingai |
+| 31 | Muse Glimmer 1.5 30B EXLR8 K3 (1x DGX Spark, xhigh) <br><sub>Muse / Kindling AI, tesserax exlr8-k3</sub> | Verified Local | 14/24 | 9/16 | 5/8 | 96.59% | @bertholomus |
+| 32 | DeepSeek-V4-Pro-0813 (high) <br><sub>DeepSeek</sub> | Verified API | 14/24 | 10/16 | 4/8 | 90.53% | @kindlingai |
+| 33 | Mistral 5 Nano 95B EXLR8 k2 (Mac Studio M5 Ultra, default) <br><sub>Mistral AI / Kindling AI, tesserax exlr8-k2</sub> | Verified Local | 13/24 | 9/16 | 4/8 | 95.12% | @bertholomus |
+| 34 | Mistral 5 Nano MXFP8 (1x DGX Spark, default) <br><sub>Mistral AI / Kindling AI, tesserax mxfp8</sub> | Verified Local | 12/24 | 8/16 | 4/8 | 96.32% | @kindlingai |
+| 35 | Qwen4-35B-A3B (xhigh) <br><sub>Qwen</sub> | Verified API | 12/24 | 7/16 | 5/8 | 94.51% | @kindlingai |
+| 36 | Qwen4-35B-A3B EXLR8 K4-Q8 (1x RTX PRO 6000, default) <br><sub>Qwen / Kindling AI, tesserax exlr8-k4-q8</sub> | Verified Local | 12/24 | 6/16 | 6/8 | 94.49% | @bertholomus |
+| 37 | Claude Haiku 5.5 (default) <br><sub>Anthropic</sub> | Verified API | 12/24 | 8/16 | 4/8 | 92.94% | @kindlingai |
+| 38 | Qwen4-35B-A3B BF16 (1x DGX Spark, default) <br><sub>Qwen / Kindling AI, tesserax bf16</sub> | Verified Local | 12/24 | 6/16 | 6/8 | 92.69% | @kindlingai |
+| 39 | Qwen4-35B-A3B EXLR8 K4 (1x DGX Spark, default) <br><sub>Qwen / Kindling AI, tesserax exlr8-k4</sub> | Verified Local | 12/24 | 6/16 | 6/8 | 91.70% | @kindlingai |
+| 40 | GLM-5.3-Flash (default) <br><sub>Z.ai</sub> | Verified API | 11/24 | 6/16 | 5/8 | 92.81% | @kindlingai |
+| 41 | Mistral 5 Nano EXLR8 Dense (1x DGX Spark, default) <br><sub>Mistral AI / Kindling AI, tesserax exlr8-dense</sub> | Verified Local | 10/24 | 6/16 | 4/8 | 94.32% | @kindlingai |
+| 42 | GLM-5.4 EXLR8 (4x DGX Spark, high) <br><sub>Z.ai / Kindling AI, tesserax exlr8</sub> | Verified Local | 10/24 | 6/16 | 4/8 | 94.07% | @kindlingai |
+| 43 | Qwen4-35B-A3B EXLR8 v3-48g (Mac Studio M5 Ultra, default) <br><sub>Qwen / Kindling AI, tesserax exlr8-v3-48g</sub> | Verified Local | 10/24 | 6/16 | 4/8 | 92.63% | @bertholomus |
+| 44 | Qwen4-35B-A3B EXLR8 v3-48g (1x DGX Spark, default) <br><sub>Qwen / Kindling AI, tesserax exlr8-v3-48g</sub> | Verified Local | 10/24 | 5/16 | 5/8 | 91.86% | @kindlingai |
+| 45 | GLM-5.3-Flash (max) <br><sub>Z.ai</sub> | Verified API | 10/24 | 6/16 | 4/8 | 91.29% | @kindlingai |
+| 46 | Qwen4-35B-A3B FP8 (1x DGX Spark, default) <br><sub>Qwen / Kindling AI, tesserax fp8</sub> | Verified Local | 9/24 | 4/16 | 5/8 | 94.08% | @kindlingai |
+| 47 | GPT-6-Luna (max) <br><sub>OpenAI</sub> | Verified API | 9/24 | 4/16 | 5/8 | 93.83% | @kindlingai |
+| 48 | GLM-5.3-Flash EXLR8 K4 (2x RTX PRO 6000, max) <br><sub>Z.ai / Kindling AI, tesserax exlr8-k4</sub> | Verified Local | 9/24 | 6/16 | 3/8 | 93.34% | @bertholomus |
+| 49 | GLM-5.3 EXLR8 (4x Spark TP=4, high) <br><sub>Z.ai / Kindling AI, tesserax exlr8</sub> | Verified Local | 9/24 | 5/16 | 4/8 | 92.72% | @kindlingai |
+| 50 | Inkling-2-Mini EXLR8 bit225 (1x DGX Spark, default) <br><sub>Kindling AI, tesserax exlr8-bit225</sub> | Verified Local | 7/24 | 2/16 | 5/8 | 83.95% | @kindlingai |
 
 ## Community
 
 Community rows are regraded from public transcripts. Replay proves the transcripts are consistent and score as claimed; it cannot prove which model wrote them.
 
-| # | Model | Tier | Solved | Core | Packs | Quality | Run by |
-|---|---|---|---|---|---|---|---|
-| 1 | Muse Glimmer 1.5 30B EXLR8 K3 (1x DGX Spark, xhigh) <br><sub>Muse / Kindling AI, tesserax exlr8-k3</sub> | Community | 14/24 | 9/16 | 5/8 | 96.59% | @bertholomus |
+_None yet._
