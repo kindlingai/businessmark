@@ -1336,6 +1336,82 @@
       }
     },
     {
+      "slug": "official-deepseek-v4-1-flash-1214-mxfp4-pro6000-4x",
+      "track": "official",
+      "tier": "official",
+      "model": "DeepSeek-V4.1-Flash-1214 MXFP4/FP8 (4x RTX PRO 6000, low)",
+      "provider": "DeepSeek / Kindling AI",
+      "access": "open-weights",
+      "api_model_id": null,
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.26 (0f7f0a84c048)",
+        "quant": "mxfp4-fp8"
+      },
+      "hardware": "4x RTX PRO 6000 Blackwell (TP=4 PCIe P2P, MXFP4/FP8, 3L MTP, 3.15M NVFP4 KV)",
+      "sampling": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.05,
+        "reasoning_effort": "low"
+      },
+      "runner": "api",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "bertholomus",
+      "run_date": "2026-12-31",
+      "notes": "Kindling AI Official trusted team run by @bertholomus (PR #11) (strict replay verified, base config, k=3, 72 episodes, 0 api_error). Kindling AI official local 4x RTX PRO 6000 Blackwell TP=4 PCIe P2P run on tesserax 0.8.26 (commit 0f7f0a84c048, deepseek-ai/DeepSeek-V4.1-Flash-1214 native MXFP4/MXFP8 weights with int4_g32_bf16 LM head, 3L MTP speculative decoding, 3.15M NVFP4 KV cache, 64 slots, prefix caching, server default reasoning_effort=low with --preserve-reasoning, temperature=0.6, top_p=0.95, top_k=20, min_p=0.05, base config, k=3, 72 episodes, 0 api_error).",
+      "solved": 18,
+      "tasks": 24,
+      "core_solved": 11,
+      "core_tasks": 16,
+      "packs_solved": 7,
+      "packs_tasks": 8,
+      "pass_rate_pct": 90.28,
+      "passed_runs": 65,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 5.08,
+      "quality_pct": 94.63,
+      "quality_sd_pct": 0.37,
+      "speed": 40.8,
+      "domains": {
+        "appointment_setting": 96.21,
+        "accounting": 98.67,
+        "network_security": 74.89,
+        "agency_ops": 99.67,
+        "local_seo": 98.33,
+        "web_delivery": 100.0
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 95.02,
+            "solved": 21
+          },
+          {
+            "run": 2,
+            "quality_pct": 94.56,
+            "solved": 19
+          },
+          {
+            "run": 3,
+            "quality_pct": 94.3,
+            "solved": 21
+          }
+        ],
+        "quality_spread_pts": 0.72,
+        "quality_sd_pts": 0.3,
+        "solved_any_run": 22
+      },
+      "hf_repo": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "hf_commit": "1589ebaad349c28fa53ee02584ff0b48c1728522"
+    },
+    {
       "slug": "official-deepseek-v4-1-flash-4xspark-vbw",
       "track": "official",
       "tier": "official",
