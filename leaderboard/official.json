@@ -2909,6 +2909,75 @@
       }
     },
     {
+      "slug": "official-muse-glimmer-1-5-30b-vbw",
+      "track": "official",
+      "tier": "official",
+      "model": "Muse Glimmer 1.5 30B (VBW, xhigh)",
+      "provider": "Meta",
+      "access": "api",
+      "api_model_id": "meta/muse-glimmer-1.5",
+      "engine": null,
+      "hardware": "Cloud API (FP4)",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 64,
+        "reasoning_effort": "xhigh"
+      },
+      "runner": "api",
+      "config": "verify-before-write",
+      "suite_label": "Official suite",
+      "submitter": "kindlingai",
+      "run_date": "2026-12-31",
+      "notes": "Kindling AI Official 24-task Cloud API run with verify-before-write system prompt (FP4, temperature=1.0, top_p=0.95, top_k=64, reasoning effort=xhigh, streaming, k=3, 72 episodes, 0 api_error).",
+      "solved": 12,
+      "tasks": 24,
+      "core_solved": 8,
+      "core_tasks": 16,
+      "packs_solved": 4,
+      "packs_tasks": 8,
+      "pass_rate_pct": 80.56,
+      "passed_runs": 58,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 1.03,
+      "quality_pct": 95.77,
+      "quality_sd_pct": 0.92,
+      "speed": 239.7,
+      "domains": {
+        "appointment_setting": 86.95,
+        "accounting": 96.12,
+        "network_security": 98.63,
+        "agency_ops": 99.6,
+        "local_seo": 93.33,
+        "web_delivery": 100.0
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 96.42,
+            "solved": 17
+          },
+          {
+            "run": 2,
+            "quality_pct": 96.18,
+            "solved": 19
+          },
+          {
+            "run": 3,
+            "quality_pct": 94.72,
+            "solved": 14
+          }
+        ],
+        "quality_spread_pts": 1.7,
+        "quality_sd_pts": 0.75,
+        "solved_any_run": 21
+      }
+    },
+    {
       "slug": "official-qwen4-35b-a3b-exlr8-k4-q8-pro6000",
       "track": "official",
       "tier": "official",
