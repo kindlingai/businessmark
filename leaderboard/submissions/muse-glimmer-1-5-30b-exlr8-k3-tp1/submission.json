@@ -1,7 +1,7 @@
 {
   "slug": "muse-glimmer-1-5-30b-exlr8-k3-tp1",
   "model": {
-    "name": "Muse Glimmer 1.5 30B EXLR8 K3 (1x DGX Spark, default)",
+    "name": "Muse Glimmer 1.5 30B EXLR8 K3 (1x DGX Spark, xhigh)",
     "provider": "Muse / Kindling AI",
     "access": "open-weights",
     "hf_repo": "kindlingai/muse-glimmer-1.5-30b-exlr8",
