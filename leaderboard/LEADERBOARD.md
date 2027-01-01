@@ -69,4 +69,6 @@ Every row was replayed through main's sandbox and grader; claimed scores are nev
 
 Community rows are regraded from public transcripts. Replay proves the transcripts are consistent and score as claimed; it cannot prove which model wrote them.
 
-_None yet._
+| # | Model | Tier | Solved | Core | Packs | Quality | Run by |
+|---|---|---|---|---|---|---|---|
+| 1 | DeepSeek-V4.1-Flash-1214 EXLR8 K3 (Mac Studio M5 Ultra, low) <br><sub>DeepSeek / Kindling AI, tesserax exlr8-k3</sub> | Community | 19/24 | 12/16 | 7/8 | 94.58% | @bertholomus |

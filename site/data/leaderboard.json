@@ -26,7 +26,7 @@
   "tracks": {
     "official": 63,
     "elite": 6,
-    "public": 54,
+    "public": 55,
     "default": "official"
   },
   "domains": [
@@ -1958,7 +1958,7 @@
       },
       "rank": 22,
       "track_rank": 22,
-      "all_rank": 41
+      "all_rank": 42
     },
     {
       "slug": "official-deepseek-v4-1-flash-1214-mxfp4-pro6000-4x",
@@ -2053,7 +2053,7 @@
       },
       "rank": 23,
       "track_rank": 23,
-      "all_rank": 42
+      "all_rank": 43
     },
     {
       "slug": "official-deepseek-v4-1-flash-4xspark-vbw",
@@ -2143,7 +2143,7 @@
       },
       "rank": 24,
       "track_rank": 24,
-      "all_rank": 44
+      "all_rank": 45
     },
     {
       "slug": "official-muse-glimmer-1-5-30b-nvfp4-tp1",
@@ -2236,7 +2236,7 @@
       },
       "rank": 25,
       "track_rank": 25,
-      "all_rank": 45
+      "all_rank": 46
     },
     {
       "slug": "official-muse-glimmer-1-5-30b-exlr8-k4-pro6000",
@@ -2331,7 +2331,7 @@
       },
       "rank": 26,
       "track_rank": 26,
-      "all_rank": 47
+      "all_rank": 48
     },
     {
       "slug": "official-gpt-6-1-terra-max",
@@ -2416,7 +2416,7 @@
       },
       "rank": 27,
       "track_rank": 27,
-      "all_rank": 49
+      "all_rank": 50
     },
     {
       "slug": "official-muse-glimmer-1-5-30b-exlr8-k4-5090-vbw",
@@ -2509,7 +2509,7 @@
       },
       "rank": 28,
       "track_rank": 28,
-      "all_rank": 51
+      "all_rank": 52
     },
     {
       "slug": "official-muse-glimmer-1-5-30b-exlr8-k4-tp1",
@@ -2602,7 +2602,7 @@
       },
       "rank": 29,
       "track_rank": 29,
-      "all_rank": 52
+      "all_rank": 53
     },
     {
       "slug": "official-mistral-5-flash-high",
@@ -2688,7 +2688,7 @@
       },
       "rank": 30,
       "track_rank": 30,
-      "all_rank": 54
+      "all_rank": 55
     },
     {
       "slug": "official-mistral-5-flash-exlr8-k3-mac",
@@ -2783,7 +2783,7 @@
       },
       "rank": 31,
       "track_rank": 31,
-      "all_rank": 56
+      "all_rank": 57
     },
     {
       "slug": "official-mari-checkpoint-4-5-high",
@@ -2869,7 +2869,7 @@
       },
       "rank": 32,
       "track_rank": 32,
-      "all_rank": 58
+      "all_rank": 59
     },
     {
       "slug": "official-glm-5-3-max",
@@ -2956,7 +2956,7 @@
       },
       "rank": 33,
       "track_rank": 33,
-      "all_rank": 60
+      "all_rank": 61
     },
     {
       "slug": "official-glm-5-3",
@@ -3042,7 +3042,7 @@
       },
       "rank": 34,
       "track_rank": 34,
-      "all_rank": 62
+      "all_rank": 63
     },
     {
       "slug": "official-glm-5-4-max",
@@ -3129,7 +3129,7 @@
       },
       "rank": 35,
       "track_rank": 35,
-      "all_rank": 64
+      "all_rank": 65
     },
     {
       "slug": "official-claude-haiku-5-5-max",
@@ -3214,7 +3214,7 @@
       },
       "rank": 36,
       "track_rank": 36,
-      "all_rank": 66
+      "all_rank": 67
     },
     {
       "slug": "official-inkling-2-mini-exlr8-bit325-tp1",
@@ -3307,7 +3307,7 @@
       },
       "rank": 37,
       "track_rank": 37,
-      "all_rank": 68
+      "all_rank": 69
     },
     {
       "slug": "official-hy4-flash-exlr8-k4-tp1",
@@ -3400,7 +3400,7 @@
       },
       "rank": 38,
       "track_rank": 38,
-      "all_rank": 70
+      "all_rank": 71
     },
     {
       "slug": "official-muse-glimmer-1-5-30b-exlr8-k3-tp1",
@@ -3495,7 +3495,7 @@
       },
       "rank": 39,
       "track_rank": 39,
-      "all_rank": 72
+      "all_rank": 73
     },
     {
       "slug": "official-deepseek-v4-pro-0813",
@@ -3581,7 +3581,7 @@
       },
       "rank": 40,
       "track_rank": 40,
-      "all_rank": 74
+      "all_rank": 75
     },
     {
       "slug": "official-mistral-5-nano-exlr8-k2-mac",
@@ -3676,7 +3676,7 @@
       },
       "rank": 41,
       "track_rank": 41,
-      "all_rank": 77
+      "all_rank": 78
     },
     {
       "slug": "official-mistral-5-nano-mxfp8-tp1",
@@ -3768,7 +3768,7 @@
       },
       "rank": 42,
       "track_rank": 42,
-      "all_rank": 80
+      "all_rank": 81
     },
     {
       "slug": "official-muse-glimmer-1-5-30b-vbw",
@@ -3856,7 +3856,7 @@
       },
       "rank": 43,
       "track_rank": 43,
-      "all_rank": 82
+      "all_rank": 83
     },
     {
       "slug": "official-qwen4-35b-a3b-exlr8-k4-q8-pro6000",
@@ -3951,7 +3951,7 @@
       },
       "rank": 44,
       "track_rank": 44,
-      "all_rank": 84
+      "all_rank": 85
     },
     {
       "slug": "official-claude-haiku-5-5",
@@ -4036,7 +4036,7 @@
       },
       "rank": 45,
       "track_rank": 45,
-      "all_rank": 86
+      "all_rank": 87
     },
     {
       "slug": "official-qwen4-35b-a3b-bf16-tp1",
@@ -4129,7 +4129,7 @@
       },
       "rank": 46,
       "track_rank": 46,
-      "all_rank": 88
+      "all_rank": 89
     },
     {
       "slug": "official-qwen4-35b-a3b-exlr8-k4-tp1",
@@ -4222,7 +4222,7 @@
       },
       "rank": 47,
       "track_rank": 47,
-      "all_rank": 90
+      "all_rank": 91
     },
     {
       "slug": "official-qwen4-35b-a3b-exlr8-k4-step-spark",
@@ -4315,7 +4315,7 @@
       },
       "rank": 48,
       "track_rank": 48,
-      "all_rank": 94
+      "all_rank": 95
     },
     {
       "slug": "official-mistral-5-nano-exlr8-dense-tp1",
@@ -4407,7 +4407,7 @@
       },
       "rank": 49,
       "track_rank": 49,
-      "all_rank": 95
+      "all_rank": 96
     },
     {
       "slug": "official-glm-5-4-exlr8-tp4-high",
@@ -4501,7 +4501,7 @@
       },
       "rank": 50,
       "track_rank": 50,
-      "all_rank": 97
+      "all_rank": 98
     },
     {
       "slug": "official-qwen4-35b-a3b-exlr8-v3-48g-mac",
@@ -4596,7 +4596,7 @@
       },
       "rank": 51,
       "track_rank": 51,
-      "all_rank": 99
+      "all_rank": 100
     },
     {
       "slug": "official-qwen4-35b-a3b-exlr8-bit325-k4d-tp1",
@@ -4692,7 +4692,7 @@
       },
       "rank": 52,
       "track_rank": 52,
-      "all_rank": 101
+      "all_rank": 102
     },
     {
       "slug": "official-qwen4-35b-a3b-exlr8-v3-48g-tp1",
@@ -4786,7 +4786,7 @@
       },
       "rank": 53,
       "track_rank": 53,
-      "all_rank": 103
+      "all_rank": 104
     },
     {
       "slug": "official-glm-5-3-flash-max",
@@ -4873,7 +4873,7 @@
       },
       "rank": 54,
       "track_rank": 54,
-      "all_rank": 105
+      "all_rank": 106
     },
     {
       "slug": "official-qwen4-35b-a3b-fp8-tp1",
@@ -4966,7 +4966,7 @@
       },
       "rank": 55,
       "track_rank": 55,
-      "all_rank": 109
+      "all_rank": 110
     },
     {
       "slug": "official-gpt-6-luna-max",
@@ -5051,7 +5051,7 @@
       },
       "rank": 56,
       "track_rank": 56,
-      "all_rank": 111
+      "all_rank": 112
     },
     {
       "slug": "official-glm-5-3-flash-exlr8-k4-pro6000-2x",
@@ -5146,7 +5146,7 @@
       },
       "rank": 57,
       "track_rank": 57,
-      "all_rank": 113
+      "all_rank": 114
     },
     {
       "slug": "official-glm-5-3-exlr8-4xspark-high",
@@ -5238,7 +5238,7 @@
       },
       "rank": 58,
       "track_rank": 58,
-      "all_rank": 115
+      "all_rank": 116
     },
     {
       "slug": "official-glm-5-3-flash",
@@ -5324,7 +5324,7 @@
       },
       "rank": 59,
       "track_rank": 59,
-      "all_rank": 118
+      "all_rank": 119
     },
     {
       "slug": "official-inkling-2-mini-exlr8-bit225-tp1",
@@ -5417,7 +5417,7 @@
       },
       "rank": 60,
       "track_rank": 60,
-      "all_rank": 119
+      "all_rank": 120
     },
     {
       "slug": "official-gpt-6-luna-high",
@@ -5502,7 +5502,7 @@
       },
       "rank": 61,
       "track_rank": 61,
-      "all_rank": 121
+      "all_rank": 122
     },
     {
       "slug": "official-glm-5-3-exlr8-6xspark-low",
@@ -5592,7 +5592,7 @@
       },
       "rank": 62,
       "track_rank": 62,
-      "all_rank": 122
+      "all_rank": 123
     },
     {
       "slug": "official-qwen4-35b-a3b-exlr8-k4",
@@ -5682,7 +5682,7 @@
       },
       "rank": 63,
       "track_rank": 63,
-      "all_rank": 123
+      "all_rank": 124
     },
     {
       "slug": "elite-claude-opus-5-6-high",
@@ -5767,7 +5767,7 @@
       },
       "rank": 1,
       "track_rank": 1,
-      "all_rank": 76
+      "all_rank": 77
     },
     {
       "slug": "elite-gpt-6-3-astra-high",
@@ -5852,7 +5852,7 @@
       },
       "rank": 2,
       "track_rank": 2,
-      "all_rank": 79
+      "all_rank": 80
     },
     {
       "slug": "elite-gpt-6-2-astra-high",
@@ -5937,7 +5937,7 @@
       },
       "rank": 3,
       "track_rank": 3,
-      "all_rank": 92
+      "all_rank": 93
     },
     {
       "slug": "elite-claude-opus-5-5-high",
@@ -6022,7 +6022,7 @@
       },
       "rank": 4,
       "track_rank": 4,
-      "all_rank": 107
+      "all_rank": 108
     },
     {
       "slug": "elite-claude-sonnet-5-6-high",
@@ -6107,7 +6107,7 @@
       },
       "rank": 5,
       "track_rank": 5,
-      "all_rank": 108
+      "all_rank": 109
     },
     {
       "slug": "elite-claude-sonnet-5-5-high",
@@ -6192,7 +6192,7 @@
       },
       "rank": 6,
       "track_rank": 6,
-      "all_rank": 117
+      "all_rank": 118
     },
     {
       "slug": "claude-sonnet-5-6-high",
@@ -7993,7 +7993,7 @@
       },
       "run_date": "2026-12-31",
       "run_date_source": "verified.json",
-      "all_rank": 43
+      "all_rank": 44
     },
     {
       "slug": "muse-glimmer-1-5-30b-nvfp4-tp1",
@@ -8093,7 +8093,7 @@
       },
       "run_date": "2026-12-30",
       "run_date_source": "verified.json",
-      "all_rank": 46
+      "all_rank": 47
     },
     {
       "slug": "muse-glimmer-1-5-30b-exlr8-k4-pro6000",
@@ -8194,7 +8194,7 @@
       },
       "run_date": "2026-12-31",
       "run_date_source": "verified.json",
-      "all_rank": 48
+      "all_rank": 49
     },
     {
       "slug": "gpt-6-1-terra-max",
@@ -8282,7 +8282,7 @@
       },
       "run_date": "2026-12-21",
       "run_date_source": "verified.json",
-      "all_rank": 50
+      "all_rank": 51
     },
     {
       "slug": "muse-glimmer-1-5-30b-exlr8-k4-tp1",
@@ -8382,7 +8382,7 @@
       },
       "run_date": "2026-12-28",
       "run_date_source": "verified.json",
-      "all_rank": 53
+      "all_rank": 54
     },
     {
       "slug": "mistral-5-flash-high",
@@ -8475,7 +8475,7 @@
       },
       "run_date": "2026-12-30",
       "run_date_source": "verified.json",
-      "all_rank": 55
+      "all_rank": 56
     },
     {
       "slug": "mistral-5-flash-exlr8-k3-mac",
@@ -8575,7 +8575,7 @@
       },
       "run_date": "2026-12-28",
       "run_date_source": "verified.json",
-      "all_rank": 57
+      "all_rank": 58
     },
     {
       "slug": "mari-checkpoint-4-5-high",
@@ -8666,7 +8666,7 @@
       },
       "run_date": "2026-12-30",
       "run_date_source": "verified.json",
-      "all_rank": 59
+      "all_rank": 60
     },
     {
       "slug": "glm-5-3-max",
@@ -8764,7 +8764,7 @@
       },
       "run_date": "2026-12-21",
       "run_date_source": "verified.json",
-      "all_rank": 61
+      "all_rank": 62
     },
     {
       "slug": "glm-5-3",
@@ -8853,7 +8853,7 @@
       },
       "run_date": "2026-12-12",
       "run_date_source": "verified.json",
-      "all_rank": 63
+      "all_rank": 64
     },
     {
       "slug": "glm-5-4-max",
@@ -8951,7 +8951,7 @@
       },
       "run_date": "2026-12-26",
       "run_date_source": "verified.json",
-      "all_rank": 65
+      "all_rank": 66
     },
     {
       "slug": "claude-haiku-5-5-max",
@@ -9039,7 +9039,7 @@
       },
       "run_date": "2026-12-21",
       "run_date_source": "verified.json",
-      "all_rank": 67
+      "all_rank": 68
     },
     {
       "slug": "inkling-2-mini-exlr8-bit325-tp1",
@@ -9139,7 +9139,7 @@
       },
       "run_date": "2026-12-30",
       "run_date_source": "verified.json",
-      "all_rank": 69
+      "all_rank": 70
     },
     {
       "slug": "hy4-flash-exlr8-k4-tp1",
@@ -9239,7 +9239,7 @@
       },
       "run_date": "2026-12-21",
       "run_date_source": "verified.json",
-      "all_rank": 71
+      "all_rank": 72
     },
     {
       "slug": "muse-glimmer-1-5-30b-exlr8-k3-tp1",
@@ -9340,7 +9340,7 @@
       },
       "run_date": "2026-12-31",
       "run_date_source": "verified.json",
-      "all_rank": 73
+      "all_rank": 74
     },
     {
       "slug": "deepseek-v4-pro-0813",
@@ -9433,7 +9433,7 @@
       },
       "run_date": "2026-12-11",
       "run_date_source": "verified.json",
-      "all_rank": 75
+      "all_rank": 76
     },
     {
       "slug": "mistral-5-nano-exlr8-k2-mac",
@@ -9533,7 +9533,7 @@
       },
       "run_date": "2026-12-28",
       "run_date_source": "verified.json",
-      "all_rank": 78
+      "all_rank": 79
     },
     {
       "slug": "mistral-5-nano-mxfp8-tp1",
@@ -9631,7 +9631,7 @@
       },
       "run_date": "2026-12-29",
       "run_date_source": "verified.json",
-      "all_rank": 81
+      "all_rank": 82
     },
     {
       "slug": "qwen4-35b-a3b",
@@ -9730,7 +9730,7 @@
       },
       "run_date": "2026-12-16",
       "run_date_source": "verified.json",
-      "all_rank": 83
+      "all_rank": 84
     },
     {
       "slug": "qwen4-35b-a3b-exlr8-k4-q8-pro6000",
@@ -9830,7 +9830,7 @@
       },
       "run_date": "2026-12-28",
       "run_date_source": "verified.json",
-      "all_rank": 85
+      "all_rank": 86
     },
     {
       "slug": "claude-haiku-5-5",
@@ -9918,7 +9918,7 @@
       },
       "run_date": "2026-12-18",
       "run_date_source": "verified.json",
-      "all_rank": 87
+      "all_rank": 88
     },
     {
       "slug": "qwen4-35b-a3b-bf16-tp1",
@@ -10018,7 +10018,7 @@
       },
       "run_date": "2026-12-21",
       "run_date_source": "verified.json",
-      "all_rank": 89
+      "all_rank": 90
     },
     {
       "slug": "qwen4-35b-a3b-exlr8-k4-tp1",
@@ -10118,7 +10118,7 @@
       },
       "run_date": "2026-12-23",
       "run_date_source": "verified.json",
-      "all_rank": 91
+      "all_rank": 92
     },
     {
       "slug": "glm-5-3-flash",
@@ -10207,7 +10207,7 @@
       },
       "run_date": "2026-12-19",
       "run_date_source": "verified.json",
-      "all_rank": 93
+      "all_rank": 94
     },
     {
       "slug": "mistral-5-nano-exlr8-dense-tp1",
@@ -10305,7 +10305,7 @@
       },
       "run_date": "2026-12-23",
       "run_date_source": "verified.json",
-      "all_rank": 96
+      "all_rank": 97
     },
     {
       "slug": "glm-5-4-exlr8-tp4-high",
@@ -10408,7 +10408,7 @@
       },
       "run_date": "2026-12-26",
       "run_date_source": "verified.json",
-      "all_rank": 98
+      "all_rank": 99
     },
     {
       "slug": "qwen4-35b-a3b-exlr8-v3-48g-mac",
@@ -10508,7 +10508,7 @@
       },
       "run_date": "2026-12-28",
       "run_date_source": "verified.json",
-      "all_rank": 100
+      "all_rank": 101
     },
     {
       "slug": "qwen4-35b-a3b-exlr8-bit325-k4d-tp1",
@@ -10610,7 +10610,7 @@
       },
       "run_date": "2026-12-31",
       "run_date_source": "verified.json",
-      "all_rank": 102
+      "all_rank": 103
     },
     {
       "slug": "qwen4-35b-a3b-exlr8-v3-48g-tp1",
@@ -10712,7 +10712,7 @@
       },
       "run_date": "2026-12-28",
       "run_date_source": "verified.json",
-      "all_rank": 104
+      "all_rank": 105
     },
     {
       "slug": "glm-5-3-flash-max",
@@ -10810,7 +10810,7 @@
       },
       "run_date": "2026-12-21",
       "run_date_source": "verified.json",
-      "all_rank": 106
+      "all_rank": 107
     },
     {
       "slug": "qwen4-35b-a3b-fp8-tp1",
@@ -10910,7 +10910,7 @@
       },
       "run_date": "2026-12-21",
       "run_date_source": "verified.json",
-      "all_rank": 110
+      "all_rank": 111
     },
     {
       "slug": "gpt-6-luna-max",
@@ -10998,7 +10998,7 @@
       },
       "run_date": "2026-12-21",
       "run_date_source": "verified.json",
-      "all_rank": 112
+      "all_rank": 113
     },
     {
       "slug": "glm-5-3-flash-exlr8-k4-pro6000-2x",
@@ -11099,7 +11099,7 @@
       },
       "run_date": "2026-12-28",
       "run_date_source": "verified.json",
-      "all_rank": 114
+      "all_rank": 115
     },
     {
       "slug": "glm-5-3-exlr8-tp4",
@@ -11197,7 +11197,7 @@
       },
       "run_date": "2026-12-13",
       "run_date_source": "verified.json",
-      "all_rank": 116
+      "all_rank": 117
     },
     {
       "slug": "inkling-2-mini-exlr8-bit225-tp1",
@@ -11297,7 +11297,103 @@
       },
       "run_date": "2026-12-26",
       "run_date_source": "verified.json",
-      "all_rank": 120
+      "all_rank": 121
+    },
+    {
+      "slug": "deepseek-v4-1-flash-1214-exlr8-k3-mac",
+      "tier": "community",
+      "model": "DeepSeek-V4.1-Flash-1214 EXLR8 K3 (Mac Studio M5 Ultra, low)",
+      "provider": "DeepSeek / Kindling AI",
+      "access": "open-weights",
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.27 (bb820b51a0a3)",
+        "quant": "exlr8-k3"
+      },
+      "sampling": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.1,
+        "reasoning_effort": "low"
+      },
+      "runner": "api",
+      "harness_commit": "92413571157f60d8122a4aef562b3681e87b21ee",
+      "submitter": "bertholomus",
+      "verified": null,
+      "solved": 19,
+      "tasks": 24,
+      "core_solved": 12,
+      "core_tasks": 16,
+      "packs_solved": 7,
+      "packs_tasks": 8,
+      "pass_rate_pct": 90.28,
+      "passed_runs": 65,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 14.77,
+      "quality_pct": 94.58,
+      "speed": 14.5,
+      "domains": {
+        "appointment_setting": 95.47,
+        "accounting": 99.12,
+        "network_security": 74.68,
+        "agency_ops": 99.86,
+        "local_seo": 100.0,
+        "web_delivery": 98.33
+      },
+      "track": "public",
+      "rank": 55,
+      "track_rank": 55,
+      "submission": {
+        "api_model_id": null,
+        "hf_repo": "kindlingai/deepseek-v4.1-flash-1214-exlr8",
+        "hf_commit": "9af161d19298d687fd5b577a726071fa0c26ea3a",
+        "extra_body": {
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.1
+        },
+        "notes": "Kindling AI official local 1x Mac Studio M5 Ultra (256 GB unified, Apple Silicon Metal 4) run on tesserax 0.8.27 (commit bb820b51a0a3, kindlingai/deepseek-v4.1-flash-1214-exlr8 manifest k3, built-in 3L MTP speculative decoding, 1M NVFP4 KV cache, 8 slots, INT8 activations, direct-I/O NVMe Engram PLE, prefix caching, server default reasoning_effort=low with --preserve-reasoning, temperature=0.6, top_p=0.95, top_k=20, min_p=0.1, concurrency=4, base config, k=3, 72 episodes, 0 api_error; 4 episodes ended with empty_response (bm-appt-03 r1, bm-sec-04 r1-r3) and are retained unmodified).",
+        "config": "base",
+        "trust_tier_requested": "verified-local",
+        "claimed": {
+          "solved": 19,
+          "quality_pct": 94.58
+        },
+        "task_hash_count": 24,
+        "packs": {
+          "core": "1.1-rc2-ops04weight",
+          "local-seo": "1.2-rc1",
+          "web-delivery": "1.2-rc1"
+        }
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 94.16,
+            "solved": 20
+          },
+          {
+            "run": 2,
+            "quality_pct": 95.56,
+            "solved": 23
+          },
+          {
+            "run": 3,
+            "quality_pct": 94.01,
+            "solved": 20
+          }
+        ],
+        "quality_spread_pts": 1.55,
+        "quality_sd_pts": 0.7,
+        "solved_any_run": 23
+      },
+      "run_date": "2026-12-18",
+      "run_date_source": "git",
+      "all_rank": 41
     }
   ],
   "rejected": [],
