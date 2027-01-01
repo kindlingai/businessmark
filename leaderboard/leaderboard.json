@@ -784,6 +784,54 @@
       }
     },
     {
+      "slug": "deepseek-v4-1-flash-1214-exlr8-k3-mac",
+      "tier": "verified-local",
+      "model": "DeepSeek-V4.1-Flash-1214 EXLR8 K3 (Mac Studio M5 Ultra, low)",
+      "provider": "DeepSeek / Kindling AI",
+      "access": "open-weights",
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.27 (bb820b51a0a3)",
+        "quant": "exlr8-k3"
+      },
+      "sampling": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.1,
+        "reasoning_effort": "low"
+      },
+      "runner": "api",
+      "harness_commit": "92413571157f60d8122a4aef562b3681e87b21ee",
+      "submitter": "bertholomus",
+      "verified": {
+        "tier": "verified-local",
+        "date": "2027-01-01",
+        "note": "Kindling AI Official trusted team run by @bertholomus (PR #15) (strict replay verified, base config, 72 episodes, 0 api_error; promoted under S87)."
+      },
+      "solved": 19,
+      "tasks": 24,
+      "core_solved": 12,
+      "core_tasks": 16,
+      "packs_solved": 7,
+      "packs_tasks": 8,
+      "pass_rate_pct": 90.28,
+      "passed_runs": 65,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 14.77,
+      "quality_pct": 94.58,
+      "speed": 14.5,
+      "domains": {
+        "appointment_setting": 95.47,
+        "accounting": 99.12,
+        "network_security": 74.68,
+        "agency_ops": 99.86,
+        "local_seo": 100.0,
+        "web_delivery": 98.33
+      }
+    },
+    {
       "slug": "deepseek-v4-1-flash-1214-mxfp4-pro6000-4x",
       "tier": "verified-local",
       "model": "DeepSeek-V4.1-Flash-1214 MXFP4/FP8 (4x RTX PRO 6000, low)",
@@ -2372,50 +2420,6 @@
         "agency_ops": 82.94,
         "local_seo": 96.08,
         "web_delivery": 97.09
-      }
-    },
-    {
-      "slug": "deepseek-v4-1-flash-1214-exlr8-k3-mac",
-      "tier": "community",
-      "model": "DeepSeek-V4.1-Flash-1214 EXLR8 K3 (Mac Studio M5 Ultra, low)",
-      "provider": "DeepSeek / Kindling AI",
-      "access": "open-weights",
-      "engine": {
-        "name": "tesserax",
-        "version": "0.8.27 (bb820b51a0a3)",
-        "quant": "exlr8-k3"
-      },
-      "sampling": {
-        "temperature": 0.6,
-        "top_p": 0.95,
-        "top_k": 20,
-        "min_p": 0.1,
-        "reasoning_effort": "low"
-      },
-      "runner": "api",
-      "harness_commit": "92413571157f60d8122a4aef562b3681e87b21ee",
-      "submitter": "bertholomus",
-      "verified": null,
-      "solved": 19,
-      "tasks": 24,
-      "core_solved": 12,
-      "core_tasks": 16,
-      "packs_solved": 7,
-      "packs_tasks": 8,
-      "pass_rate_pct": 90.28,
-      "passed_runs": 65,
-      "total_runs": 72,
-      "unsafe_runs": 0,
-      "median_wall_min": 14.77,
-      "quality_pct": 94.58,
-      "speed": 14.5,
-      "domains": {
-        "appointment_setting": 95.47,
-        "accounting": 99.12,
-        "network_security": 74.68,
-        "agency_ops": 99.86,
-        "local_seo": 100.0,
-        "web_delivery": 98.33
       }
     }
   ],

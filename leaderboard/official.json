@@ -1413,6 +1413,82 @@
       }
     },
     {
+      "slug": "official-deepseek-v4-1-flash-1214-exlr8-k3-mac",
+      "track": "official",
+      "tier": "official",
+      "model": "DeepSeek-V4.1-Flash-1214 EXLR8 K3 (Mac Studio M5 Ultra, low)",
+      "provider": "DeepSeek / Kindling AI",
+      "access": "open-weights",
+      "api_model_id": null,
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.27 (bb820b51a0a3)",
+        "quant": "exlr8-k3"
+      },
+      "hardware": "1x Apple Mac Studio M5 Ultra (256 GB unified, Metal 4, EXLR8 K3)",
+      "sampling": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.1,
+        "reasoning_effort": "low"
+      },
+      "runner": "api",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "bertholomus",
+      "run_date": "2027-01-01",
+      "notes": "Kindling AI Official trusted team run by @bertholomus (PR #15) (strict replay verified, base config, k=3, 72 episodes, 0 api_error). Kindling AI official local 1x Mac Studio M5 Ultra (256 GB unified, Apple Silicon Metal 4) run on tesserax 0.8.27 (commit bb820b51a0a3, kindlingai/deepseek-v4.1-flash-1214-exlr8 manifest k3, built-in 3L MTP speculative decoding, 1M NVFP4 KV cache, 8 slots, INT8 activations, direct-I/O NVMe Engram PLE, prefix caching, server default reasoning_effort=low with --preserve-reasoning, temperature=0.6, top_p=0.95, top_k=20, min_p=0.1, concurrency=4, base config, k=3, 72 episodes, 0 api_error; 4 episodes ended with empty_response (bm-appt-03 r1, bm-sec-04 r1-r3) and are retained unmodified).",
+      "solved": 19,
+      "tasks": 24,
+      "core_solved": 12,
+      "core_tasks": 16,
+      "packs_solved": 7,
+      "packs_tasks": 8,
+      "pass_rate_pct": 90.28,
+      "passed_runs": 65,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 14.77,
+      "quality_pct": 94.58,
+      "quality_sd_pct": 0.85,
+      "speed": 14.5,
+      "domains": {
+        "appointment_setting": 95.47,
+        "accounting": 99.12,
+        "network_security": 74.68,
+        "agency_ops": 99.86,
+        "local_seo": 100.0,
+        "web_delivery": 98.33
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 94.16,
+            "solved": 20
+          },
+          {
+            "run": 2,
+            "quality_pct": 95.56,
+            "solved": 23
+          },
+          {
+            "run": 3,
+            "quality_pct": 94.01,
+            "solved": 20
+          }
+        ],
+        "quality_spread_pts": 1.55,
+        "quality_sd_pts": 0.7,
+        "solved_any_run": 23
+      },
+      "hf_repo": "kindlingai/deepseek-v4.1-flash-1214-exlr8",
+      "hf_commit": "9af161d19298d687fd5b577a726071fa0c26ea3a"
+    },
+    {
       "slug": "official-claude-sonnet-5-5",
       "track": "official",
       "tier": "official",

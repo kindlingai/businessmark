@@ -269,6 +269,11 @@
       "tier": "verified-local",
       "date": "2026-12-31",
       "note": "Kindling AI Official trusted team run by @bertholomus (PR #14) (strict replay verified, base config, 72 episodes, 0 api_error; promoted under S87)."
+    },
+    "deepseek-v4-1-flash-1214-exlr8-k3-mac": {
+      "tier": "verified-local",
+      "date": "2027-01-01",
+      "note": "Kindling AI Official trusted team run by @bertholomus (PR #15) (strict replay verified, base config, 72 episodes, 0 api_error; promoted under S87)."
     }
   }
 }

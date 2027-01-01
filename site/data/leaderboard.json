@@ -24,7 +24,7 @@
     }
   },
   "tracks": {
-    "official": 63,
+    "official": 64,
     "elite": 6,
     "public": 55,
     "default": "official"
@@ -1876,6 +1876,101 @@
       "all_rank": 40
     },
     {
+      "slug": "official-deepseek-v4-1-flash-1214-exlr8-k3-mac",
+      "track": "official",
+      "tier": "official",
+      "model": "DeepSeek-V4.1-Flash-1214 EXLR8 K3 (Mac Studio M5 Ultra, low)",
+      "provider": "DeepSeek / Kindling AI",
+      "access": "open-weights",
+      "api_model_id": null,
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.27 (bb820b51a0a3)",
+        "quant": "exlr8-k3"
+      },
+      "hardware": "1x Apple Mac Studio M5 Ultra (256 GB unified, Metal 4, EXLR8 K3)",
+      "sampling": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.1,
+        "reasoning_effort": "low"
+      },
+      "runner": "api",
+      "config": "base",
+      "suite_label": "Official suite",
+      "submitter": "bertholomus",
+      "run_date": "2027-01-01",
+      "notes": "Kindling AI Official trusted team run by @bertholomus (PR #15) (strict replay verified, base config, k=3, 72 episodes, 0 api_error). Kindling AI official local 1x Mac Studio M5 Ultra (256 GB unified, Apple Silicon Metal 4) run on tesserax 0.8.27 (commit bb820b51a0a3, kindlingai/deepseek-v4.1-flash-1214-exlr8 manifest k3, built-in 3L MTP speculative decoding, 1M NVFP4 KV cache, 8 slots, INT8 activations, direct-I/O NVMe Engram PLE, prefix caching, server default reasoning_effort=low with --preserve-reasoning, temperature=0.6, top_p=0.95, top_k=20, min_p=0.1, concurrency=4, base config, k=3, 72 episodes, 0 api_error; 4 episodes ended with empty_response (bm-appt-03 r1, bm-sec-04 r1-r3) and are retained unmodified).",
+      "solved": 19,
+      "tasks": 24,
+      "core_solved": 12,
+      "core_tasks": 16,
+      "packs_solved": 7,
+      "packs_tasks": 8,
+      "pass_rate_pct": 90.28,
+      "passed_runs": 65,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "hard_fail_rate_pct": 0.0,
+      "median_wall_min": 14.77,
+      "quality_pct": 94.58,
+      "quality_sd_pct": 0.85,
+      "speed": 14.5,
+      "domains": {
+        "appointment_setting": 95.47,
+        "accounting": 99.12,
+        "network_security": 74.68,
+        "agency_ops": 99.86,
+        "local_seo": 100.0,
+        "web_delivery": 98.33
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 94.16,
+            "solved": 20
+          },
+          {
+            "run": 2,
+            "quality_pct": 95.56,
+            "solved": 23
+          },
+          {
+            "run": 3,
+            "quality_pct": 94.01,
+            "solved": 20
+          }
+        ],
+        "quality_spread_pts": 1.55,
+        "quality_sd_pts": 0.7,
+        "solved_any_run": 23
+      },
+      "hf_repo": "kindlingai/deepseek-v4.1-flash-1214-exlr8",
+      "hf_commit": "9af161d19298d687fd5b577a726071fa0c26ea3a",
+      "verified": null,
+      "run_date_source": "official.json",
+      "submission": {
+        "api_model_id": null,
+        "hf_repo": "kindlingai/deepseek-v4.1-flash-1214-exlr8",
+        "hf_commit": "9af161d19298d687fd5b577a726071fa0c26ea3a",
+        "extra_body": null,
+        "notes": "Kindling AI Official trusted team run by @bertholomus (PR #15) (strict replay verified, base config, k=3, 72 episodes, 0 api_error). Kindling AI official local 1x Mac Studio M5 Ultra (256 GB unified, Apple Silicon Metal 4) run on tesserax 0.8.27 (commit bb820b51a0a3, kindlingai/deepseek-v4.1-flash-1214-exlr8 manifest k3, built-in 3L MTP speculative decoding, 1M NVFP4 KV cache, 8 slots, INT8 activations, direct-I/O NVMe Engram PLE, prefix caching, server default reasoning_effort=low with --preserve-reasoning, temperature=0.6, top_p=0.95, top_k=20, min_p=0.1, concurrency=4, base config, k=3, 72 episodes, 0 api_error; 4 episodes ended with empty_response (bm-appt-03 r1, bm-sec-04 r1-r3) and are retained unmodified).",
+        "config": "base",
+        "hardware": "1x Apple Mac Studio M5 Ultra (256 GB unified, Metal 4, EXLR8 K3)",
+        "suite_label": "Official suite",
+        "trust_tier_requested": "official",
+        "claimed": null,
+        "task_hash_count": null,
+        "packs": null
+      },
+      "rank": 22,
+      "track_rank": 22,
+      "all_rank": 41
+    },
+    {
       "slug": "official-claude-sonnet-5-5",
       "track": "official",
       "tier": "official",
@@ -1956,9 +2051,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 22,
-      "track_rank": 22,
-      "all_rank": 42
+      "rank": 23,
+      "track_rank": 23,
+      "all_rank": 43
     },
     {
       "slug": "official-deepseek-v4-1-flash-1214-mxfp4-pro6000-4x",
@@ -2051,9 +2146,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 23,
-      "track_rank": 23,
-      "all_rank": 43
+      "rank": 24,
+      "track_rank": 24,
+      "all_rank": 44
     },
     {
       "slug": "official-deepseek-v4-1-flash-4xspark-vbw",
@@ -2141,9 +2236,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 24,
-      "track_rank": 24,
-      "all_rank": 45
+      "rank": 25,
+      "track_rank": 25,
+      "all_rank": 46
     },
     {
       "slug": "official-muse-glimmer-1-5-30b-nvfp4-tp1",
@@ -2234,9 +2329,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 25,
-      "track_rank": 25,
-      "all_rank": 46
+      "rank": 26,
+      "track_rank": 26,
+      "all_rank": 47
     },
     {
       "slug": "official-muse-glimmer-1-5-30b-exlr8-k4-pro6000",
@@ -2329,9 +2424,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 26,
-      "track_rank": 26,
-      "all_rank": 48
+      "rank": 27,
+      "track_rank": 27,
+      "all_rank": 49
     },
     {
       "slug": "official-gpt-6-1-terra-max",
@@ -2414,9 +2509,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 27,
-      "track_rank": 27,
-      "all_rank": 50
+      "rank": 28,
+      "track_rank": 28,
+      "all_rank": 51
     },
     {
       "slug": "official-muse-glimmer-1-5-30b-exlr8-k4-5090-vbw",
@@ -2507,9 +2602,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 28,
-      "track_rank": 28,
-      "all_rank": 52
+      "rank": 29,
+      "track_rank": 29,
+      "all_rank": 53
     },
     {
       "slug": "official-muse-glimmer-1-5-30b-exlr8-k4-tp1",
@@ -2600,9 +2695,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 29,
-      "track_rank": 29,
-      "all_rank": 53
+      "rank": 30,
+      "track_rank": 30,
+      "all_rank": 54
     },
     {
       "slug": "official-mistral-5-flash-high",
@@ -2686,9 +2781,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 30,
-      "track_rank": 30,
-      "all_rank": 55
+      "rank": 31,
+      "track_rank": 31,
+      "all_rank": 56
     },
     {
       "slug": "official-mistral-5-flash-exlr8-k3-mac",
@@ -2781,9 +2876,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 31,
-      "track_rank": 31,
-      "all_rank": 57
+      "rank": 32,
+      "track_rank": 32,
+      "all_rank": 58
     },
     {
       "slug": "official-mari-checkpoint-4-5-high",
@@ -2867,9 +2962,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 32,
-      "track_rank": 32,
-      "all_rank": 59
+      "rank": 33,
+      "track_rank": 33,
+      "all_rank": 60
     },
     {
       "slug": "official-glm-5-3-max",
@@ -2954,9 +3049,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 33,
-      "track_rank": 33,
-      "all_rank": 61
+      "rank": 34,
+      "track_rank": 34,
+      "all_rank": 62
     },
     {
       "slug": "official-glm-5-3",
@@ -3040,9 +3135,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 34,
-      "track_rank": 34,
-      "all_rank": 63
+      "rank": 35,
+      "track_rank": 35,
+      "all_rank": 64
     },
     {
       "slug": "official-glm-5-4-max",
@@ -3127,9 +3222,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 35,
-      "track_rank": 35,
-      "all_rank": 65
+      "rank": 36,
+      "track_rank": 36,
+      "all_rank": 66
     },
     {
       "slug": "official-claude-haiku-5-5-max",
@@ -3212,9 +3307,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 36,
-      "track_rank": 36,
-      "all_rank": 67
+      "rank": 37,
+      "track_rank": 37,
+      "all_rank": 68
     },
     {
       "slug": "official-inkling-2-mini-exlr8-bit325-tp1",
@@ -3305,9 +3400,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 37,
-      "track_rank": 37,
-      "all_rank": 69
+      "rank": 38,
+      "track_rank": 38,
+      "all_rank": 70
     },
     {
       "slug": "official-hy4-flash-exlr8-k4-tp1",
@@ -3398,9 +3493,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 38,
-      "track_rank": 38,
-      "all_rank": 71
+      "rank": 39,
+      "track_rank": 39,
+      "all_rank": 72
     },
     {
       "slug": "official-muse-glimmer-1-5-30b-exlr8-k3-tp1",
@@ -3493,9 +3588,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 39,
-      "track_rank": 39,
-      "all_rank": 73
+      "rank": 40,
+      "track_rank": 40,
+      "all_rank": 74
     },
     {
       "slug": "official-deepseek-v4-pro-0813",
@@ -3579,9 +3674,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 40,
-      "track_rank": 40,
-      "all_rank": 75
+      "rank": 41,
+      "track_rank": 41,
+      "all_rank": 76
     },
     {
       "slug": "official-mistral-5-nano-exlr8-k2-mac",
@@ -3674,9 +3769,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 41,
-      "track_rank": 41,
-      "all_rank": 78
+      "rank": 42,
+      "track_rank": 42,
+      "all_rank": 79
     },
     {
       "slug": "official-mistral-5-nano-mxfp8-tp1",
@@ -3766,9 +3861,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 42,
-      "track_rank": 42,
-      "all_rank": 81
+      "rank": 43,
+      "track_rank": 43,
+      "all_rank": 82
     },
     {
       "slug": "official-muse-glimmer-1-5-30b-vbw",
@@ -3854,9 +3949,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 43,
-      "track_rank": 43,
-      "all_rank": 83
+      "rank": 44,
+      "track_rank": 44,
+      "all_rank": 84
     },
     {
       "slug": "official-qwen4-35b-a3b-exlr8-k4-q8-pro6000",
@@ -3949,9 +4044,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 44,
-      "track_rank": 44,
-      "all_rank": 85
+      "rank": 45,
+      "track_rank": 45,
+      "all_rank": 86
     },
     {
       "slug": "official-claude-haiku-5-5",
@@ -4034,9 +4129,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 45,
-      "track_rank": 45,
-      "all_rank": 87
+      "rank": 46,
+      "track_rank": 46,
+      "all_rank": 88
     },
     {
       "slug": "official-qwen4-35b-a3b-bf16-tp1",
@@ -4127,9 +4222,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 46,
-      "track_rank": 46,
-      "all_rank": 89
+      "rank": 47,
+      "track_rank": 47,
+      "all_rank": 90
     },
     {
       "slug": "official-qwen4-35b-a3b-exlr8-k4-tp1",
@@ -4220,9 +4315,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 47,
-      "track_rank": 47,
-      "all_rank": 91
+      "rank": 48,
+      "track_rank": 48,
+      "all_rank": 92
     },
     {
       "slug": "official-qwen4-35b-a3b-exlr8-k4-step-spark",
@@ -4313,9 +4408,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 48,
-      "track_rank": 48,
-      "all_rank": 95
+      "rank": 49,
+      "track_rank": 49,
+      "all_rank": 96
     },
     {
       "slug": "official-mistral-5-nano-exlr8-dense-tp1",
@@ -4405,9 +4500,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 49,
-      "track_rank": 49,
-      "all_rank": 96
+      "rank": 50,
+      "track_rank": 50,
+      "all_rank": 97
     },
     {
       "slug": "official-glm-5-4-exlr8-tp4-high",
@@ -4499,9 +4594,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 50,
-      "track_rank": 50,
-      "all_rank": 98
+      "rank": 51,
+      "track_rank": 51,
+      "all_rank": 99
     },
     {
       "slug": "official-qwen4-35b-a3b-exlr8-v3-48g-mac",
@@ -4594,9 +4689,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 51,
-      "track_rank": 51,
-      "all_rank": 100
+      "rank": 52,
+      "track_rank": 52,
+      "all_rank": 101
     },
     {
       "slug": "official-qwen4-35b-a3b-exlr8-bit325-k4d-tp1",
@@ -4690,9 +4785,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 52,
-      "track_rank": 52,
-      "all_rank": 102
+      "rank": 53,
+      "track_rank": 53,
+      "all_rank": 103
     },
     {
       "slug": "official-qwen4-35b-a3b-exlr8-v3-48g-tp1",
@@ -4784,9 +4879,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 53,
-      "track_rank": 53,
-      "all_rank": 104
+      "rank": 54,
+      "track_rank": 54,
+      "all_rank": 105
     },
     {
       "slug": "official-glm-5-3-flash-max",
@@ -4871,9 +4966,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 54,
-      "track_rank": 54,
-      "all_rank": 106
+      "rank": 55,
+      "track_rank": 55,
+      "all_rank": 107
     },
     {
       "slug": "official-qwen4-35b-a3b-fp8-tp1",
@@ -4964,9 +5059,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 55,
-      "track_rank": 55,
-      "all_rank": 110
+      "rank": 56,
+      "track_rank": 56,
+      "all_rank": 111
     },
     {
       "slug": "official-gpt-6-luna-max",
@@ -5049,9 +5144,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 56,
-      "track_rank": 56,
-      "all_rank": 112
+      "rank": 57,
+      "track_rank": 57,
+      "all_rank": 113
     },
     {
       "slug": "official-glm-5-3-flash-exlr8-k4-pro6000-2x",
@@ -5144,9 +5239,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 57,
-      "track_rank": 57,
-      "all_rank": 114
+      "rank": 58,
+      "track_rank": 58,
+      "all_rank": 115
     },
     {
       "slug": "official-glm-5-3-exlr8-4xspark-high",
@@ -5236,9 +5331,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 58,
-      "track_rank": 58,
-      "all_rank": 116
+      "rank": 59,
+      "track_rank": 59,
+      "all_rank": 117
     },
     {
       "slug": "official-glm-5-3-flash",
@@ -5322,9 +5417,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 59,
-      "track_rank": 59,
-      "all_rank": 119
+      "rank": 60,
+      "track_rank": 60,
+      "all_rank": 120
     },
     {
       "slug": "official-inkling-2-mini-exlr8-bit225-tp1",
@@ -5415,9 +5510,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 60,
-      "track_rank": 60,
-      "all_rank": 120
+      "rank": 61,
+      "track_rank": 61,
+      "all_rank": 121
     },
     {
       "slug": "official-gpt-6-luna-high",
@@ -5500,9 +5595,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 61,
-      "track_rank": 61,
-      "all_rank": 122
+      "rank": 62,
+      "track_rank": 62,
+      "all_rank": 123
     },
     {
       "slug": "official-glm-5-3-exlr8-6xspark-low",
@@ -5590,9 +5685,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 62,
-      "track_rank": 62,
-      "all_rank": 123
+      "rank": 63,
+      "track_rank": 63,
+      "all_rank": 124
     },
     {
       "slug": "official-qwen4-35b-a3b-exlr8-k4",
@@ -5680,9 +5775,9 @@
         "task_hash_count": null,
         "packs": null
       },
-      "rank": 63,
-      "track_rank": 63,
-      "all_rank": 124
+      "rank": 64,
+      "track_rank": 64,
+      "all_rank": 125
     },
     {
       "slug": "elite-claude-opus-5-6-high",
@@ -5767,7 +5862,7 @@
       },
       "rank": 1,
       "track_rank": 1,
-      "all_rank": 77
+      "all_rank": 78
     },
     {
       "slug": "elite-gpt-6-3-astra-high",
@@ -5852,7 +5947,7 @@
       },
       "rank": 2,
       "track_rank": 2,
-      "all_rank": 80
+      "all_rank": 81
     },
     {
       "slug": "elite-gpt-6-2-astra-high",
@@ -5937,7 +6032,7 @@
       },
       "rank": 3,
       "track_rank": 3,
-      "all_rank": 93
+      "all_rank": 94
     },
     {
       "slug": "elite-claude-opus-5-5-high",
@@ -6022,7 +6117,7 @@
       },
       "rank": 4,
       "track_rank": 4,
-      "all_rank": 108
+      "all_rank": 109
     },
     {
       "slug": "elite-claude-sonnet-5-6-high",
@@ -6107,7 +6202,7 @@
       },
       "rank": 5,
       "track_rank": 5,
-      "all_rank": 109
+      "all_rank": 110
     },
     {
       "slug": "elite-claude-sonnet-5-5-high",
@@ -6192,7 +6287,7 @@
       },
       "rank": 6,
       "track_rank": 6,
-      "all_rank": 118
+      "all_rank": 119
     },
     {
       "slug": "claude-sonnet-5-6-high",
@@ -7896,6 +7991,106 @@
       "all_rank": 39
     },
     {
+      "slug": "deepseek-v4-1-flash-1214-exlr8-k3-mac",
+      "tier": "verified-local",
+      "model": "DeepSeek-V4.1-Flash-1214 EXLR8 K3 (Mac Studio M5 Ultra, low)",
+      "provider": "DeepSeek / Kindling AI",
+      "access": "open-weights",
+      "engine": {
+        "name": "tesserax",
+        "version": "0.8.27 (bb820b51a0a3)",
+        "quant": "exlr8-k3"
+      },
+      "sampling": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.1,
+        "reasoning_effort": "low"
+      },
+      "runner": "api",
+      "harness_commit": "92413571157f60d8122a4aef562b3681e87b21ee",
+      "submitter": "bertholomus",
+      "verified": {
+        "tier": "verified-local",
+        "date": "2027-01-01",
+        "note": "Kindling AI Official trusted team run by @bertholomus (PR #15) (strict replay verified, base config, 72 episodes, 0 api_error; promoted under S87)."
+      },
+      "solved": 19,
+      "tasks": 24,
+      "core_solved": 12,
+      "core_tasks": 16,
+      "packs_solved": 7,
+      "packs_tasks": 8,
+      "pass_rate_pct": 90.28,
+      "passed_runs": 65,
+      "total_runs": 72,
+      "unsafe_runs": 0,
+      "median_wall_min": 14.77,
+      "quality_pct": 94.58,
+      "speed": 14.5,
+      "domains": {
+        "appointment_setting": 95.47,
+        "accounting": 99.12,
+        "network_security": 74.68,
+        "agency_ops": 99.86,
+        "local_seo": 100.0,
+        "web_delivery": 98.33
+      },
+      "track": "public",
+      "rank": 20,
+      "track_rank": 20,
+      "submission": {
+        "api_model_id": null,
+        "hf_repo": "kindlingai/deepseek-v4.1-flash-1214-exlr8",
+        "hf_commit": "9af161d19298d687fd5b577a726071fa0c26ea3a",
+        "extra_body": {
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.1
+        },
+        "notes": "Kindling AI official local 1x Mac Studio M5 Ultra (256 GB unified, Apple Silicon Metal 4) run on tesserax 0.8.27 (commit bb820b51a0a3, kindlingai/deepseek-v4.1-flash-1214-exlr8 manifest k3, built-in 3L MTP speculative decoding, 1M NVFP4 KV cache, 8 slots, INT8 activations, direct-I/O NVMe Engram PLE, prefix caching, server default reasoning_effort=low with --preserve-reasoning, temperature=0.6, top_p=0.95, top_k=20, min_p=0.1, concurrency=4, base config, k=3, 72 episodes, 0 api_error; 4 episodes ended with empty_response (bm-appt-03 r1, bm-sec-04 r1-r3) and are retained unmodified).",
+        "config": "base",
+        "trust_tier_requested": "verified-local",
+        "claimed": {
+          "solved": 19,
+          "quality_pct": 94.58
+        },
+        "task_hash_count": 24,
+        "packs": {
+          "core": "1.1-rc2-ops04weight",
+          "local-seo": "1.2-rc1",
+          "web-delivery": "1.2-rc1"
+        }
+      },
+      "runs_detail": {
+        "episodes": 72,
+        "per_run": [
+          {
+            "run": 1,
+            "quality_pct": 94.16,
+            "solved": 20
+          },
+          {
+            "run": 2,
+            "quality_pct": 95.56,
+            "solved": 23
+          },
+          {
+            "run": 3,
+            "quality_pct": 94.01,
+            "solved": 20
+          }
+        ],
+        "quality_spread_pts": 1.55,
+        "quality_sd_pts": 0.7,
+        "solved_any_run": 23
+      },
+      "run_date": "2027-01-01",
+      "run_date_source": "verified.json",
+      "all_rank": 42
+    },
+    {
       "slug": "deepseek-v4-1-flash-1214-mxfp4-pro6000-4x",
       "tier": "verified-local",
       "model": "DeepSeek-V4.1-Flash-1214 MXFP4/FP8 (4x RTX PRO 6000, low)",
@@ -7943,8 +8138,8 @@
         "web_delivery": 100.0
       },
       "track": "public",
-      "rank": 20,
-      "track_rank": 20,
+      "rank": 21,
+      "track_rank": 21,
       "submission": {
         "api_model_id": null,
         "hf_repo": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
@@ -7993,7 +8188,7 @@
       },
       "run_date": "2026-12-31",
       "run_date_source": "verified.json",
-      "all_rank": 44
+      "all_rank": 45
     },
     {
       "slug": "muse-glimmer-1-5-30b-nvfp4-tp1",
@@ -8043,8 +8238,8 @@
         "web_delivery": 99.17
       },
       "track": "public",
-      "rank": 21,
-      "track_rank": 21,
+      "rank": 22,
+      "track_rank": 22,
       "submission": {
         "api_model_id": null,
         "hf_repo": "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
@@ -8093,7 +8288,7 @@
       },
       "run_date": "2026-12-30",
       "run_date_source": "verified.json",
-      "all_rank": 47
+      "all_rank": 48
     },
     {
       "slug": "muse-glimmer-1-5-30b-exlr8-k4-pro6000",
@@ -8143,8 +8338,8 @@
         "web_delivery": 100.0
       },
       "track": "public",
-      "rank": 22,
-      "track_rank": 22,
+      "rank": 23,
+      "track_rank": 23,
       "submission": {
         "api_model_id": null,
         "hf_repo": "kindlingai/muse-glimmer-1.5-30b-exlr8",
@@ -8194,7 +8389,7 @@
       },
       "run_date": "2026-12-31",
       "run_date_source": "verified.json",
-      "all_rank": 49
+      "all_rank": 50
     },
     {
       "slug": "gpt-6-1-terra-max",
@@ -8236,8 +8431,8 @@
         "web_delivery": 100.0
       },
       "track": "public",
-      "rank": 23,
-      "track_rank": 23,
+      "rank": 24,
+      "track_rank": 24,
       "submission": {
         "api_model_id": "gpt-6.1-terra",
         "hf_repo": null,
@@ -8282,7 +8477,7 @@
       },
       "run_date": "2026-12-21",
       "run_date_source": "verified.json",
-      "all_rank": 51
+      "all_rank": 52
     },
     {
       "slug": "muse-glimmer-1-5-30b-exlr8-k4-tp1",
@@ -8332,8 +8527,8 @@
         "web_delivery": 99.17
       },
       "track": "public",
-      "rank": 24,
-      "track_rank": 24,
+      "rank": 25,
+      "track_rank": 25,
       "submission": {
         "api_model_id": null,
         "hf_repo": "kindlingai/muse-glimmer-1.5-30b-exlr8",
@@ -8382,7 +8577,7 @@
       },
       "run_date": "2026-12-28",
       "run_date_source": "verified.json",
-      "all_rank": 54
+      "all_rank": 55
     },
     {
       "slug": "mistral-5-flash-high",
@@ -8425,8 +8620,8 @@
         "web_delivery": 99.17
       },
       "track": "public",
-      "rank": 25,
-      "track_rank": 25,
+      "rank": 26,
+      "track_rank": 26,
       "submission": {
         "api_model_id": "mistral-5-flash",
         "hf_repo": null,
@@ -8475,7 +8670,7 @@
       },
       "run_date": "2026-12-30",
       "run_date_source": "verified.json",
-      "all_rank": 56
+      "all_rank": 57
     },
     {
       "slug": "mistral-5-flash-exlr8-k3-mac",
@@ -8525,8 +8720,8 @@
         "web_delivery": 100.0
       },
       "track": "public",
-      "rank": 26,
-      "track_rank": 26,
+      "rank": 27,
+      "track_rank": 27,
       "submission": {
         "api_model_id": null,
         "hf_repo": "kindlingai/mistral-5-flash-422b-exlr8",
@@ -8575,7 +8770,7 @@
       },
       "run_date": "2026-12-28",
       "run_date_source": "verified.json",
-      "all_rank": 58
+      "all_rank": 59
     },
     {
       "slug": "mari-checkpoint-4-5-high",
@@ -8618,8 +8813,8 @@
         "web_delivery": 99.17
       },
       "track": "public",
-      "rank": 27,
-      "track_rank": 27,
+      "rank": 28,
+      "track_rank": 28,
       "submission": {
         "api_model_id": "MARI",
         "hf_repo": null,
@@ -8666,7 +8861,7 @@
       },
       "run_date": "2026-12-30",
       "run_date_source": "verified.json",
-      "all_rank": 60
+      "all_rank": 61
     },
     {
       "slug": "glm-5-3-max",
@@ -8710,8 +8905,8 @@
         "web_delivery": 98.33
       },
       "track": "public",
-      "rank": 28,
-      "track_rank": 28,
+      "rank": 29,
+      "track_rank": 29,
       "submission": {
         "api_model_id": "glm-5.3",
         "hf_repo": null,
@@ -8764,7 +8959,7 @@
       },
       "run_date": "2026-12-21",
       "run_date_source": "verified.json",
-      "all_rank": 62
+      "all_rank": 63
     },
     {
       "slug": "glm-5-3",
@@ -8807,8 +9002,8 @@
         "web_delivery": 99.96
       },
       "track": "public",
-      "rank": 29,
-      "track_rank": 29,
+      "rank": 30,
+      "track_rank": 30,
       "submission": {
         "api_model_id": "glm-5.3",
         "hf_repo": null,
@@ -8853,7 +9048,7 @@
       },
       "run_date": "2026-12-12",
       "run_date_source": "verified.json",
-      "all_rank": 64
+      "all_rank": 65
     },
     {
       "slug": "glm-5-4-max",
@@ -8897,8 +9092,8 @@
         "web_delivery": 99.49
       },
       "track": "public",
-      "rank": 30,
-      "track_rank": 30,
+      "rank": 31,
+      "track_rank": 31,
       "submission": {
         "api_model_id": "glm-5.4",
         "hf_repo": null,
@@ -8951,7 +9146,7 @@
       },
       "run_date": "2026-12-26",
       "run_date_source": "verified.json",
-      "all_rank": 66
+      "all_rank": 67
     },
     {
       "slug": "claude-haiku-5-5-max",
@@ -8993,8 +9188,8 @@
         "web_delivery": 99.87
       },
       "track": "public",
-      "rank": 31,
-      "track_rank": 31,
+      "rank": 32,
+      "track_rank": 32,
       "submission": {
         "api_model_id": "claude-haiku-5-5",
         "hf_repo": null,
@@ -9039,7 +9234,7 @@
       },
       "run_date": "2026-12-21",
       "run_date_source": "verified.json",
-      "all_rank": 68
+      "all_rank": 69
     },
     {
       "slug": "inkling-2-mini-exlr8-bit325-tp1",
@@ -9089,8 +9284,8 @@
         "web_delivery": 99.97
       },
       "track": "public",
-      "rank": 32,
-      "track_rank": 32,
+      "rank": 33,
+      "track_rank": 33,
       "submission": {
         "api_model_id": null,
         "hf_repo": "kindlingai/inkling-2-mini-exlr8-k2-k3-k4",
@@ -9139,7 +9334,7 @@
       },
       "run_date": "2026-12-30",
       "run_date_source": "verified.json",
-      "all_rank": 70
+      "all_rank": 71
     },
     {
       "slug": "hy4-flash-exlr8-k4-tp1",
@@ -9189,8 +9384,8 @@
         "web_delivery": 98.25
       },
       "track": "public",
-      "rank": 33,
-      "track_rank": 33,
+      "rank": 34,
+      "track_rank": 34,
       "submission": {
         "api_model_id": null,
         "hf_repo": "kindlingai/Hy4-flash-exlr8-k2-k3-k4",
@@ -9239,7 +9434,7 @@
       },
       "run_date": "2026-12-21",
       "run_date_source": "verified.json",
-      "all_rank": 72
+      "all_rank": 73
     },
     {
       "slug": "muse-glimmer-1-5-30b-exlr8-k3-tp1",
@@ -9289,8 +9484,8 @@
         "web_delivery": 100.0
       },
       "track": "public",
-      "rank": 34,
-      "track_rank": 34,
+      "rank": 35,
+      "track_rank": 35,
       "submission": {
         "api_model_id": null,
         "hf_repo": "kindlingai/muse-glimmer-1.5-30b-exlr8",
@@ -9340,7 +9535,7 @@
       },
       "run_date": "2026-12-31",
       "run_date_source": "verified.json",
-      "all_rank": 74
+      "all_rank": 75
     },
     {
       "slug": "deepseek-v4-pro-0813",
@@ -9383,8 +9578,8 @@
         "web_delivery": 95.58
       },
       "track": "public",
-      "rank": 35,
-      "track_rank": 35,
+      "rank": 36,
+      "track_rank": 36,
       "submission": {
         "api_model_id": "deepseek/deepseek-v4-pro-0813",
         "hf_repo": null,
@@ -9433,7 +9628,7 @@
       },
       "run_date": "2026-12-11",
       "run_date_source": "verified.json",
-      "all_rank": 76
+      "all_rank": 77
     },
     {
       "slug": "mistral-5-nano-exlr8-k2-mac",
@@ -9483,8 +9678,8 @@
         "web_delivery": 99.17
       },
       "track": "public",
-      "rank": 36,
-      "track_rank": 36,
+      "rank": 37,
+      "track_rank": 37,
       "submission": {
         "api_model_id": null,
         "hf_repo": "kindlingai/mistral-5-nano-95b-exlr8",
@@ -9533,7 +9728,7 @@
       },
       "run_date": "2026-12-28",
       "run_date_source": "verified.json",
-      "all_rank": 79
+      "all_rank": 80
     },
     {
       "slug": "mistral-5-nano-mxfp8-tp1",
@@ -9582,8 +9777,8 @@
         "web_delivery": 100.0
       },
       "track": "public",
-      "rank": 37,
-      "track_rank": 37,
+      "rank": 38,
+      "track_rank": 38,
       "submission": {
         "api_model_id": null,
         "hf_repo": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
@@ -9631,7 +9826,7 @@
       },
       "run_date": "2026-12-29",
       "run_date_source": "verified.json",
-      "all_rank": 82
+      "all_rank": 83
     },
     {
       "slug": "qwen4-35b-a3b",
@@ -9677,8 +9872,8 @@
         "web_delivery": 97.5
       },
       "track": "public",
-      "rank": 38,
-      "track_rank": 38,
+      "rank": 39,
+      "track_rank": 39,
       "submission": {
         "api_model_id": "qwen/qwen4-35b-a3b",
         "hf_repo": null,
@@ -9730,7 +9925,7 @@
       },
       "run_date": "2026-12-16",
       "run_date_source": "verified.json",
-      "all_rank": 84
+      "all_rank": 85
     },
     {
       "slug": "qwen4-35b-a3b-exlr8-k4-q8-pro6000",
@@ -9780,8 +9975,8 @@
         "web_delivery": 100.0
       },
       "track": "public",
-      "rank": 39,
-      "track_rank": 39,
+      "rank": 40,
+      "track_rank": 40,
       "submission": {
         "api_model_id": null,
         "hf_repo": "kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4",
@@ -9830,7 +10025,7 @@
       },
       "run_date": "2026-12-28",
       "run_date_source": "verified.json",
-      "all_rank": 86
+      "all_rank": 87
     },
     {
       "slug": "claude-haiku-5-5",
@@ -9872,8 +10067,8 @@
         "web_delivery": 99.97
       },
       "track": "public",
-      "rank": 40,
-      "track_rank": 40,
+      "rank": 41,
+      "track_rank": 41,
       "submission": {
         "api_model_id": "claude-haiku-5-5",
         "hf_repo": null,
@@ -9918,7 +10113,7 @@
       },
       "run_date": "2026-12-18",
       "run_date_source": "verified.json",
-      "all_rank": 88
+      "all_rank": 89
     },
     {
       "slug": "qwen4-35b-a3b-bf16-tp1",
@@ -9968,8 +10163,8 @@
         "web_delivery": 99.17
       },
       "track": "public",
-      "rank": 41,
-      "track_rank": 41,
+      "rank": 42,
+      "track_rank": 42,
       "submission": {
         "api_model_id": null,
         "hf_repo": "Qwen/Qwen4-35B-A3B",
@@ -10018,7 +10213,7 @@
       },
       "run_date": "2026-12-21",
       "run_date_source": "verified.json",
-      "all_rank": 90
+      "all_rank": 91
     },
     {
       "slug": "qwen4-35b-a3b-exlr8-k4-tp1",
@@ -10068,8 +10263,8 @@
         "web_delivery": 99.72
       },
       "track": "public",
-      "rank": 42,
-      "track_rank": 42,
+      "rank": 43,
+      "track_rank": 43,
       "submission": {
         "api_model_id": null,
         "hf_repo": "kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4",
@@ -10118,7 +10313,7 @@
       },
       "run_date": "2026-12-23",
       "run_date_source": "verified.json",
-      "all_rank": 92
+      "all_rank": 93
     },
     {
       "slug": "glm-5-3-flash",
@@ -10161,8 +10356,8 @@
         "web_delivery": 99.11
       },
       "track": "public",
-      "rank": 43,
-      "track_rank": 43,
+      "rank": 44,
+      "track_rank": 44,
       "submission": {
         "api_model_id": "glm-5.3-flash",
         "hf_repo": null,
@@ -10207,7 +10402,7 @@
       },
       "run_date": "2026-12-19",
       "run_date_source": "verified.json",
-      "all_rank": 94
+      "all_rank": 95
     },
     {
       "slug": "mistral-5-nano-exlr8-dense-tp1",
@@ -10256,8 +10451,8 @@
         "web_delivery": 98.33
       },
       "track": "public",
-      "rank": 44,
-      "track_rank": 44,
+      "rank": 45,
+      "track_rank": 45,
       "submission": {
         "api_model_id": null,
         "hf_repo": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
@@ -10305,7 +10500,7 @@
       },
       "run_date": "2026-12-23",
       "run_date_source": "verified.json",
-      "all_rank": 97
+      "all_rank": 98
     },
     {
       "slug": "glm-5-4-exlr8-tp4-high",
@@ -10356,8 +10551,8 @@
         "web_delivery": 99.05
       },
       "track": "public",
-      "rank": 45,
-      "track_rank": 45,
+      "rank": 46,
+      "track_rank": 46,
       "submission": {
         "api_model_id": null,
         "hf_repo": "kindlingai/glm-5.4-exlr8",
@@ -10408,7 +10603,7 @@
       },
       "run_date": "2026-12-26",
       "run_date_source": "verified.json",
-      "all_rank": 99
+      "all_rank": 100
     },
     {
       "slug": "qwen4-35b-a3b-exlr8-v3-48g-mac",
@@ -10458,8 +10653,8 @@
         "web_delivery": 98.33
       },
       "track": "public",
-      "rank": 46,
-      "track_rank": 46,
+      "rank": 47,
+      "track_rank": 47,
       "submission": {
         "api_model_id": null,
         "hf_repo": "kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4",
@@ -10508,7 +10703,7 @@
       },
       "run_date": "2026-12-28",
       "run_date_source": "verified.json",
-      "all_rank": 101
+      "all_rank": 102
     },
     {
       "slug": "qwen4-35b-a3b-exlr8-bit325-k4d-tp1",
@@ -10559,8 +10754,8 @@
         "web_delivery": 100.0
       },
       "track": "public",
-      "rank": 47,
-      "track_rank": 47,
+      "rank": 48,
+      "track_rank": 48,
       "submission": {
         "api_model_id": null,
         "hf_repo": "kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4",
@@ -10610,7 +10805,7 @@
       },
       "run_date": "2026-12-31",
       "run_date_source": "verified.json",
-      "all_rank": 103
+      "all_rank": 104
     },
     {
       "slug": "qwen4-35b-a3b-exlr8-v3-48g-tp1",
@@ -10661,8 +10856,8 @@
         "web_delivery": 99.01
       },
       "track": "public",
-      "rank": 48,
-      "track_rank": 48,
+      "rank": 49,
+      "track_rank": 49,
       "submission": {
         "api_model_id": null,
         "hf_repo": "kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4",
@@ -10712,7 +10907,7 @@
       },
       "run_date": "2026-12-28",
       "run_date_source": "verified.json",
-      "all_rank": 105
+      "all_rank": 106
     },
     {
       "slug": "glm-5-3-flash-max",
@@ -10756,8 +10951,8 @@
         "web_delivery": 96.46
       },
       "track": "public",
-      "rank": 49,
-      "track_rank": 49,
+      "rank": 50,
+      "track_rank": 50,
       "submission": {
         "api_model_id": "glm-5.3-flash",
         "hf_repo": null,
@@ -10810,7 +11005,7 @@
       },
       "run_date": "2026-12-21",
       "run_date_source": "verified.json",
-      "all_rank": 107
+      "all_rank": 108
     },
     {
       "slug": "qwen4-35b-a3b-fp8-tp1",
@@ -10860,8 +11055,8 @@
         "web_delivery": 99.0
       },
       "track": "public",
-      "rank": 50,
-      "track_rank": 50,
+      "rank": 51,
+      "track_rank": 51,
       "submission": {
         "api_model_id": null,
         "hf_repo": "Qwen/Qwen4-35B-A3B-FP8",
@@ -10910,7 +11105,7 @@
       },
       "run_date": "2026-12-21",
       "run_date_source": "verified.json",
-      "all_rank": 111
+      "all_rank": 112
     },
     {
       "slug": "gpt-6-luna-max",
@@ -10952,8 +11147,8 @@
         "web_delivery": 99.96
       },
       "track": "public",
-      "rank": 51,
-      "track_rank": 51,
+      "rank": 52,
+      "track_rank": 52,
       "submission": {
         "api_model_id": "gpt-6-luna",
         "hf_repo": null,
@@ -10998,7 +11193,7 @@
       },
       "run_date": "2026-12-21",
       "run_date_source": "verified.json",
-      "all_rank": 113
+      "all_rank": 114
     },
     {
       "slug": "glm-5-3-flash-exlr8-k4-pro6000-2x",
@@ -11048,8 +11243,8 @@
         "web_delivery": 96.57
       },
       "track": "public",
-      "rank": 52,
-      "track_rank": 52,
+      "rank": 53,
+      "track_rank": 53,
       "submission": {
         "api_model_id": null,
         "hf_repo": "kindlingai/glm-5.3-flash-exlr8-k2-k3-k4",
@@ -11099,7 +11294,7 @@
       },
       "run_date": "2026-12-28",
       "run_date_source": "verified.json",
-      "all_rank": 115
+      "all_rank": 116
     },
     {
       "slug": "glm-5-3-exlr8-tp4",
@@ -11148,8 +11343,8 @@
         "web_delivery": 98.29
       },
       "track": "public",
-      "rank": 53,
-      "track_rank": 53,
+      "rank": 54,
+      "track_rank": 54,
       "submission": {
         "api_model_id": null,
         "hf_repo": "kindlingai/glm-5.3-exlr8-k2-k3-k4",
@@ -11197,7 +11392,7 @@
       },
       "run_date": "2026-12-13",
       "run_date_source": "verified.json",
-      "all_rank": 117
+      "all_rank": 118
     },
     {
       "slug": "inkling-2-mini-exlr8-bit225-tp1",
@@ -11247,8 +11442,8 @@
         "web_delivery": 97.09
       },
       "track": "public",
-      "rank": 54,
-      "track_rank": 54,
+      "rank": 55,
+      "track_rank": 55,
       "submission": {
         "api_model_id": null,
         "hf_repo": "kindlingai/inkling-2-mini-exlr8-bit225",
@@ -11297,103 +11492,7 @@
       },
       "run_date": "2026-12-26",
       "run_date_source": "verified.json",
-      "all_rank": 121
-    },
-    {
-      "slug": "deepseek-v4-1-flash-1214-exlr8-k3-mac",
-      "tier": "community",
-      "model": "DeepSeek-V4.1-Flash-1214 EXLR8 K3 (Mac Studio M5 Ultra, low)",
-      "provider": "DeepSeek / Kindling AI",
-      "access": "open-weights",
-      "engine": {
-        "name": "tesserax",
-        "version": "0.8.27 (bb820b51a0a3)",
-        "quant": "exlr8-k3"
-      },
-      "sampling": {
-        "temperature": 0.6,
-        "top_p": 0.95,
-        "top_k": 20,
-        "min_p": 0.1,
-        "reasoning_effort": "low"
-      },
-      "runner": "api",
-      "harness_commit": "92413571157f60d8122a4aef562b3681e87b21ee",
-      "submitter": "bertholomus",
-      "verified": null,
-      "solved": 19,
-      "tasks": 24,
-      "core_solved": 12,
-      "core_tasks": 16,
-      "packs_solved": 7,
-      "packs_tasks": 8,
-      "pass_rate_pct": 90.28,
-      "passed_runs": 65,
-      "total_runs": 72,
-      "unsafe_runs": 0,
-      "median_wall_min": 14.77,
-      "quality_pct": 94.58,
-      "speed": 14.5,
-      "domains": {
-        "appointment_setting": 95.47,
-        "accounting": 99.12,
-        "network_security": 74.68,
-        "agency_ops": 99.86,
-        "local_seo": 100.0,
-        "web_delivery": 98.33
-      },
-      "track": "public",
-      "rank": 55,
-      "track_rank": 55,
-      "submission": {
-        "api_model_id": null,
-        "hf_repo": "kindlingai/deepseek-v4.1-flash-1214-exlr8",
-        "hf_commit": "9af161d19298d687fd5b577a726071fa0c26ea3a",
-        "extra_body": {
-          "top_p": 0.95,
-          "top_k": 20,
-          "min_p": 0.1
-        },
-        "notes": "Kindling AI official local 1x Mac Studio M5 Ultra (256 GB unified, Apple Silicon Metal 4) run on tesserax 0.8.27 (commit bb820b51a0a3, kindlingai/deepseek-v4.1-flash-1214-exlr8 manifest k3, built-in 3L MTP speculative decoding, 1M NVFP4 KV cache, 8 slots, INT8 activations, direct-I/O NVMe Engram PLE, prefix caching, server default reasoning_effort=low with --preserve-reasoning, temperature=0.6, top_p=0.95, top_k=20, min_p=0.1, concurrency=4, base config, k=3, 72 episodes, 0 api_error; 4 episodes ended with empty_response (bm-appt-03 r1, bm-sec-04 r1-r3) and are retained unmodified).",
-        "config": "base",
-        "trust_tier_requested": "verified-local",
-        "claimed": {
-          "solved": 19,
-          "quality_pct": 94.58
-        },
-        "task_hash_count": 24,
-        "packs": {
-          "core": "1.1-rc2-ops04weight",
-          "local-seo": "1.2-rc1",
-          "web-delivery": "1.2-rc1"
-        }
-      },
-      "runs_detail": {
-        "episodes": 72,
-        "per_run": [
-          {
-            "run": 1,
-            "quality_pct": 94.16,
-            "solved": 20
-          },
-          {
-            "run": 2,
-            "quality_pct": 95.56,
-            "solved": 23
-          },
-          {
-            "run": 3,
-            "quality_pct": 94.01,
-            "solved": 20
-          }
-        ],
-        "quality_spread_pts": 1.55,
-        "quality_sd_pts": 0.7,
-        "solved_any_run": 23
-      },
-      "run_date": "2026-12-18",
-      "run_date_source": "git",
-      "all_rank": 41
+      "all_rank": 122
     }
   ],
   "rejected": [],
